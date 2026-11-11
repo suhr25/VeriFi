@@ -45,9 +45,16 @@ def build_snapshot(industry: IndustryDefinition, mode: str = "live") -> Industry
     )
 
 
+SNAPSHOT_TTL_SECONDS = 30.0
+
+
 class IndustryService:
     _refreshing: set[str] = set()
     _guard = threading.Lock()
+    # industry_id -> (monotonic time, snapshot, stale). Building a snapshot
+    # reads every filing and fact for the industry, so repeated page loads
+    # (and the login page's public overview) reuse one for a short while.
+    _cache: dict[str, tuple[float, IndustrySnapshot, bool]] = {}
 
     def __init__(self):
         self.settings = get_settings()
@@ -61,13 +68,24 @@ class IndustryService:
         if industry is None:
             return None
 
+        if not force_refresh:
+            with self._guard:
+                hit = self._cache.get(industry_id)
+            if hit and time.monotonic() - hit[0] < SNAPSHOT_TTL_SECONDS:
+                return hit[1].model_copy(update={"stale": hit[2], "refreshing": industry_id in self._refreshing})
+
         warnings: list[str] = []
+        stale: list = []
         if force_refresh:
             warnings += sync.refresh(industry.companies, industry.id)
-            stale = []
         else:
             missing, stale = sync.freshness(industry.companies)
-            if missing:
+            if missing and len(missing) < len(industry.companies):
+                # Some companies are already stored: show those now and fetch
+                # the rest in the background (the client polls while
+                # refreshing) instead of holding the page on the exchange.
+                self.refresh_in_background(industry_id, missing)
+            elif missing:
                 warnings += sync.refresh(missing, industry.id)
             if self.settings.effective_demo_mode:
                 stale = []
@@ -75,11 +93,11 @@ class IndustryService:
                 self.refresh_in_background(industry_id, stale)
 
         snap = build_snapshot(industry, mode=self.mode)
-        return snap.model_copy(update={
-            "stale": bool(stale),
-            "refreshing": industry_id in self._refreshing,
-            "warnings": [*snap.warnings, *warnings],
-        })
+        snap = snap.model_copy(update={"warnings": [*snap.warnings, *warnings]})
+        if not warnings:
+            with self._guard:
+                self._cache[industry_id] = (time.monotonic(), snap, bool(stale))
+        return snap.model_copy(update={"stale": bool(stale), "refreshing": industry_id in self._refreshing})
 
     def refresh_in_background(self, industry_id: str, refs=None) -> None:
         industry = get_industry(industry_id)
@@ -98,6 +116,8 @@ class IndustryService:
                     todo = missing + ([] if self.settings.effective_demo_mode else stale)
                 if todo:
                     sync.refresh(todo, industry.id)
+                    with self._guard:
+                        self._cache.pop(industry_id, None)
             except Exception:  # noqa: BLE001
                 logger.exception("Background refresh failed for industry=%s", industry_id)
             finally:

@@ -9,6 +9,7 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.middleware.gzip import GZipMiddleware
 from starlette.middleware.sessions import SessionMiddleware
 
 from fastapi import Depends
@@ -66,16 +67,29 @@ if settings.cors_origin_list:
         allow_methods=["GET", "POST", "OPTIONS"], allow_headers=["Content-Type"],
     )
 
+app.add_middleware(GZipMiddleware, minimum_size=500)
+
 app.include_router(public_router, prefix="/api")
 app.include_router(auth_router, prefix="/api")
 app.include_router(router, prefix="/api", dependencies=[Depends(require_session)])
+
+class ImmutableStaticFiles(StaticFiles):
+    """Vite fingerprints everything under /assets (content hash in the file
+    name), so browsers can keep it for a year instead of re-fetching."""
+
+    async def get_response(self, path, scope):
+        response = await super().get_response(path, scope)
+        if response.status_code == 200:
+            response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+        return response
+
 
 FRONTEND_DIR = BASE_DIR / "frontend" / "dist"
 if not FRONTEND_DIR.exists():
     FRONTEND_DIR = BASE_DIR / "frontend"
 if FRONTEND_DIR.exists():
     if (FRONTEND_DIR / "assets").exists():
-        app.mount("/assets", StaticFiles(directory=str(FRONTEND_DIR / "assets")), name="assets")
+        app.mount("/assets", ImmutableStaticFiles(directory=str(FRONTEND_DIR / "assets")), name="assets")
     app.mount("/static", StaticFiles(directory=str(FRONTEND_DIR)), name="static")
 
     @app.get("/")
