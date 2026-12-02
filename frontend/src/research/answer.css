@@ -99,3 +99,31 @@
 .dba-table tr.focus { background: rgba(255,255,255,.02); }
 .dba-next { background: rgba(255,255,255,.02); border-color: var(--border); }
 .dba-next.strong { background: var(--warning-soft); border-color: rgba(240,189,102,.3); }
+
+/* Quick brief: web news/risks/outlook with numbered citations */
+.dba-brief { padding: 16px 18px; border: 1px solid var(--border-subtle); border-left: 2px solid var(--accent); border-radius: 0 12px 12px 0; background: var(--accent-soft); }
+.dba-brief .section-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.dba-brief .eyebrow { display: inline-flex; align-items: center; gap: 5px; }
+.dba-brief-wait { display: flex; align-items: center; gap: 7px; margin: 0; color: var(--text-muted); font-size: 13px; }
+.dba-brief-points { margin: 0; padding-left: 18px; display: grid; gap: 8px; color: var(--text-primary); font-size: 13.5px; line-height: 1.55; }
+.dba-brief-points .cite { display: inline-grid; place-items: center; min-width: 17px; height: 17px; margin-left: 2px; padding: 0 4px; border-radius: 999px; color: var(--accent-strong); background: var(--surface); border: 1px solid var(--border-subtle); font: 600 10px/1 'DM Mono', monospace; text-decoration: none; vertical-align: 1px; }
+.dba-brief-points .cite:hover { border-color: var(--accent); }
+.dba-brief-sources { margin: 12px 0 0; padding-left: 22px; display: grid; gap: 3px; font-size: 11.5px; color: var(--text-muted); }
+.dba-brief-sources a { color: var(--text-secondary); overflow-wrap: anywhere; }
+.dba-brief-sources span { color: var(--text-muted); }
+.dba-brief .dba-note { color: var(--text-muted); }
+
+/* Not answered: which company, or whether to run web research */
+.ask-panel { margin-top: 18px; padding: 18px 20px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); animation: panel-in 320ms var(--ease); }
+.ask-head { display: flex; gap: 12px; align-items: flex-start; color: var(--accent-strong); }
+.ask-head > svg { flex: 0 0 auto; margin-top: 2px; }
+.ask-head div { display: flex; flex-direction: column; gap: 3px; }
+.ask-head strong { color: var(--ink, var(--text-primary)); font-size: 14.5px; }
+.ask-head span { color: var(--text-muted); font-size: 12.5px; line-height: 1.5; }
+.ask-options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.ask-options button { display: inline-flex; align-items: baseline; gap: 7px; padding: 8px 12px; border: 1px solid var(--border-subtle); border-radius: 10px; background: var(--surface-hover); color: var(--text-primary); font-size: 13px; text-align: left; transition: border-color 120ms ease, background 120ms ease; }
+.ask-options button:hover { border-color: var(--accent); background: var(--accent-soft); }
+.ask-options em { color: var(--text-muted); font: 500 10.5px 'DM Mono', monospace; font-style: normal; }
+.ask-research { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border); }
+.ask-research span { color: var(--text-muted); font-size: 12.5px; line-height: 1.5; }
+@media (max-width: 700px) { .ask-research { flex-direction: column; align-items: stretch; } .ask-options button { width: 100%; } }

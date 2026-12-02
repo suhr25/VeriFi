@@ -76,6 +76,20 @@ def answer_question(req: ResearchRequest, db: Session = Depends(db_session), pri
     return result
 
 
+@router.post("/answer/brief")
+def answer_brief(req: ResearchRequest):
+    """News, risks and outlook for the companies a question names, in seconds:
+    one web search per company and one short LLM summary citing the results."""
+    from app.answer import brief
+
+    intent = answer_intent.parse(req.query)
+    if not intent.companies:
+        raise HTTPException(status_code=422, detail="Name an NSE-listed company to get a brief.")
+    if not brief.search_available():
+        raise HTTPException(status_code=503, detail="Web search isn't configured, so only stored filings can be shown.")
+    return brief.build_brief(req.query, intent.companies, intent.qualitative_terms)
+
+
 @router.get("/industries", response_model=list[IndustrySummary])
 def get_industries():
     return list_industries()
@@ -95,6 +109,30 @@ def get_industry_snapshot(industry_id: str, refresh: bool = False):
     if snapshot is None:
         raise HTTPException(status_code=404, detail="industry not found")
     return snapshot
+
+
+@router.get("/companies")
+def get_company_directory():
+    """Every NSE-listed company with its headline figures from stored filings."""
+    from app.industry.directory import get_directory
+
+    return get_directory()
+
+
+@router.get("/companies/{symbol}")
+def get_company(symbol: str):
+    """One listed company's full metrics and checks; its filings are fetched
+    from NSE first when VeriFi holds none."""
+    from app.industry.directory import company_detail
+
+    try:
+        detail = company_detail(symbol)
+    except Exception as exc:  # noqa: BLE001
+        logger.exception("Company detail failed for %s", symbol)
+        raise HTTPException(status_code=502, detail=f"Could not load company data: {exc}") from exc
+    if detail is None:
+        raise HTTPException(status_code=404, detail="No NSE-listed company with that symbol or name.")
+    return detail
 
 
 @router.post("/research", response_model=ResearchRun, status_code=202)
@@ -172,6 +210,41 @@ def _ipo_summary(row) -> IpoSummary:
     )
 
 
+@router.get("/ipos/catalog")
+def ipo_catalog(q: str = "", board: str = "", status: str = "", limit: int = 60):
+    """Every company IPO on NSE (open, upcoming, closed, listed; mainboard and
+    SME), searchable by company name or symbol."""
+    from app.ipo import catalog
+
+    return catalog.search(q, board=board, status=status, limit=max(1, min(limit, 300)))
+
+
+@router.get("/ipos/nse/{symbol}")
+def ipo_nse_detail(symbol: str):
+    from app.ipo import catalog
+
+    d = catalog.detail(symbol)
+    if d is None:
+        raise HTTPException(status_code=404, detail="No NSE IPO with that symbol.")
+    return d
+
+
+@router.post("/ipos/nse/{symbol}/ask")
+def ipo_nse_ask(symbol: str, req: IpoAskRequest):
+    """Answers from the exchange's issue details and stored results, and from
+    web search results for what the exchange doesn't publish (GMP, listing
+    gains, analyst views) - each answer cites its sources."""
+    from app.ipo import catalog
+
+    question = req.question.strip()
+    if not question:
+        raise HTTPException(status_code=400, detail="question must not be empty")
+    out = catalog.ask(symbol, question)
+    if out is None:
+        raise HTTPException(status_code=404, detail="No NSE IPO with that symbol.")
+    return out
+
+
 @router.get("/ipos", response_model=list[IpoSummary])
 def list_ipos(board: str = "mainboard", db: Session = Depends(db_session)):
     """Upcoming/open/closed/listed IPOs, soonest-closing first. board="" returns every board."""
@@ -195,6 +268,7 @@ def get_ipo(ipo_id: str, db: Session = Depends(db_session)):
 
 IPO_ASK_SYSTEM_PROMPT = (
     "You answer questions about an IPO using ONLY the excerpt of its official report given below. "
+    "The excerpt is several sections of the report joined by [...]; read all of them before answering. "
     "Never use outside knowledge, never guess, and never state a number that is not in the excerpt. "
     "If the excerpt does not contain the answer, say plainly that the report does not mention it - "
     "do not speculate about what it might say."

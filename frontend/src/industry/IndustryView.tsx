@@ -10,7 +10,7 @@ import { useCountUp } from "../lib/motion";
 import { Tabs } from "../components/Tabs";
 import { Carousel } from "../components/Carousel";
 import { DotStrip, QuarterBars, ShareBars } from "./charts";
-import { DETAIL_METRICS, METRICS, POSITIONING_METRICS, TABLE_COLUMNS, median, rank, value, type MetricKey } from "./metrics";
+import { MetricsContext, metricSet, median, rank, reported, useMetrics, value, type MetricKey } from "./metrics";
 
 type View = "peers" | "positioning" | "share";
 
@@ -22,7 +22,7 @@ const VIEWS: { id: View; label: string; icon: typeof BarChart3 }[] = [
 
 const INSIGHT_ICON: Record<string, typeof BarChart3> = {
   concentration: PieChart, growth: TrendingUp, profitability: Wallet, valuation: Gauge,
-  earnings: Sparkles, data: ShieldCheck,
+  earnings: Sparkles, quality: BadgeCheck, data: ShieldCheck,
 };
 
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
@@ -30,12 +30,16 @@ const fmtDate = (iso: string) => new Date(iso).toLocaleDateString("en-IN", { day
 const REFRESH_POLL_MS = 3000;
 const MAX_REFRESH_POLLS = 8;
 
-export function IndustryView({ industryId, onDeepDive }: { industryId: string; onDeepDive: (query: string) => void }) {
+const TAPE_MAX = 30;
+const PAGE_ROWS = 50;
+const CHIP_MAX = 12;
+
+export function IndustryView({ industryId, onDeepDive, initialSelected = null }: { industryId: string; onDeepDive: (query: string) => void; initialSelected?: string | null }) {
   const [snap, setSnap] = useState<IndustrySnapshot | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [view, setView] = useState<View>("peers");
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string | null>(initialSelected);
   const [, setTick] = useState(0);
 
   const load = useCallback(async (refresh = false) => {
@@ -58,6 +62,8 @@ export function IndustryView({ industryId, onDeepDive }: { industryId: string; o
 
   const companies = useMemo(() => (snap?.companies ?? []).filter((c) => c.available), [snap]);
   const selectedCompany = companies.find((c) => c.symbol === selected) ?? null;
+  const profile = snap?.industry.profile ?? "general";
+  const ms = useMemo(() => metricSet(profile), [profile]);
 
   if (!snap) {
     return error
@@ -68,7 +74,10 @@ export function IndustryView({ industryId, onDeepDive }: { industryId: string; o
   const agg = snap.aggregates;
   const verified = companies.filter((c) => c.verification_status === "verified").length;
 
+  const rev = ms.revenue.toLowerCase();
+  const opDef = ms.defs.operating_margin;
   return (
+    <MetricsContext.Provider value={ms}>
     <div className="industry">
       <section className="ind-hero">
         <div>
@@ -91,16 +100,20 @@ export function IndustryView({ industryId, onDeepDive }: { industryId: string; o
         </div>
       </section>
 
-      <IndustryTape companies={companies} />
+      <IndustryTape companies={companies} revenue={ms.revenue} />
 
       {error && <div className="error-panel"><AlertTriangle size={18} /><div><strong>Refresh failed - showing the last loaded data</strong><span>{error}</span></div><button type="button" onClick={() => setError("")} aria-label="Dismiss"><X size={16} /></button></div>}
       {snap.warnings.length > 0 && <div className="warn-strip"><AlertTriangle size={14} /><span>{snap.warnings.join(" · ")}</span></div>}
 
       <section className="kpi-row" aria-label="Industry summary">
-        <Kpi label="Industry revenue (TTM)" num={snap.concentration.total_revenue} fmt={inr} detail={`${companies.length} companies · ${snap.concentration.largest} ${pct(snap.concentration.largest_share, 0)}`} />
-        <Kpi label="Median revenue growth" num={agg.revenue_growth_yoy?.median} fmt={(v) => pct(v, 1, true)} detail={`range ${pct(agg.revenue_growth_yoy?.min, 0)} to ${pct(agg.revenue_growth_yoy?.max, 0)}`} />
-        <Kpi label="Median operating margin" num={agg.operating_margin?.median} fmt={(v) => pct(v)} detail={`${pct(agg.operating_margin?.weighted_mean)} industry-wide`} />
-        <Kpi label="Median net margin" num={agg.profit_margin?.median} fmt={(v) => pct(v)} detail={`${pct(agg.profit_margin?.weighted_mean)} industry-wide`} />
+        <Kpi label={`Industry ${rev} (TTM)`} num={snap.concentration.total_revenue} fmt={inr} detail={`${companies.length} companies · ${snap.concentration.largest} ${pct(snap.concentration.largest_share, 0)}`} />
+        <Kpi label={`Median ${rev} growth`} num={agg.revenue_growth_yoy?.median} fmt={(v) => pct(v, 1, true)} detail={`range ${pct(agg.revenue_growth_yoy?.min, 0)} to ${pct(agg.revenue_growth_yoy?.max, 0)}`} />
+        {profile === "insurer"
+          ? <Kpi label="Median solvency ratio" num={agg.solvency_ratio?.median} fmt={ms.defs.solvency_ratio.format} detail={`range ${ms.defs.solvency_ratio.format(agg.solvency_ratio?.min)} to ${ms.defs.solvency_ratio.format(agg.solvency_ratio?.max)} · minimum 1.50x`} />
+          : <Kpi label={`Median ${opDef.label.toLowerCase()}`} num={agg.operating_margin?.median} fmt={(v) => pct(v)} detail={`${pct(agg.operating_margin?.weighted_mean)} industry-wide`} />}
+        {profile === "bank"
+          ? <Kpi label="Median cost-to-income" num={agg.cost_to_income?.median} fmt={(v) => pct(v)} detail={`${pct(agg.cost_to_income?.weighted_mean)} industry-wide · lower is leaner`} />
+          : <Kpi label="Median net margin" num={agg.profit_margin?.median} fmt={(v) => pct(v)} detail={`${pct(agg.profit_margin?.weighted_mean)} industry-wide`} />}
         <Kpi label="Median profit growth" num={agg.earnings_growth_yoy?.median} fmt={(v) => pct(v, 1, true)} detail={`range ${pct(agg.earnings_growth_yoy?.min, 0)} to ${pct(agg.earnings_growth_yoy?.max, 0)}`} />
       </section>
 
@@ -136,12 +149,13 @@ export function IndustryView({ industryId, onDeepDive }: { industryId: string; o
 
       {selectedCompany && <CompanyPanel company={selectedCompany} companies={companies} snap={snap} onClose={() => setSelected(null)} onDeepDive={onDeepDive} />}
     </div>
+    </MetricsContext.Provider>
   );
 }
 
-function IndustryTape({ companies }: { companies: CompanyMetrics[] }) {
+function IndustryTape({ companies, revenue }: { companies: CompanyMetrics[]; revenue: string }) {
   if (!companies.length) return null;
-  const run = [...companies].sort((a, b) => (b.revenue_ttm ?? 0) - (a.revenue_ttm ?? 0)).map((c) => {
+  const run = [...companies].sort((a, b) => (b.revenue_ttm ?? 0) - (a.revenue_ttm ?? 0)).slice(0, TAPE_MAX).map((c) => {
     const g = c.revenue_growth_yoy;
     const dir = g == null ? "" : g >= 0 ? "up" : "down";
     return (
@@ -153,8 +167,8 @@ function IndustryTape({ companies }: { companies: CompanyMetrics[] }) {
     );
   });
   return (
-    <div className="ind-tape" aria-label="Revenue over the last 12 months and year-on-year growth, by company">
-      <span className="ind-tape-label">TTM REV · YOY</span>
+    <div className="ind-tape" aria-label={`${revenue} over the last 12 months and year-on-year growth, by company`}>
+      <span className="ind-tape-label">TTM {revenue === "Revenue" ? "REV" : revenue.toUpperCase()} · YOY</span>
       <div className="ind-tape-track">
         <div className="ind-tape-run">{run}</div>
         <div className="ind-tape-run" aria-hidden="true">{run}</div>
@@ -186,14 +200,22 @@ function VerifyBadge({ status }: { status: CompanyMetrics["verification_status"]
 
 
 function PeerTable({ companies, snap, onSelect, selected }: { companies: CompanyMetrics[]; snap: IndustrySnapshot; onSelect: (s: string) => void; selected: string | null }) {
+  const { defs: METRICS, table } = useMetrics();
+  const TABLE_COLUMNS = useMemo(() => reported(table, companies), [table, companies]);
   const [sortKey, setSortKey] = useState<MetricKey>("revenue_ttm");
   const [desc, setDesc] = useState(true);
-  const rows = useMemo(() => [...companies].sort((a, b) => {
+  const [query, setQuery] = useState("");
+  const [limit, setLimit] = useState(PAGE_ROWS);
+  const big = companies.length > PAGE_ROWS;
+  const sorted = useMemo(() => [...companies].sort((a, b) => {
     const av = value(a, sortKey), bv = value(b, sortKey);
     if (av === null) return 1;
     if (bv === null) return -1;
     return desc ? bv - av : av - bv;
   }), [companies, sortKey, desc]);
+  const q = query.trim().toLowerCase();
+  const matched = q ? sorted.filter((c) => c.name.toLowerCase().includes(q) || c.nse.toLowerCase().includes(q)) : sorted;
+  const rows = matched.slice(0, limit);
   const sortBy = (key: MetricKey) => { if (key === sortKey) setDesc(!desc); else { setSortKey(key); setDesc(METRICS[key].better !== false); } };
   const best = (key: MetricKey) => {
     const def = METRICS[key];
@@ -208,6 +230,13 @@ function PeerTable({ companies, snap, onSelect, selected }: { companies: Company
         <div><span className="eyebrow">Side by side</span><h3>Peer comparison</h3></div>
         <span className="source-count">Sort by any column · open a row for detail · <b className="best-key">●</b> best in group</span>
       </div>
+      {big && (
+        <div className="peer-tools">
+          <input type="search" className="peer-search" placeholder={`Search ${companies.length} companies`} aria-label="Search companies"
+            value={query} onChange={(e) => { setQuery(e.target.value); setLimit(PAGE_ROWS); }} />
+          <span className="source-count">{matched.length === companies.length ? `${companies.length} companies` : `${matched.length} of ${companies.length} match`}</span>
+        </div>
+      )}
       <div className="table-wrap peer-wrap">
         <table className="peer-table">
           <thead>
@@ -247,23 +276,42 @@ function PeerTable({ companies, snap, onSelect, selected }: { companies: Company
           </tfoot>
         </table>
       </div>
+      {matched.length > rows.length && (
+        <div className="peer-more">
+          <button type="button" className="button button-secondary" onClick={() => setLimit(limit + PAGE_ROWS)}>Show {Math.min(PAGE_ROWS, matched.length - rows.length)} more</button>
+          <button type="button" className="button button-ghost" onClick={() => setLimit(matched.length)}>Show all {matched.length}</button>
+        </div>
+      )}
     </div>
   );
 }
 
 
 function Positioning({ companies, selected, onSelect }: { companies: CompanyMetrics[]; selected: string | null; onSelect: (s: string) => void }) {
+  const { positioning } = useMetrics();
+  const POSITIONING_METRICS = reported(positioning, companies);
   const [focus, setFocus] = useState<string | null>(selected);
   const active = focus ?? selected;
+  // A big sector: chips for the largest companies, a picker for the rest.
+  const bySize = useMemo(() => [...companies].sort((a, b) => (b.revenue_ttm ?? 0) - (a.revenue_ttm ?? 0)), [companies]);
+  const chips = bySize.slice(0, CHIP_MAX);
+  const others = [...bySize.slice(CHIP_MAX)].sort((a, b) => a.short_name.localeCompare(b.short_name));
   return (
     <div>
       <div className="panel-heading">
         <div><span className="eyebrow">Where each company sits</span><h3>Peer positioning</h3></div>
         <div className="claim-filters focus-chips" role="group" aria-label="Highlight a company">
-          {companies.map((c) => (
+          {chips.map((c) => (
             <button type="button" key={c.symbol} className={active === c.symbol ? "active" : ""} aria-pressed={active === c.symbol}
               onClick={() => setFocus(active === c.symbol ? null : c.symbol)}>{c.short_name}</button>
           ))}
+          {others.length > 0 && (
+            <select className="focus-select" aria-label="Highlight another company" value={others.some((c) => c.symbol === active) ? active ?? "" : ""}
+              onChange={(e) => setFocus(e.target.value || null)}>
+              <option value="">{others.length} more…</option>
+              {others.map((c) => <option key={c.symbol} value={c.symbol}>{c.short_name}</option>)}
+            </select>
+          )}
         </div>
       </div>
       <p className="panel-lede">Each row is one metric; each dot a company. The tick marks the peer median. Pick a company above to follow it across every metric.</p>
@@ -277,17 +325,18 @@ function Positioning({ companies, selected, onSelect }: { companies: CompanyMetr
 
 function ConcentrationPanel({ snap, companies, selected, onSelect }: { snap: IndustrySnapshot; companies: CompanyMetrics[]; selected: string | null; onSelect: (s: string) => void }) {
   const c = snap.concentration;
+  const rev = useMetrics().revenue.toLowerCase();
   const hhiPts = c.hhi != null ? Math.round(c.hhi * 10000) : null;
   const band = hhiPts == null ? "" : hhiPts >= 2500 ? "highly concentrated" : hhiPts >= 1500 ? "moderately concentrated" : "unconcentrated";
   return (
     <div className="split">
       <div>
-        <div className="panel-heading"><div><span className="eyebrow">Who earns the revenue</span><h3>Share of industry revenue</h3></div></div>
+        <div className="panel-heading"><div><span className="eyebrow">Who earns the {rev}</span><h3>Share of industry {rev}</h3></div></div>
         <ShareBars companies={companies} selected={selected} onSelect={onSelect} />
       </div>
       <aside className="stat-stack">
-        <Stat label="Top-3 share" value={pct(c.top3_share, 0)} note="of the ten companies' combined revenue is earned by the three largest." />
-        <Stat label="Effective number of companies" value={plain(c.effective_companies, 1)} note={`Revenue is spread as if across ${plain(c.effective_companies, 1)} equal-sized companies, not ${companies.length}.`} />
+        <Stat label="Top-3 share" value={pct(c.top3_share, 0)} note={`of the ${companies.length} companies' combined ${rev} is earned by the three largest.`} />
+        <Stat label="Effective number of companies" value={plain(c.effective_companies, 1)} note={`${rev[0].toUpperCase() + rev.slice(1)} is spread as if across ${plain(c.effective_companies, 1)} equal-sized companies, not ${companies.length}.`} />
         <Stat label="Herfindahl-Hirschman index" value={hhiPts != null ? hhiPts.toLocaleString("en-IN") : "—"} note={`On the 0–10,000 scale competition regulators use: ${band}.`} />
       </aside>
     </div>
@@ -299,7 +348,14 @@ function Stat({ label, value: v, note }: { label: string; value: string; note: s
 }
 
 
-function CompanyPanel({ company: c, companies, snap, onClose, onDeepDive }: { company: CompanyMetrics; companies: CompanyMetrics[]; snap: IndustrySnapshot; onClose: () => void; onDeepDive: (q: string) => void }) {
+export function CompanyPanel({ company: c, companies, snap, onClose, onDeepDive, sectorName, onOpenSector }: {
+  company: CompanyMetrics; companies: CompanyMetrics[]; snap?: IndustrySnapshot | null; onClose: () => void; onDeepDive: (q: string) => void;
+  /** Standalone use (the company directory): the company's sector name, or null when it has none. */
+  sectorName?: string | null; onOpenSector?: () => void;
+}) {
+  const peers = companies.length > 1;
+  const { defs: METRICS, detail, revenue } = useMetrics();
+  const DETAIL_METRICS = reported(detail, companies);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
@@ -317,19 +373,27 @@ function CompanyPanel({ company: c, companies, snap, onClose, onDeepDive }: { co
 
         <div className="drawer-body">
           <div className="drawer-top">
-            <div><span className="eyebrow">Revenue (TTM)</span><strong>{inr(c.revenue_ttm)}</strong><small>{pct(c.revenue_share)} of industry revenue</small></div>
+            <div><span className="eyebrow">{revenue} (TTM)</span><strong>{inr(c.revenue_ttm)}</strong><small>{peers ? `${pct(c.revenue_share)} of industry ${revenue.toLowerCase()}` : `latest quarter ${c.latest_quarter ? fmtDate(c.latest_quarter) : "—"}`}</small></div>
             <div><span className="eyebrow">Net profit (TTM)</span><strong>{inr(c.net_income_ttm)}</strong><small>{pct(c.profit_margin)} net margin</small></div>
             <div><span className="eyebrow">Shares in issue</span><strong>{c.shares_outstanding ? (c.shares_outstanding / 1e7).toLocaleString("en-IN", { maximumFractionDigits: 2 }) + " Cr" : "—"}</strong><small>from latest filing</small></div>
           </div>
 
-          <section>
+          {sectorName !== undefined && (
+            <section className="drawer-sector">
+              {sectorName
+                ? <p>Sector: <strong>{sectorName}</strong> (NSE classification).{onOpenSector && <> <button type="button" className="link-button" onClick={onOpenSector}>Compare with its peers <ChevronRight size={13} /></button></>}</p>
+                : <p>NSE doesn't publish a sector for this company (it is outside the NIFTY Total Market and Microcap 250 indices), so it has no peer group here.</p>}
+            </section>
+          )}
+
+          {peers && <section>
             <div className="section-title"><span className="eyebrow">Versus {companies.length - 1} peers</span></div>
             <div className="vs-grid">
               {DETAIL_METRICS.map((key) => {
                 const def = METRICS[key];
                 const v = value(c, key);
-                const med = snap.aggregates[key]?.median ?? median(companies.map((x) => value(x, key)).filter((n): n is number => n !== null));
-                const r = rank(companies, c, key);
+                const med = snap?.aggregates[key]?.median ?? median(companies.map((x) => value(x, key)).filter((n): n is number => n !== null));
+                const r = rank(companies, c, key, METRICS);
                 const above = v !== null && med != null ? v > med : null;
                 const good = above === null || def.better === null ? null : above === def.better;
                 return (
@@ -344,11 +408,11 @@ function CompanyPanel({ company: c, companies, snap, onClose, onDeepDive }: { co
                 );
               })}
             </div>
-          </section>
+          </section>}
 
           <section>
-            <div className="section-title"><span className="eyebrow">Quarterly revenue · consolidated, as filed</span></div>
-            <QuarterBars quarters={c.quarters} />
+            <div className="section-title"><span className="eyebrow">Quarterly {revenue.toLowerCase()} · consolidated, as filed</span></div>
+            <QuarterBars quarters={c.quarters} revenueLabel={revenue} />
           </section>
 
           <section>

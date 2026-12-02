@@ -178,6 +178,12 @@ export const api = {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ query }),
   }),
+  // News, risks and outlook in seconds: web search snippets summarised with citations.
+  brief: (query: string) => fetchJson<Brief>("/api/answer/brief", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query }),
+  }),
   startResearch: (query: string, fresh = false) => fetchJson<ResearchRun>("/api/research", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -191,6 +197,8 @@ export const api = {
 };
 
 
+export type IndustryProfile = "general" | "lender" | "bank" | "insurer";
+
 export interface IndustrySummary {
   id: string;
   name: string;
@@ -198,6 +206,9 @@ export interface IndustrySummary {
   universe: string;
   description: string;
   company_count: number;
+  profile?: IndustryProfile;
+  /** Generated from NSE's sector classification rather than hand-picked. */
+  auto?: boolean;
 }
 
 export type CheckStatus = "verified" | "mismatch" | "unavailable";
@@ -232,6 +243,7 @@ export interface CompanyMetrics {
   symbol: string;
   nse: string;
   tier: string;
+  profile?: IndustryProfile;
   available: boolean;
   error?: string | null;
   shares_outstanding?: number | null;
@@ -243,6 +255,12 @@ export interface CompanyMetrics {
   operating_margin?: number | null;
   profit_margin?: number | null;
   revenue_share?: number | null;
+  net_interest_income_ttm?: number | null;
+  cost_to_income?: number | null;
+  gross_npa_pct?: number | null;
+  net_npa_pct?: number | null;
+  solvency_ratio?: number | null;
+  expense_ratio?: number | null;
   latest_quarter?: string | null;
   quarters: QuarterPoint[];
   checks: CrossCheck[];
@@ -284,6 +302,42 @@ export interface IndustrySnapshot {
   insights: { kind: string; title: string; detail: string }[];
   warnings: string[];
 }
+
+export interface DirectoryRow {
+  symbol: string;
+  name: string;
+  sector_id: string | null;
+  sector: string | null;
+  tier: string | null;
+  profile: IndustryProfile;
+  available: boolean;
+  latest_quarter: string | null;
+  revenue_ttm: number | null;
+  net_income_ttm: number | null;
+  revenue_growth_yoy: number | null;
+  earnings_growth_yoy: number | null;
+  profit_margin: number | null;
+  verification_status: CheckStatus;
+}
+
+export interface CompanyDirectory {
+  companies: DirectoryRow[];
+  total: number;
+  with_results: number;
+  sectors: number;
+  built_seconds: number;
+}
+
+export interface CompanyDetail {
+  company: CompanyMetrics;
+  sector: IndustrySummary | null;
+  warnings: string[];
+}
+
+export const companyApi = {
+  directory: () => fetchJson<CompanyDirectory>("/api/companies"),
+  detail: (symbol: string) => fetchJson<CompanyDetail>(`/api/companies/${encodeURIComponent(symbol)}`),
+};
 
 export const industryApi = {
   list: () => fetchJson<IndustrySummary[]>("/api/industries"),
@@ -365,6 +419,7 @@ export interface DatabaseAnswer {
   answered_from: "database";
   query: string;
   intent: "company" | "comparison";
+  industry_id?: string | null;
   companies: CompanyMetrics[];
   focus_metrics: string[];
   period_label?: string | null;
@@ -379,7 +434,28 @@ export interface DatabaseAnswer {
   warnings: string[];
 }
 
-export interface NotAnswered { answered: false; reason: string }
+export interface NotAnswered {
+  answered: false;
+  reason: string;
+  // ambiguous: a name several listed companies share; no_company: none
+  // recognised; no_data: the company has no readable filings.
+  kind: "ambiguous" | "no_company" | "no_data";
+  phrase?: string | null;
+  options: { symbol: string; name: string }[];
+}
+
+export interface BriefPoint { text: string; sources: number[] }
+export interface BriefSource { n: number; title: string; url: string; publisher: string; date?: string | null; company: string }
+export interface Brief {
+  query: string;
+  companies: string[];
+  topic: string;
+  points: BriefPoint[];
+  sources: BriefSource[];
+  llm: boolean;
+  elapsed_ms: number;
+  cached: boolean;
+}
 
 
 export interface IpoSummary {
@@ -416,7 +492,64 @@ export interface IpoAskResponse {
   excerpt?: string | null;
 }
 
+/** One IPO from NSE's own issue lists (any company, mainboard or SME). */
+export interface NseIpo {
+  symbol: string;
+  company_name: string;
+  board: "mainboard" | "sme";
+  status: "open" | "upcoming" | "closed" | "listed";
+  open_date?: string | null;
+  close_date?: string | null;
+  listing_date?: string | null;
+  price_band_low?: number | null;
+  price_band_high?: number | null;
+  issue_price?: number | null;
+  subscription_times?: number | null;
+  stored_id?: string | null;
+}
+
+export interface NseIpoSearch {
+  total: number;
+  counts: Record<"open" | "upcoming" | "closed" | "listed", number>;
+  items: NseIpo[];
+}
+
+export interface NseIpoDetail extends NseIpo {
+  issue: Record<string, string>;
+  links: { label: string; url: string }[];
+  subscription: { category: string; offered?: string; bid?: string; times: number }[];
+  nse_url: string;
+  financials?: {
+    period_end: string;
+    revenue_ttm_cr?: number | null;
+    net_income_ttm_cr?: number | null;
+    operating_margin_pct?: number | null;
+    net_margin_pct?: number | null;
+    quarters: { period_end: string; revenue_cr?: number | null; net_income_cr?: number | null }[];
+  } | null;
+}
+
+export interface NseIpoAnswer {
+  symbol: string;
+  question: string;
+  answer: string;
+  llm: boolean;
+  sources: { n: number; title: string; url: string; publisher: string; date?: string | null; snippet?: string }[];
+  elapsed_ms: number;
+  cached: boolean;
+}
+
 export const ipoApi = {
+  catalog: (params: { q?: string; board?: string; status?: string; limit?: number }) => {
+    const qs = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== undefined && v !== "").map(([k, v]) => [k, String(v)]));
+    return fetchJson<NseIpoSearch>(`/api/ipos/catalog?${qs}`);
+  },
+  nseDetail: (symbol: string) => fetchJson<NseIpoDetail>(`/api/ipos/nse/${encodeURIComponent(symbol)}`),
+  nseAsk: (symbol: string, question: string) => fetchJson<NseIpoAnswer>(`/api/ipos/nse/${encodeURIComponent(symbol)}/ask`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ question }),
+  }),
   list: (board = "mainboard") => fetchJson<IpoSummary[]>(`/api/ipos?board=${encodeURIComponent(board)}`),
   get: (id: string) => fetchJson<IpoDetail>(`/api/ipos/${id}`),
   ask: (id: string, question: string) => fetchJson<IpoAskResponse>(`/api/ipos/${id}/ask`, {

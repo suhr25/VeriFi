@@ -14,4 +14,4 @@ if [ ! -f ".env" ]; then
     echo "Created .env from .env.example (DEMO_MODE=true by default)."
 fi
 
-./.venv/bin/python -m uvicorn app.main:app --reload --port 8000
+./.venv/bin/python -m uvicorn app.main:app --reload --reload-dir app --port 8000

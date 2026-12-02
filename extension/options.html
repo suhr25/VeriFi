@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Verify with VeriFi - settings</title>
+  <style>
+    body { font: 14px/1.5 system-ui, sans-serif; background: #061318; color: #e9f4f1; margin: 0; padding: 16px; min-width: 320px; }
+    h1 { font-size: 16px; margin: 0 0 8px; }
+    label { display: block; font-size: 12.5px; color: #a6c1bc; margin: 10px 0 4px; }
+    input { width: 100%; box-sizing: border-box; background: #071519; color: #e9f4f1; border: 1px solid rgba(190,236,228,.2); border-radius: 5px; padding: 8px; }
+    button { margin-top: 10px; background: #3fd6c4; color: #042521; border: 0; border-radius: 5px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
+    p { color: #7a9893; font-size: 12.5px; }
+    #status { color: #4fcf9e; }
+    #status.error { color: #f2857a; }
+  </style>
+</head>
+<body>
+  <h1>Verify with VeriFi</h1>
+  <p>Select text on any page, right-click and choose <strong>Verify with VeriFi</strong>. The text opens on VeriFi's verify page for you to review; nothing is checked until you press Check claim.</p>
+  <form id="form">
+    <label for="base">VeriFi address</label>
+    <input id="base" type="url" required placeholder="http://localhost:8000" />
+    <button type="submit">Save</button>
+    <p id="status" role="status"></p>
+  </form>
+  <script src="options.js"></script>
+</body>
+</html>

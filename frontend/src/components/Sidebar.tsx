@@ -1,5 +1,5 @@
-import { useEffect, type ReactNode } from "react";
-import { PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
+import { ChevronDown, PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
 import { BrandMark } from "./Brand";
 import { initials, sessionEnds } from "./UserMenu";
 import type { SessionUser } from "../services/api";
@@ -12,10 +12,29 @@ export interface NavItem {
   active?: boolean;
   badge?: ReactNode;
   sub?: boolean;
-  onSelect: () => void;
+  onSelect?: () => void;
+  /** A dropdown: clicking it shows or hides these items. */
+  children?: NavItem[];
 }
 
-export interface NavSection { label: string; items: NavItem[] }
+/** collapsible sections can be minimised from their heading; open state is remembered. */
+export interface NavSection { id: string; label: string; items: NavItem[]; collapsible?: boolean }
+
+const OPEN_KEY = "verifi.sidebar.open";
+
+function readOpen(): Record<string, boolean> {
+  try { return JSON.parse(localStorage.getItem(OPEN_KEY) || "{}") ?? {}; } catch { return {}; }
+}
+
+function useOpenState() {
+  const [open, setOpen] = useState<Record<string, boolean>>(readOpen);
+  const toggle = (id: string, fallback: boolean) => setOpen((prev) => {
+    const next = { ...prev, [id]: !(prev[id] ?? fallback) };
+    try { localStorage.setItem(OPEN_KEY, JSON.stringify(next)); } catch { /* private mode */ }
+    return next;
+  });
+  return [open, toggle] as const;
+}
 
 const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
 export const TOGGLE_HINT = isMac ? "⌘B" : "Ctrl+B";
@@ -39,7 +58,32 @@ export function Sidebar({
     return () => window.removeEventListener("keydown", onKey);
   }, [onToggle]);
 
+  const [open, toggleOpen] = useOpenState();
   const demo = user.kind === "demo";
+
+  const renderItem = (item: NavItem): ReactNode => {
+    if (item.children) {
+      // A group holding the active page starts open; otherwise closed until clicked.
+      const fallback = item.children.some((c) => c.active);
+      const isOpen = open[item.id] ?? fallback;
+      return <div className="sb-group" key={item.id}>
+        <button type="button" className={`sb-item sb-group-toggle ${item.sub ? "sub" : ""}`} aria-expanded={isOpen}
+          onClick={() => toggleOpen(item.id, fallback)} data-tip={item.label}>
+          <span className="sb-item-icon">{item.icon}</span>
+          <span className="sb-item-label">{item.label}</span>
+          {item.badge != null && <span className="sb-badge">{item.badge}</span>}
+          <ChevronDown size={14} className={`sb-chevron ${isOpen ? "open" : ""}`} aria-hidden="true" />
+        </button>
+        {isOpen && <div className="sb-group-items">{item.children.map(renderItem)}</div>}
+      </div>;
+    }
+    return <button key={item.id} type="button" className={`sb-item ${item.active ? "active" : ""} ${item.sub ? "sub" : ""}`}
+      onClick={item.onSelect} aria-current={item.active ? "page" : undefined} data-tip={item.label}>
+      <span className="sb-item-icon">{item.icon}</span>
+      <span className="sb-item-label">{item.label}</span>
+      {item.badge != null && <span className="sb-badge">{item.badge}</span>}
+    </button>;
+  };
   return (
     <>
       <div className={`sb-overlay ${mobileOpen ? "show" : ""}`} onClick={onCloseMobile} aria-hidden="true" />
@@ -61,19 +105,17 @@ export function Sidebar({
         </div>
 
         <nav className="sb-nav">
-          {sections.map((section) => (
-            <div className="sb-section" key={section.label}>
-              <span className="sb-label">{section.label}</span>
-              {section.items.map((item) => (
-                <button key={item.id} type="button" className={`sb-item ${item.active ? "active" : ""} ${item.sub ? "sub" : ""}`}
-                  onClick={item.onSelect} aria-current={item.active ? "page" : undefined} data-tip={item.label}>
-                  <span className="sb-item-icon">{item.icon}</span>
-                  <span className="sb-item-label">{item.label}</span>
-                  {item.badge != null && <span className="sb-badge">{item.badge}</span>}
-                </button>
-              ))}
-            </div>
-          ))}
+          {sections.map((section) => {
+            const sectionOpen = !section.collapsible || (open[section.id] ?? true);
+            return <div className="sb-section" key={section.id}>
+              {section.collapsible
+                ? <button type="button" className="sb-label sb-label-toggle" aria-expanded={sectionOpen} onClick={() => toggleOpen(section.id, true)}>
+                    <span>{section.label}</span><ChevronDown size={12} className={`sb-chevron ${sectionOpen ? "open" : ""}`} aria-hidden="true" />
+                  </button>
+                : <span className="sb-label">{section.label}</span>}
+              {sectionOpen && section.items.map(renderItem)}
+            </div>;
+          })}
         </nav>
 
         <div className="sb-foot" data-tip={demo ? "Guest" : user.name}>

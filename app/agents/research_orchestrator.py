@@ -21,7 +21,7 @@ from app.verification.verification_engine import VerificationEngine
 
 logger = logging.getLogger("financial_research_agent.agents.research_orchestrator")
 
-PIPELINE_VERSION = 6
+PIPELINE_VERSION = 7
 
 
 _FINANCIAL_PURPOSES = ("revenue", "income", "profit", "margin", "eps", "earning", "debt", "cash", "ebitda", "growth", "financ")
@@ -30,10 +30,11 @@ _FINANCIAL_PURPOSES = ("revenue", "income", "profit", "margin", "eps", "earning"
 def focus_searches_on_what_the_database_lacks(plan: ResearchPlan, limit: int) -> ResearchPlan:
     from datetime import date
 
-    from app.industry.universe import find_universe_company
+    from app.datastore.research_source import _listed_ref
     from app.schemas import SourceType, SubQuery
 
-    held = {c.name for c in plan.companies if c.resolved and find_universe_company(c.name)}
+    # Any NSE-listed company: its figures come from stored filings.
+    held = {c.name for c in plan.companies if c.resolved and _listed_ref(c)}
     if not held:
         return plan
     year = date.today().year

@@ -12,6 +12,16 @@ from __future__ import annotations
 
 from authlib.integrations.starlette_client import OAuth
 
+# Authlib's HTTP client imports its transport lazily, on the first Google
+# sign-in. Import it here so it loads at startup and a broken install fails
+# loudly then, not in the middle of a user's login.
+from authlib.integrations.httpx_client._compat import httpx2  # noqa: F401
+
+try:
+    import httpcore2  # noqa: F401
+except ImportError:  # older stacks use plain httpx/httpcore
+    import httpcore  # noqa: F401
+
 from app.config import get_settings
 
 settings = get_settings()

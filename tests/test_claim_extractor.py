@@ -79,7 +79,9 @@ class _FakeBatchLLM(LLMProvider):
         return self._response
 
 
-def test_batched_extraction_maps_each_claim_to_its_own_source():
+def test_batched_extraction_maps_each_claim_to_its_own_source(monkeypatch):
+    # Several sources in one call (the default is now one per call).
+    monkeypatch.setattr("app.extraction.claim_extractor.SOURCE_BATCH_SIZE", 3)
     source_a = _mock_source("Revenue was $85.8 billion in Q3 2024.", title="Source A")
     source_b = _mock_source("Net income was $21.4 billion in Q3 2024.", title="Source B")
     fake = _FakeBatchLLM({
@@ -104,7 +106,9 @@ def test_batched_extraction_maps_each_claim_to_its_own_source():
         assert span.evidence_text == source.document_text[span.start_char:span.end_char]
 
 
-def test_misattributed_quote_is_moved_only_to_a_source_about_the_same_company():
+def test_misattributed_quote_is_moved_only_to_a_source_about_the_same_company(monkeypatch):
+    # Several sources in one call (the default is now one per call).
+    monkeypatch.setattr("app.extraction.claim_extractor.SOURCE_BATCH_SIZE", 3)
     source_a = _mock_source("Revenue was $85.8 billion in Q3 2024.", title="Source A")
     source_b = _mock_source("Net income was $21.4 billion in Q3 2024.", title="Source B")
     source_a.metadata["company_name"] = source_b.metadata["company_name"] = "Apple Inc."

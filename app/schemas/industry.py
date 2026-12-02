@@ -15,6 +15,15 @@ class IndustryCompanyRef(BaseModel):
     aliases: list[str] = Field(default_factory=list)
 
 
+# How a sector's companies report, which decides its metrics and checks:
+#   general  - Ind AS companies (IT, pharma, FMCG, auto, energy, metals, ...)
+#   lender   - NBFCs: Ind AS too, but interest cost is the cost of the
+#              business, so margins are pre-tax rather than "operating"
+#   bank     - RBI-format results: total income, pre-provision profit, NPAs
+#   insurer  - IRDAI-format results: premium income, solvency
+IndustryProfile = Literal["general", "lender", "bank", "insurer"]
+
+
 class IndustryDefinition(BaseModel):
     id: str
     name: str
@@ -22,8 +31,12 @@ class IndustryDefinition(BaseModel):
     universe: str
     description: str
     currency: str
+    profile: IndustryProfile = "general"
     benchmark_symbol: str | None = None
     companies: list[IndustryCompanyRef]
+    # Generated from NSE's sector classification (app/industry/sectors.py),
+    # not hand-picked in sample_data/industries.json.
+    auto: bool = False
 
 
 class IndustrySummary(BaseModel):
@@ -33,6 +46,8 @@ class IndustrySummary(BaseModel):
     universe: str
     description: str
     company_count: int
+    profile: IndustryProfile = "general"
+    auto: bool = False
 
 
 CheckStatus = Literal["verified", "mismatch", "unavailable"]
@@ -68,6 +83,7 @@ class CompanyMetrics(BaseModel):
     symbol: str
     nse: str
     tier: str
+    profile: IndustryProfile = "general"  # the metric set it is measured on
     available: bool = True
     error: str | None = None
 
@@ -80,6 +96,15 @@ class CompanyMetrics(BaseModel):
     operating_margin: float | None = None
     profit_margin: float | None = None
     revenue_share: float | None = None
+
+    # Banks
+    net_interest_income_ttm: float | None = None
+    cost_to_income: float | None = None
+    gross_npa_pct: float | None = None
+    net_npa_pct: float | None = None
+    # Insurers
+    solvency_ratio: float | None = None
+    expense_ratio: float | None = None
 
     latest_quarter: str | None = None
     quarters: list[QuarterPoint] = Field(default_factory=list)
@@ -109,7 +134,7 @@ class Concentration(BaseModel):
 
 
 class Insight(BaseModel):
-    kind: Literal["concentration", "growth", "profitability", "earnings", "data"]
+    kind: Literal["concentration", "growth", "profitability", "earnings", "quality", "data"]
     title: str
     detail: str
 

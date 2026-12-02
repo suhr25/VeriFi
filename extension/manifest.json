@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Verify with VeriFi",
+  "version": "1.0.0",
+  "description": "Right-click selected text to check a financial claim on VeriFi.",
+  "permissions": ["contextMenus", "storage"],
+  "background": { "service_worker": "background.js" },
+  "options_ui": { "page": "options.html", "open_in_tab": false },
+  "action": { "default_title": "Verify with VeriFi - settings", "default_popup": "options.html" }
+}

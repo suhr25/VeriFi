@@ -154,8 +154,8 @@ def test_revenue_share_hhi_and_effective_count():
 
 
 def test_universe_is_nifty_it_and_resolves_before_sec_tickers():
-    [it] = list_industries()
-    assert it.id == "information-technology" and it.company_count == 10
+    it = next(i for i in list_industries() if i.id == "information-technology")
+    assert it.company_count == 10 and it.profile == "general"
     assert find_universe_company("TCS").symbol == "TCS.NS"
     assert [c.nse for c in find_universe_mentions("compare hcl technologies with Wipro")] == ["HCLTECH", "WIPRO"]
     entity = CompanyResolver().resolve("TCS")
@@ -194,4 +194,138 @@ def test_api_serves_industry_from_the_database(client):
 
 
 def test_api_unknown_industry_is_404(client):
-    assert client.get("/api/industries/banking").status_code == 404
+    assert client.get("/api/industries/no-such-sector").status_code == 404
+
+
+# --- Banks, insurers and NBFCs (non-Ind AS results formats) -------------------
+# Figures are HDFC Bank's, HDFC Life's and Bajaj Finance's consolidated
+# quarter ending 30-Sep-2026, as tagged in their exchange filings.
+
+SEP = {"Q": ("2026-07-01", "2026-09-30"), "H": ("2026-04-01", "2026-09-30")}
+SEP_META = {**META, "qe_Date": "30-SEP-2026"}
+
+
+def _bank_xml(**override) -> str:
+    facts = {
+        "Income": "1293586900000", "InterestEarned": "951316300000", "InterestExpended": "506674300000",
+        "OtherIncome": "342270600000", "OperatingProfitBeforeProvisionAndContingencies": "328715400000",
+        "ProvisionsOtherThanTaxAndContingencies": "42090000000", "ExceptionalItems": "-8370600000",
+        "ProfitLossFromOrdinaryActivitiesBeforeTax": "278254800000", "ProfitLossForThePeriod": "207000300000",
+        "ProfitLossAfterTaxesMinorityInterestAndShareOfProfitLossOfAssociates": "207000300000",
+        "BasicEarningsPerShareAfterExtraordinaryItems": "13.43", "DilutedEarningsPerShareAfterExtraordinaryItems": "13.41",
+        "PaidUpValueOfEquityShareCapital": "15418600000", "FaceValueOfEquityShareCapital": "1",
+        "PercentageOfGrossNpa": "0", "PercentageOfNpa": "0",
+    }
+    facts.update(override)
+    return _xbrl([(tag, "Q", v) for tag, v in facts.items()] + [("Income", "H", "2624690500000")], SEP)
+
+
+def test_bank_results_format_is_read_and_its_identities_checked():
+    f = parse_filing_xbrl(_bank_xml(), SEP_META)
+    assert f.format == "bank"
+    assert f.revenue == 1293586900000  # total income
+    assert f.net_income == 207000300000
+    assert f.net_interest_income == pytest.approx(951316300000 - 506674300000)
+    assert f.operating_profit == 328715400000  # pre-provision operating profit, as reported
+    assert f.finance_costs is None  # interest expended is the bank's cost of business, not a finance cost
+    assert f.gross_npa_pct is None and f.net_npa_pct is None  # 0 in consolidated results = not disclosed
+    m = analytics.build_company_metrics(REF, [f], "bank")
+    status = {c.metric: c.status for c in m.checks}
+    assert status["bank_income"] == "verified"
+    assert status["bank_pbt"] == "verified"  # 32,871.5 - 4,209.0 - 837.1 = 27,825.5 Cr
+    assert status["eps"] == "verified"
+
+
+def test_bank_profit_that_does_not_reconcile_is_flagged():
+    f = parse_filing_xbrl(_bank_xml(ProfitLossFromOrdinaryActivitiesBeforeTax="300000000000"), SEP_META)
+    m = analytics.build_company_metrics(REF, [f], "bank")
+    assert next(c for c in m.checks if c.metric == "bank_pbt").status == "mismatch"
+    assert m.verification_status == "mismatch"
+
+
+def test_insurer_results_format_uses_net_premium_and_solvency():
+    xml = _xbrl([
+        ("GrossPremiumIncome", "Q", "225021500000"), ("NetPremiumIncome", "Q", "218557900000"),
+        ("ProfitLossBeforeTax", "Q", "5405000000"), ("ProfitLossAfterTaxAndExtraordinaryItems", "Q", "5216000000"),
+        ("BasicAndDilutedEPSAfterExtraordinaryItemsNetOfTaxExpenseForThePeriodNotToBeAnnualized", "Q", "2.41"),
+        ("SolvencyRatio", "Q", "1.8"), ("ExpensesOfManagementRatio", "Q", "0.2195"),
+    ], SEP)
+    f = parse_filing_xbrl(xml, SEP_META)
+    assert f.format == "insurer"
+    assert f.revenue == 218557900000 and f.net_income == 5216000000
+    assert f.eps_basic == f.eps_diluted == 2.41
+    m = analytics.build_company_metrics(REF, [f], "insurer")
+    assert m.solvency_ratio == 1.8 and m.expense_ratio == 0.2195
+    eps = next(c for c in m.checks if c.metric == "eps")
+    assert eps.status == "unavailable" and "face value" in eps.detail
+
+
+def test_nbfc_filing_with_interest_tags_is_still_ind_as_and_margin_is_pre_tax():
+    xml = _xbrl([
+        ("RevenueFromOperations", "Q", "245464000000"), ("InterestEarned", "Q", "1"),
+        ("ProfitBeforeExceptionalItemsAndTax", "Q", "85335000000"), ("FinanceCosts", "Q", "80000000000"),
+        ("OtherIncome", "Q", "300000000"), ("ProfitLossForPeriod", "Q", "62662000000"),
+    ], SEP)
+    f = parse_filing_xbrl(xml, SEP_META)
+    assert f.format == "indas" and f.revenue == 245464000000
+    quarters = [f, *[Filing(**{**f.__dict__, "period_end": end, "url": end}) for end in ("2026-06-30", "2026-03-31", "2025-12-31")]]
+    m = analytics.build_company_metrics(REF, quarters, "lender")
+    assert m.operating_margin == pytest.approx(85335000000 / 245464000000)  # finance costs not added back
+
+
+def test_sector_insights_speak_the_sectors_language():
+    banks = []
+    for short, cti_npa in (("A", (0.40, 0.012)), ("B", (0.55, 0.025))):
+        c = _company(short, 100)
+        c.cost_to_income, c.gross_npa_pct, c.revenue_growth_yoy = cti_npa[0], cti_npa[1], 0.1
+        banks.append(c)
+    concentration = analytics.compute_revenue_share(banks)
+    insights = analytics.build_insights(banks, analytics.compute_aggregates(banks), concentration, "bank")
+    text = " ".join(i.title for i in insights)
+    assert "total income" in text and "leanest" in text and "gross NPA 1.20%" in text
+
+
+def test_swapped_owners_and_minority_tags_are_caught_by_eps():
+    # Glenmark, Mar-2026: owners' profit and minority interest tagged the wrong
+    # way round. Total less minority still "adds up", so only EPS x shares
+    # (Rs 10.68 x 28.22 Cr shares = Rs 301.4 Cr) shows which one is the owners'.
+    xml = _xbrl([
+        ("RevenueFromOperations", "Q", "37710000000"),
+        ("ProfitLossForPeriod", "Q", "3013190000"),
+        ("ProfitOrLossAttributableToOwnersOfParent", "Q", "-950000"),
+        ("ProfitOrLossAttributableToNonControllingInterests", "Q", "3014140000"),
+        ("BasicEarningsLossPerShareFromContinuingAndDiscontinuedOperations", "Q", "10.68"),
+        ("PaidUpValueOfEquityShareCapital", "Q", "282200000"),
+        ("FaceValueOfEquityShareCapital", "Q", "1"),
+    ], CTX)
+    f = parse_filing_xbrl(xml, META)
+    assert f.net_income == 3014140000
+    assert any("swapped" in n for n in f.notes)
+
+
+def test_revised_filing_without_broadcast_date_counts_as_the_newest():
+    from datetime import datetime
+
+    from app.industry.nse import _filed
+
+    original = {"broadcast_Date": "18-Oct-2025 21:11:57", "xbrl": "https://x/INTEGRATED_FILING_BANKING_1553913_18102025091157_WEB.xml"}
+    revised = {"broadcast_Date": None, "xbrl": "https://x/INTEGRATED_FILING_BANKING_1556434_24102025053748_WEB.xml"}
+    assert _filed(revised) == datetime(2025, 10, 24, 5, 37, 48)
+    assert _filed(revised) > _filed(original)
+    assert _filed({"xbrl": "https://x/odd.xml"}) == datetime.min
+
+
+def test_every_sector_loads_with_ten_companies_and_its_profile():
+    profiles = {i.id: i.profile for i in list_industries()}
+    assert profiles["banking"] == "bank"
+    assert {"fmcg", "automobiles", "pharmaceuticals", "metals-mining"} <= profiles.keys()
+    for summary in list_industries():
+        assert get_industry(summary.id).companies and summary.company_count == len(get_industry(summary.id).companies)
+    assert find_universe_company("M&M").symbol == "M&M.NS"
+
+
+def test_a_shorter_name_inside_a_longer_one_is_not_a_second_company():
+    assert [c.nse for c in find_universe_mentions("compare State Bank of India with Union Bank of India")] == ["SBIN", "UNIONBANK"]
+    assert [c.nse for c in find_universe_mentions("how is Bank of India doing")] == ["BANKINDIA"]
+    assert [c.nse for c in find_universe_mentions("Tech Mahindra revenue")] == ["TECHM"]
+    assert [c.nse for c in find_universe_mentions("Tech Mahindra vs Mahindra & Mahindra")] == ["TECHM", "M&M"]

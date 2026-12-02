@@ -235,3 +235,49 @@ class SearchLogORM(Base):
     elapsed_ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
     user_kind: Mapped[str | None] = mapped_column(String, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, index=True)
+
+
+# ---- Verify with VeriFi -------------------------------------------------------
+# Exact XBRL fact rows fetched from a stored filing, kept verbatim so a claim
+# check can quote the filing instead of only linking to it.
+
+
+class SourceFetchORM(Base):
+    __tablename__ = "source_fetches"
+
+    document_id: Mapped[str] = mapped_column(ForeignKey("documents.document_id", ondelete="CASCADE"), primary_key=True)
+    status: Mapped[str] = mapped_column(String)
+    sha256: Mapped[str | None] = mapped_column(String, nullable=True)
+    byte_count: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    fetched_at: Mapped[datetime] = mapped_column(DateTime)
+
+
+class SourceExcerptORM(Base):
+    __tablename__ = "source_excerpts"
+    __table_args__ = (Index("ix_source_excerpts_doc_element", "document_id", "element"),)
+
+    excerpt_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    document_id: Mapped[str] = mapped_column(ForeignKey("documents.document_id", ondelete="CASCADE"), index=True)
+    element: Mapped[str] = mapped_column(String)
+    context_ref: Mapped[str] = mapped_column(String)
+    period_start: Mapped[date | None] = mapped_column(Date, nullable=True)
+    period_end: Mapped[date | None] = mapped_column(Date, nullable=True)
+    instant: Mapped[date | None] = mapped_column(Date, nullable=True)
+    dimensions: Mapped[list] = mapped_column(JSON, default=list)
+    unit_ref: Mapped[str | None] = mapped_column(String, nullable=True)
+    decimals: Mapped[str | None] = mapped_column(String, nullable=True)
+    raw_value: Mapped[str] = mapped_column(Text)
+    raw_line: Mapped[str] = mapped_column(Text)
+
+
+class VerificationReceiptORM(Base):
+    __tablename__ = "verification_receipts"
+
+    receipt_id: Mapped[str] = mapped_column(String, primary_key=True)
+    owner_user_id: Mapped[str | None] = mapped_column(String, index=True, nullable=True)
+    payload: Mapped[dict] = mapped_column(JSON)
+    content_sha256: Mapped[str] = mapped_column(String)
+    created_at: Mapped[datetime] = mapped_column(DateTime)
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+

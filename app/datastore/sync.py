@@ -99,13 +99,28 @@ def freshness(refs: list[IndustryCompanyRef]) -> tuple[list[IndustryCompanyRef],
     return missing, stale
 
 
+# Companies sync in parallel - a new sector's first load would otherwise wait
+# on every company's filings one after another. Kept small to stay polite to
+# the exchange; each worker thread has its own exchange session (nse._session).
+SYNC_WORKERS = 4
+
+
 def refresh(refs: list[IndustryCompanyRef], industry_id: str | None) -> list[str]:
-    warnings = []
+    from concurrent.futures import ThreadPoolExecutor
+
     offline = get_settings().effective_demo_mode
-    for ref in refs:
+
+    def one(ref: IndustryCompanyRef) -> str | None:
         try:
             (seed_company if offline else sync_company)(ref, industry_id)
+            return None
         except Exception as exc:  # noqa: BLE001
             logger.warning("Refresh failed for %s (%s)", ref.nse, exc)
-            warnings.append(f"{ref.name}: couldn't reach the filings source ({exc}); showing stored data.")
-    return warnings
+            return f"{ref.name}: couldn't reach the filings source ({exc}); showing stored data."
+
+    if len(refs) <= 1 or offline:
+        results = [one(ref) for ref in refs]
+    else:
+        with ThreadPoolExecutor(max_workers=min(SYNC_WORKERS, len(refs)), thread_name_prefix="filings-sync") as pool:
+            results = list(pool.map(one, refs))
+    return [w for w in results if w]

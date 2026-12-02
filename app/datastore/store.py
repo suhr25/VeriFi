@@ -1,14 +1,11 @@
 from __future__ import annotations
-
 import hashlib
 import uuid
 from collections import defaultdict
 from datetime import date, datetime, timezone
 from decimal import Decimal
-
 from sqlalchemy import select
 from sqlalchemy.orm import Session
-
 from app.industry.nse import Filing
 from app.schemas.industry import IndustryCompanyRef
 from app.storage.models import CompanyORM, DocumentORM, FinancialFactORM, IngestionRunORM
@@ -24,25 +21,31 @@ QUARTER_METRICS: dict[str, tuple[str, str]] = {
     "eps_diluted": ("eps_diluted", "INR_per_share"),
     "paid_up_capital": ("paid_up_capital", "INR"),
     "face_value": ("face_value", "INR_per_share"),
+    # Bank- and insurer-format filings only (None, so not stored, for others).
+    "operating_profit_reported": ("operating_profit", "INR"),
+    "interest_earned": ("interest_earned", "INR"),
+    "interest_expended": ("interest_expended", "INR"),
+    "provisions": ("provisions", "INR"),
+    "exceptional_items": ("exceptional_items", "INR"),
+    "gross_npa_pct": ("gross_npa_pct", "percent"),
+    "net_npa_pct": ("net_npa_pct", "percent"),
+    "solvency_ratio": ("solvency_ratio", "ratio"),
+    "expense_ratio": ("expense_ratio", "ratio"),
 }
-ANNUAL_METRICS: dict[str, str] = {"annual_revenue": "revenue", "annual_net_income": "net_income"}
 
+ANNUAL_METRICS: dict[str, str] = {"annual_revenue": "revenue", "annual_net_income": "net_income"}
 
 def _now() -> datetime:
     return datetime.now(timezone.utc).replace(tzinfo=None)
 
-
 def checksum(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()
-
 
 def company_id_for(symbol: str) -> str:
     return f"cmp_{symbol.lower()}"
 
-
 def _date(value: str | None) -> date | None:
     return date.fromisoformat(value[:10]) if value else None
-
 
 def _filed_at(value: str | None) -> datetime | None:
     if not value:
@@ -53,7 +56,6 @@ def _filed_at(value: str | None) -> datetime | None:
         except ValueError:
             continue
     return None
-
 
 def upsert_company(db: Session, ref: IndustryCompanyRef, industry_id: str | None) -> CompanyORM:
     company = db.get(CompanyORM, company_id_for(ref.nse))
@@ -67,16 +69,13 @@ def upsert_company(db: Session, ref: IndustryCompanyRef, industry_id: str | None
     db.flush()
     return company
 
-
 def mark_synced(db: Session, company_id: str) -> None:
     company = db.get(CompanyORM, company_id)
     if company:
         company.last_synced_at = _now()
 
-
 def known_checksums(db: Session, company_id: str) -> set[str]:
     return set(db.scalars(select(DocumentORM.checksum).where(DocumentORM.company_id == company_id)))
-
 
 def ingest_filing(db: Session, company_id: str, filing: Filing, source: str = "exchange_api") -> bool:
     digest = checksum(filing.url)
@@ -87,7 +86,7 @@ def ingest_filing(db: Session, company_id: str, filing: Filing, source: str = "e
     doc = DocumentORM(
         document_id=f"doc_{uuid.uuid4().hex[:16]}", company_id=company_id, doc_type="quarterly_result",
         title=f"Quarterly results - quarter ended {filing.period_end}",
-        period_start=_date(filing.period_start), period_end=_date(filing.period_end), consolidated=True,
+        period_start=_date(filing.period_start), period_end=_date(filing.period_end), consolidated=filing.consolidated,
         source=source, source_url=filing.url, checksum=digest, filed_at=_filed_at(filing.filed_at),
         audited=filing.audited, revision=filing.revision, status="verified", notes=list(filing.notes), ingested_at=now,
     )
@@ -104,7 +103,7 @@ def ingest_filing(db: Session, company_id: str, filing: Filing, source: str = "e
         corrected = metric == "net_income" and corrected_quarter
         db.add(FinancialFactORM(
             company_id=company_id, document_id=doc.document_id, metric=metric, period_type="quarter",
-            period_start=_date(filing.period_start), period_end=period_end, consolidated=True,
+            period_start=_date(filing.period_start), period_end=period_end, consolidated=filing.consolidated,
             value=Decimal(str(value)), unit=unit, origin="xbrl",
             verification_status="corrected" if corrected else "verified",
             note=next((n for n in filing.notes if n.startswith("Quarter:")), None) if corrected else None,
@@ -117,7 +116,7 @@ def ingest_filing(db: Session, company_id: str, filing: Filing, source: str = "e
         corrected = metric == "net_income" and corrected_year
         db.add(FinancialFactORM(
             company_id=company_id, document_id=doc.document_id, metric=metric, period_type="annual",
-            period_start=_date(filing.annual_start), period_end=period_end, consolidated=True,
+            period_start=_date(filing.annual_start), period_end=period_end, consolidated=filing.consolidated,
             value=Decimal(str(value)), unit="INR", origin="xbrl",
             verification_status="corrected" if corrected else "verified",
             note=next((n for n in filing.notes if n.startswith("Full year:")), None) if corrected else None,
@@ -138,6 +137,20 @@ def load_filings_many(db: Session, company_ids: list[str], limit: int = 8) -> di
                DocumentORM.status == "verified")
         .order_by(DocumentORM.company_id, DocumentORM.period_end.desc(), DocumentORM.filed_at.desc())
     ).all()
+    # A filing that yielded no figures (e.g. an original later refiled because
+    # it carried only half-year numbers) never hides one that did.
+    with_facts = set(db.scalars(
+        select(FinancialFactORM.document_id).where(FinancialFactORM.company_id.in_(company_ids)).distinct()
+    ))
+    docs = sorted(docs, key=lambda d: (d.company_id, d.period_end or date.min, d.document_id in with_facts), reverse=True)
+    # One basis per company - that of its newest quarter - so consolidated and
+    # standalone figures are never mixed in one series (a company can switch).
+    basis: dict[str, bool] = {}
+    for doc in docs:
+        if doc.document_id in with_facts:
+            basis.setdefault(doc.company_id, bool(doc.consolidated))
+    docs = sorted(docs, key=lambda d: (d.company_id, d.period_end or date.min, d.document_id in with_facts,
+                                       bool(d.consolidated) == basis.get(d.company_id, True)), reverse=True)
     chosen_by_company: dict[str, list[DocumentORM]] = defaultdict(list)
     seen: set[tuple[str, date]] = set()
     for doc in docs:
@@ -154,6 +167,7 @@ def load_filings_many(db: Session, company_ids: list[str], limit: int = 8) -> di
             facts_by_doc[fact.document_id].append(fact)
 
     return {cid: _rebuild(chosen_by_company.get(cid, []), facts_by_doc, companies.get(cid)) for cid in company_ids}
+
 
 
 def _rebuild(chosen: list[DocumentORM], facts_by_doc: dict[str, list[FinancialFactORM]], company: CompanyORM | None) -> list[Filing]:
@@ -173,18 +187,13 @@ def _rebuild(chosen: list[DocumentORM], facts_by_doc: dict[str, list[FinancialFa
             period_end=doc.period_end.isoformat(),
             filed_at=doc.filed_at.strftime("%d-%b-%Y %H:%M:%S") if doc.filed_at else "",
             audited=doc.audited, revision=doc.revision, url=doc.source_url or "",
-            revenue=values.get("revenue"), net_income=values.get("net_income"),
-            profit_before_exceptional_and_tax=values.get("profit_before_exceptional_and_tax"),
-            profit_before_tax=values.get("profit_before_tax"), finance_costs=values.get("finance_costs"),
-            other_income=values.get("other_income"), eps_basic=values.get("eps_basic"),
-            eps_diluted=values.get("eps_diluted"), paid_up_capital=values.get("paid_up_capital"),
-            face_value=values.get("face_value"),
+            consolidated=doc.consolidated if doc.consolidated is not None else True,
+            **{attr: values.get(metric) for attr, (metric, _unit) in QUARTER_METRICS.items()},
             annual_start=annual_start, annual_revenue=values.get("annual_revenue"),
             annual_net_income=values.get("annual_net_income"),
             notes=list(doc.notes or []),
         ))
     return filings
-
 
 def start_run(db: Session, kind: str, target: str | None) -> IngestionRunORM:
     run = IngestionRunORM(run_id=f"ing_{uuid.uuid4().hex[:16]}", kind=kind, target=target, status="running",
@@ -192,7 +201,6 @@ def start_run(db: Session, kind: str, target: str | None) -> IngestionRunORM:
     db.add(run)
     db.commit()
     return run
-
 
 def finish_run(db: Session, run: IngestionRunORM, status: str, stats: dict, error: str | None = None) -> None:
     run.status, run.stats, run.error, run.finished_at = status, stats, error, _now()

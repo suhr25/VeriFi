@@ -362,3 +362,23 @@ tbody tr:hover .sticky-col { background: var(--surface-hover); }
 .insight-icon { box-shadow: 0 0 0 1px rgba(63, 214, 196, .2); }
 .carousel-track .insight:hover .insight-icon { box-shadow: 0 0 0 1px rgba(63, 214, 196, .45), 0 0 14px -2px rgba(63, 214, 196, .5); }
 .ind-hero h1 { color: #fff; }
+
+/* ---- large sectors and the company directory ---- */
+.peer-tools, .dir-tools { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 12px; }
+.peer-search { flex:1 1 260px; max-width:420px; min-height:36px; padding:7px 11px; border:1px solid var(--border); border-radius:var(--r-md); background:var(--surface); color:var(--text-primary); font:inherit; font-size:13px; }
+.peer-search:focus-visible, .focus-select:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+.focus-select { min-height:30px; padding:4px 8px; border:1px solid var(--border); border-radius:999px; background:var(--surface); color:var(--text-secondary); font:inherit; font-size:11px; max-width:220px; }
+.dir-tools .focus-select { min-height:36px; border-radius:var(--r-md); font-size:13px; }
+.dir-check { display:inline-flex; align-items:center; gap:6px; color:var(--text-secondary); font-size:12.5px; }
+.peer-more { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:12px 2px 0; }
+.share-row.share-rest { cursor:default; }
+.share-row.share-rest .share-name { color:var(--text-muted); font-weight:500; }
+.share-row.share-rest .share-fill { background:var(--border); }
+.strip-note { color:var(--text-muted); }
+.drawer-sector p { margin:0; padding:10px 12px; border:1px solid var(--border-subtle); border-radius:8px; background:var(--surface-hover); color:var(--text-secondary); font-size:12.5px; line-height:1.55; }
+.link-button { display:inline-flex; align-items:center; gap:2px; padding:0; border:0; background:none; color:var(--teal-dark); font:inherit; font-weight:600; cursor:pointer; }
+.link-button:hover { text-decoration:underline; }
+.dir-table { min-width:960px; }
+@media (max-width: 640px) {
+  .peer-search, .dir-tools .focus-select { max-width:none; flex-basis:100%; }
+}
