@@ -1,10 +1,10 @@
 /* Verify with VeriFi - mirrors the main app's tokens (frontend/src/theme.css). */
 :root {
   color-scheme: dark;
-  --background: #061318; --surface: #0a1d23; --surface-raised: #0e252c; --surface-sunken: #071519; --surface-hover: #0f272e;
-  --border: rgba(190, 236, 228, .11); --border-subtle: rgba(190, 236, 228, .065); --border-strong: rgba(190, 236, 228, .2);
-  --text-primary: #e9f4f1; --text-secondary: #a6c1bc; --text-muted: #7a9893; --text-faint: #52716c;
-  --accent: #3fd6c4; --accent-hover: #7cf0e1; --accent-soft: rgba(63, 214, 196, .11); --on-accent: #042521;
+  --background: #071416; --surface: #0d2025; --surface-raised: #0e252c; --surface-sunken: #071519; --surface-hover: #0f272e;
+  --border: #244046; --border-subtle: rgba(190, 236, 228, .065); --border-strong: rgba(190, 236, 228, .2);
+  --text-primary: #f3faf9; --text-secondary: #a6c1bc; --text-muted: #7a9893; --text-faint: #52716c;
+  --accent: #43d4c6; --accent-hover: #7cf0e1; --accent-soft: rgba(63, 214, 196, .11); --on-accent: #042521;
   --success: #4fcf9e; --success-soft: rgba(79, 207, 158, .12);
   --warning: #f0bd66; --warning-soft: rgba(240, 189, 102, .11);
   --danger: #f2857a; --danger-soft: rgba(242, 133, 122, .11);

@@ -159,7 +159,7 @@ async def google_callback(request: Request, db: Session = Depends(db_session)):
     if not email or not userinfo.get("email_verified"):
         return RedirectResponse(f"{settings.post_login_url}/?auth_error=google_unverified")
     user = service.get_or_create_user_by_email(db, email, userinfo.get("name"))
-    response = RedirectResponse(f"{settings.post_login_url}/")
+    response = RedirectResponse(f"{settings.post_login_url}/#companies")
     _open_session(response, db, "user", user)
     return response
 
@@ -193,7 +193,7 @@ def magic_link_callback(token: str, db: Session = Depends(db_session)):
     except service.AuthError:
         return RedirectResponse(f"{settings.post_login_url}/?auth_error=link")
     user = service.get_or_create_user_by_email(db, email)
-    response = RedirectResponse(f"{settings.post_login_url}/")
+    response = RedirectResponse(f"{settings.post_login_url}/#companies")
     _open_session(response, db, "user", user)
     return response
 
@@ -209,6 +209,13 @@ def health():
         "search_provider": settings.search_provider,
         "search_available": settings.search_available,
     }
+
+
+@public_router.get("/public/listings")
+def public_listings():
+    from app.industry.listings import directory
+
+    return [{"name": item.name, "symbol": item.symbol} for item in directory().companies.values()]
 
 
 @public_router.get("/public/overview")

@@ -4,6 +4,7 @@ import { BrandMark } from "./Brand";
 import { initials, sessionEnds } from "./UserMenu";
 import type { SessionUser } from "../services/api";
 import "./sidebar.css";
+import { useDialogFocus } from "../lib/useDialogFocus";
 
 export interface NavItem {
   id: string;
@@ -59,6 +60,7 @@ export function Sidebar({
   }, [onToggle]);
 
   const [open, toggleOpen] = useOpenState();
+  const mobileRef = useDialogFocus<HTMLElement>(mobileOpen, onCloseMobile);
   const demo = user.kind === "demo";
 
   const renderItem = (item: NavItem): ReactNode => {
@@ -87,7 +89,7 @@ export function Sidebar({
   return (
     <>
       <div className={`sb-overlay ${mobileOpen ? "show" : ""}`} onClick={onCloseMobile} aria-hidden="true" />
-      <aside className={`sb ${collapsed ? "collapsed" : ""} ${mobileOpen ? "open" : ""}`} aria-label="Main navigation">
+      <aside ref={mobileRef} role={mobileOpen?"dialog":undefined} aria-modal={mobileOpen||undefined} className={`sb ${collapsed ? "collapsed" : ""} ${mobileOpen ? "open" : ""}`} aria-label="Main navigation">
         <div className="sb-head">
           <button type="button" className="sb-logo" onClick={collapsed ? onToggle : undefined} tabIndex={collapsed ? 0 : -1}
             aria-label={collapsed ? `Expand sidebar (${TOGGLE_HINT})` : "VeriFi"} data-tip={collapsed ? `Expand · ${TOGGLE_HINT}` : undefined}>

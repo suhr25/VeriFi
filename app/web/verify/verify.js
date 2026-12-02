@@ -67,7 +67,7 @@
     set(box, h("div", { class: "banner warn" },
       "VeriFi's tools need a session. ",
       h("button", { class: "btn small primary", type: "button", onclick: startGuest }, "Start a guest session"),
-      " or ", h("a", { href: "/" }, "sign in"), " - your claim text stays in this page meanwhile."));
+      " or ", h("a", { href: "/#signin" }, "sign in"), " - your claim text stays in this page meanwhile."));
   }
   async function startGuest() {
     try { renderSession(await api("/api/auth/demo", { method: "POST" })); await loadReference(); } catch (e) { set($("session"), errorBox(e)); }

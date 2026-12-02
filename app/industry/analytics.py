@@ -118,7 +118,7 @@ def build_company_metrics(ref: IndustryCompanyRef, filings: list[Filing], profil
     metrics.quarters = [
         QuarterPoint(
             period_end=f.period_end, revenue=f.revenue, net_income=f.net_income, operating_profit=_operating_profit(f, profile),
-            eps_diluted=f.eps_diluted, filed_at=f.filed_at, audited=f.audited, filing_url=f.url, notes=f.notes,
+            eps_diluted=f.eps_diluted, filed_at=f.filed_at, audited=f.audited, basis="Consolidated" if f.consolidated else "Standalone", filing_url=f.url, notes=f.notes,
         )
         for f in reversed(filings)
     ]

@@ -1,7 +1,8 @@
+import { useDialogFocus } from "../lib/useDialogFocus";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import "./industry.css";
 import {
-  AlertTriangle, ArrowDown, ArrowUp, ArrowUpRight, BadgeCheck, BarChart3, ChevronRight, CircleHelp, Gauge, Layers, LoaderCircle,
+  AlertTriangle, ArrowDown, ArrowUp, ArrowUpRight, BadgeCheck, BarChart3, ChevronRight, CircleHelp, FileText, Gauge, Layers, LoaderCircle,
   PieChart, RefreshCw, ScanSearch, ShieldCheck, Sparkles, TrendingUp, Wallet, X,
 } from "lucide-react";
 import { industryApi, type CompanyMetrics, type IndustrySnapshot } from "../services/api";
@@ -90,7 +91,7 @@ export function IndustryView({ industryId, onDeepDive, initialSelected = null }:
             <span className={`status-dot ${snap.mode === "demo" ? "status-amber" : ""}`} />
             {snap.mode === "demo"
               ? "Offline · stored filings"
-              : snap.refreshing ? "Checking for new filings…" : `From the database · checked ${snap.synced_at ? ago(snap.synced_at + (snap.synced_at.endsWith("Z") ? "" : "Z")) : "—"}`}
+              : snap.refreshing ? "Checking for new filings…" : snap.stale ? "Stored snapshot · refresh available" : `From the database · checked ${snap.synced_at ? ago(snap.synced_at + (snap.synced_at.endsWith("Z") ? "" : "Z")) : "—"}`}
           </span>
           {snap.mode === "live" && (
             <button type="button" className="button button-secondary" onClick={() => load(true)} disabled={busy}>
@@ -356,22 +357,23 @@ export function CompanyPanel({ company: c, companies, snap, onClose, onDeepDive,
   const peers = companies.length > 1;
   const { defs: METRICS, detail, revenue } = useMetrics();
   const DETAIL_METRICS = reported(detail, companies);
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  const drawerRef = useDialogFocus<HTMLElement>(true, onClose);
+  const [filing, setFiling] = useState("");
+  const latest = c.quarters[c.quarters.length - 1];
+
+
 
   return (
     <>
       <div className="drawer-overlay" onClick={onClose} />
-      <aside className="drawer" role="dialog" aria-modal="true" aria-label={`${c.name} detail`}>
+      <aside ref={drawerRef} className="drawer" role="dialog" aria-modal="true" aria-label={`${c.name} detail`}>
         <header className="drawer-head">
           <div className="co-cell"><span className="co-mono lg">{c.short_name.slice(0, 2).toUpperCase()}</span><div><strong>{c.name}</strong><small>{c.nse} · {c.tier} · latest quarter {c.latest_quarter ? fmtDate(c.latest_quarter) : "—"}</small></div></div>
           <button type="button" className="icon-btn" onClick={onClose} aria-label="Close"><X size={18} /></button>
         </header>
 
         <div className="drawer-body">
+          <div className="filing-context"><FileText size={15}/>{c.quarters.length ? `${c.quarters.length} stored results` : "No readable filing available"}{latest?.basis && " · "+latest.basis} · INR</div>
           <div className="drawer-top">
             <div><span className="eyebrow">{revenue} (TTM)</span><strong>{inr(c.revenue_ttm)}</strong><small>{peers ? `${pct(c.revenue_share)} of industry ${revenue.toLowerCase()}` : `latest quarter ${c.latest_quarter ? fmtDate(c.latest_quarter) : "—"}`}</small></div>
             <div><span className="eyebrow">Net profit (TTM)</span><strong>{inr(c.net_income_ttm)}</strong><small>{pct(c.profit_margin)} net margin</small></div>
@@ -411,17 +413,19 @@ export function CompanyPanel({ company: c, companies, snap, onClose, onDeepDive,
           </section>}
 
           <section>
-            <div className="section-title"><span className="eyebrow">Quarterly {revenue.toLowerCase()} · consolidated, as filed</span></div>
+            <div className="section-title"><span className="eyebrow">Quarterly {revenue.toLowerCase()} · as filed</span></div>
             <QuarterBars quarters={c.quarters} revenueLabel={revenue} />
           </section>
 
           <section>
             <div className="section-title"><span className="eyebrow">Source filings</span></div>
+            {!c.quarters.length && <p>No filings are available to inspect for this company.</p>}
             <ul className="filing-list">
               {[...c.quarters].reverse().map((q) => (
                 <li key={q.period_end}>
                   <div><strong>Quarter ended {fmtDate(q.period_end)}</strong><small>{q.audited ?? "—"} · filed {q.filed_at ? q.filed_at.slice(0, 11) : "—"}</small></div>
-                  {q.filing_url && <a href={q.filing_url} target="_blank" rel="noreferrer">XBRL <ArrowUpRight size={12} /></a>}
+                  <button className="link-button" aria-expanded={filing===q.period_end} onClick={()=>setFiling(filing===q.period_end?"":q.period_end)}>Details</button>
+                  {filing===q.period_end && <div className="filing-detail"><strong>{q.basis ?? "Quarterly result"} · {fmtDate(q.period_end)}</strong><p>{revenue} {inr(q.revenue)} · Net profit {inr(q.net_income)}</p>{q.filing_url ? <a href={q.filing_url} target="_blank" rel="noreferrer">Open NSE filing <ArrowUpRight size={12}/></a> : <small>Source link unavailable for this filing.</small>}</div>}
                 </li>
               ))}
             </ul>

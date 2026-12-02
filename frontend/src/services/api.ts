@@ -226,6 +226,7 @@ export interface CrossCheck {
 }
 
 export interface QuarterPoint {
+  basis?: string | null;
   period_end: string;
   revenue?: number | null;
   net_income?: number | null;
@@ -388,6 +389,7 @@ export interface PublicOverview {
 }
 
 export const publicApi = {
+  listings: () => fetchJson<{ name: string; symbol: string }[]>("/api/public/listings"),
   overview: () => fetchJson<PublicOverview>("/api/public/overview"),
 };
 

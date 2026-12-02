@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   AlertTriangle, ArrowLeft, ArrowRight, Check, CheckCircle2, Eye, EyeOff, LoaderCircle, Lock, Mail, Send, User,
 } from "lucide-react";
@@ -6,11 +6,12 @@ import { apiUrl, authApi, publicApi, type OverviewCompany, type PublicOverview, 
 import { BrandMark } from "../components/Brand";
 import { inr } from "../lib/format";
 import { prefersReducedMotion } from "../lib/motion";
+import { Evidence } from "../home/Home";
 import "./login.css";
 
 type Mode = "signin" | "signup";
 
-const TRAIL_MS = 7000;
+
 
 export function LoginPage({ onAuthenticated, initialMode = "signin" }: { onAuthenticated: (user: SessionUser) => void; initialMode?: Mode }) {
   const [overview, setOverview] = useState<PublicOverview | null>(null);
@@ -51,10 +52,10 @@ export function LoginPage({ onAuthenticated, initialMode = "signin" }: { onAuthe
       <div className="vf-bg" aria-hidden="true"><div className="vf-glow" /><div className="vf-grid" /></div>
 
       <header className="vf-top vf-in" style={{ ["--d" as string]: "60ms" }}>
-        <div className="vf-brand">
+        <a className="vf-brand" href="#home" aria-label="VeriFi home">
           <BrandMark size={30} />
           <div><strong>Veri<span>Fi</span></strong><small>Financial research</small></div>
-        </div>
+        </a>
         {companies.length > 0 && (
           <span className="vf-status"><i />NSE filings · {companies.length} companies · {quarters} quarterly results</span>
         )}
@@ -67,7 +68,7 @@ export function LoginPage({ onAuthenticated, initialMode = "signin" }: { onAuthe
             <span className="vf-in vf-accent" style={{ ["--d" as string]: "280ms" }}>checked against the filings.</span>
           </h1>
           <div className="vf-trail-wrap vf-in vf-blur" style={{ ["--d" as string]: "380ms" }}>
-            <EvidenceTrail overview={overview} />
+            <Evidence />
           </div>
         </section>
 
@@ -104,160 +105,6 @@ function Tape({ companies }: { companies: OverviewCompany[] }) {
         <div className="vf-tape-run" aria-hidden="true">{row}</div>
       </div>
     </footer>
-  );
-}
-
-
-function quarterLabels(latestIso: string | null | undefined, count: number): string[] {
-  if (!latestIso) return Array.from({ length: count }, () => "Quarterly results");
-  const latest = new Date(latestIso);
-  return Array.from({ length: count }, (_, i) => {
-    const end = new Date(Date.UTC(latest.getUTCFullYear(), latest.getUTCMonth() - 3 * i + 1, 0));
-    return `${end.toLocaleDateString("en-IN", { month: "short", year: "numeric", timeZone: "UTC" })} results`;
-  });
-}
-
-function shortCheck(label: string): string {
-  const l = label.toLowerCase();
-  if (l.includes("annual") && l.includes("revenue")) return "Quarters add up (revenue)";
-  if (l.includes("annual") && (l.includes("profit") || l.includes("income"))) return "Quarters add up (profit)";
-  if (l.includes("eps")) return "EPS consistent with profit";
-  return label.length > 26 ? `${label.slice(0, 25)}…` : label;
-}
-
-const DOC_Y = [52, 112, 172, 232];
-const CHECK_Y = [80, 150, 220];
-
-function EvidenceTrail({ overview }: { overview: PublicOverview | null }) {
-  const companies = useMemo(() => (overview?.companies ?? []).filter((c) => c.revenue_ttm && c.checks.length), [overview]);
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    if (companies.length < 2 || paused || prefersReducedMotion()) return;
-    const id = window.setInterval(() => setIndex((i) => (i + 1) % companies.length), TRAIL_MS);
-    return () => window.clearInterval(id);
-  }, [companies.length, paused]);
-
-  if (overview === null) return <div className="vf-trail skeleton" aria-busy="true" aria-label="Loading" />;
-
-  const company = companies.length ? companies[index % companies.length] : null;
-  return (
-    <figure className={`vf-trail ${index > 0 ? "rotated" : ""}`} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
-      <figcaption className="vf-trail-head">
-        <span className="vf-eyebrow">Evidence trail</span>
-        <span className="vf-trail-co">{company ? company.name : "How a figure is checked"}</span>
-        {companies.length > 1 && (
-          <div className="vf-dots" role="tablist" aria-label="Choose a company">
-            {companies.map((c, i) => (
-              <button key={c.nse} type="button" role="tab" aria-selected={i === index % companies.length}
-                aria-label={c.name} className={i === index % companies.length ? "on" : ""} onClick={() => setIndex(i)} />
-            ))}
-          </div>
-        )}
-      </figcaption>
-      {companies.length > 1 && (
-        <div className={`vf-autoplay ${paused ? "paused" : ""}`} aria-hidden="true">
-          <span key={company?.nse} style={{ animationDuration: `${TRAIL_MS}ms` }} />
-        </div>
-      )}
-      <TrailDiagram key={company?.nse ?? "generic"} company={company} />
-    </figure>
-  );
-}
-
-function TrailDiagram({ company }: { company: OverviewCompany | null }) {
-  const motion = !prefersReducedMotion();
-  const docCount = company ? Math.min(4, Math.max(1, company.quarters_filed)) : 3;
-  const docs = company ? quarterLabels(company.latest_quarter, docCount) : ["Quarterly results", "Annual report", "Exchange filing"];
-  const docYs = DOC_Y.slice(0, docCount).map((y) => y + (4 - docCount) * 30);
-  const checks = company
-    ? company.checks.slice(0, 3).map((k) => ({
-      label: shortCheck(k.label),
-      ok: k.status === "verified",
-      note: k.status === "verified" ? (k.difference_pct != null ? `within ${k.difference_pct.toFixed(2)}%` : "agrees") : k.status === "mismatch" ? "disagrees" : "not enough data",
-    }))
-    : [{ label: "Quarters add up", ok: true, note: "" }, { label: "EPS consistent", ok: true, note: "" }, { label: "Source linked", ok: true, note: "" }];
-  const checkYs = CHECK_Y.slice(0, checks.length);
-  const verified = company ? company.verification_status === "verified" : true;
-  const extra = company ? company.quarters_filed - docCount : 0;
-  const id = company?.nse ?? "generic";
-
-  const docPath = (y: number) => `M160 ${y} C 202 ${y}, 202 150, 244 150`;
-  const checkPath = (y: number) => `M396 150 C 424 150, 424 ${y}, 452 ${y}`;
-
-  return (
-    <svg className="vf-diagram" viewBox="0 0 640 300" preserveAspectRatio="xMinYMid meet" role="img"
-      aria-label={company ? `${company.name}: ${docCount} filings feed reported revenue of ${inr(company.revenue_ttm)}, which passes ${checks.filter((c) => c.ok).length} of ${checks.length} checks.` : "Filings feed a reported figure, which is then checked against the company's other figures."}>
-      <defs>
-        <radialGradient id={`glow-${id}`} cx="50%" cy="50%" r="50%">
-          <stop offset="0" stopColor="#3fd6c4" stopOpacity=".22" />
-          <stop offset="1" stopColor="#3fd6c4" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-
-      <g className="et-caption">
-        <text x="0" y="14">FILINGS</text>
-        <text x="320" y="14" textAnchor="middle">REPORTED FIGURE</text>
-        <text x="452" y="14">CHECKS</text>
-      </g>
-
-      {docYs.map((y, i) => <path key={`d${i}`} id={`${id}-d${i}`} className="et-line" d={docPath(y)} pathLength={1} style={{ ["--i" as string]: i }} />)}
-      {checkYs.map((y, i) => <path key={`c${i}`} id={`${id}-c${i}`} className={`et-line ${checks[i].ok ? "" : "warn"}`} d={checkPath(y)} pathLength={1} style={{ ["--i" as string]: i + 4 }} />)}
-
-      {motion && docYs.map((_, i) => (
-        <circle key={`dm${i}`} r="2.4" className="et-pulse" opacity="0">
-          <animateMotion dur="2.8s" begin={`${1.2 + i * 0.45}s`} repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1">
-            <mpath href={`#${id}-d${i}`} />
-          </animateMotion>
-          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.82;1" dur="2.8s" begin={`${1.2 + i * 0.45}s`} repeatCount="indefinite" />
-        </circle>
-      ))}
-      {motion && checkYs.map((_, i) => (
-        <circle key={`cm${i}`} r="2.4" className={`et-pulse ${checks[i].ok ? "" : "warn"}`} opacity="0">
-          <animateMotion dur="2.8s" begin={`${2.4 + i * 0.45}s`} repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1">
-            <mpath href={`#${id}-c${i}`} />
-          </animateMotion>
-          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.82;1" dur="2.8s" begin={`${2.4 + i * 0.45}s`} repeatCount="indefinite" />
-        </circle>
-      ))}
-
-      {docYs.map((y, i) => (
-        <g key={`doc${i}`} className="et-node" style={{ ["--i" as string]: i }} transform={`translate(0 ${y - 22})`}>
-          <rect width="160" height="44" rx="8" className="et-box" />
-          <path d="M14 13h8l4 4v14h-12z M22 13v4h4" className="et-doc-icon" />
-          <text x="36" y="20" className="et-label">{docs[i]}</text>
-          <text x="36" y="34" className="et-sub">NSE · XBRL</text>
-        </g>
-      ))}
-      {extra > 0 && <text x="0" y="292" className="et-sub">+ {extra} earlier filing{extra > 1 ? "s" : ""}</text>}
-
-      <circle cx="320" cy="150" r="96" fill={`url(#glow-${id})`} className="et-glow" />
-      <g className="et-node et-figure" style={{ ["--i" as string]: 2 }}>
-        <rect x="244" y="104" width="152" height="92" rx="10" className="et-box strong" />
-        <text x="320" y="128" textAnchor="middle" className="et-caption-in">{company ? "REVENUE · 12 MONTHS" : "REPORTED FIGURE"}</text>
-        <text x="320" y="160" textAnchor="middle" className="et-value">{company ? inr(company.revenue_ttm) : "Revenue"}</text>
-        <text x="320" y="180" textAnchor="middle" className="et-sub">{company ? company.short_name : "profit, EPS"}</text>
-      </g>
-
-      {checks.map((c, i) => (
-        <g key={`chk${i}`} className="et-node" style={{ ["--i" as string]: i + 5 }} transform={`translate(452 ${checkYs[i] - 20})`}>
-          <rect width="188" height="40" rx="8" className={`et-box ${c.ok ? "" : "warn"}`} />
-          <circle cx="18" cy="20" r="8" className={`et-check ${c.ok ? "" : "warn"}`} />
-          {c.ok
-            ? <path d="M14.2 20.2l2.6 2.6 5-5.4" className="et-check-mark" />
-            : <path d="M18 15.5v5.2 M18 23.6v.1" className="et-check-mark" />}
-          <text x="34" y={c.note ? 18 : 24} className="et-label">{c.label}</text>
-          {c.note && <text x="34" y="31" className="et-sub">{c.note}</text>}
-        </g>
-      ))}
-
-      <g className="et-node et-verdict" style={{ ["--i" as string]: 9 }} transform="translate(452 252)">
-        <rect width="188" height="30" rx="15" className={`et-pill ${verified ? "" : "warn"}`} />
-        <text x="94" y="19.5" textAnchor="middle" className="et-pill-text">{verified ? "All checks pass" : "Shown with a flag"}</text>
-      </g>
-    </svg>
   );
 }
 

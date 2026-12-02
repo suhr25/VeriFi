@@ -1,0 +1,61 @@
+{
+  "name": "Tata Consultancy Services",
+  "symbol": "TCS",
+  "quarters": [
+    {
+      "period_end": "2025-06-30",
+      "revenue": 634370000000.0,
+      "net_income": 127600000000.0,
+      "operating_profit": 155140000000.0,
+      "eps_diluted": 35.27,
+      "filed_at": "10-Jul-2025 18:40:11",
+      "audited": "Audited",
+      "filing_url": "https://nsearchives.nseindia.com/corporate/xbrl/INTEGRATED_FILING_INDAS_1480382_10072025064011_WEB.xml",
+      "notes": []
+    },
+    {
+      "period_end": "2025-09-30",
+      "revenue": 657990000000.0,
+      "net_income": 120750000000.0,
+      "operating_profit": 165650000000.0,
+      "eps_diluted": 33.37,
+      "filed_at": "09-Oct-2025 23:56:24",
+      "audited": "Audited",
+      "filing_url": "https://nsearchives.nseindia.com/corporate/xbrl/INTEGRATED_FILING_INDAS_1543879_09102025115624_WEB.xml",
+      "notes": []
+    },
+    {
+      "period_end": "2025-12-31",
+      "revenue": 670870000000.0,
+      "net_income": 106570000000.0,
+      "operating_profit": 168890000000.0,
+      "eps_diluted": 29.45,
+      "filed_at": "12-Jan-2026 18:43:11",
+      "audited": "Audited",
+      "filing_url": "https://nsearchives.nseindia.com/corporate/xbrl/INTEGRATED_FILING_INDAS_1599094_12012026064316_WEB.xml",
+      "notes": []
+    },
+    {
+      "period_end": "2026-03-31",
+      "revenue": 706980000000.0,
+      "net_income": 137180000000.0,
+      "operating_profit": 178700000000.0,
+      "eps_diluted": 37.92,
+      "filed_at": "09-Apr-2026 23:42:16",
+      "audited": "Audited",
+      "filing_url": "https://nsearchives.nseindia.com/corporate/xbrl/INTEGRATED_FILING_INDAS_1648408_09042026114218_WEB.xml",
+      "notes": []
+    }
+  ],
+  "check": {
+    "metric": "revenue_ttm",
+    "label": "Quarterly filings add up to the annual report (revenue)",
+    "reported": 2670210000000.0,
+    "recomputed": 2670210000000.0,
+    "difference_pct": 0.0,
+    "tolerance_pct": 1.5,
+    "status": "verified",
+    "detail": "The four quarterly revenue figures for FY ending 2026-03-31 sum to the full-year figure in the annual results (within 0.00%).",
+    "informational": false
+  }
+}

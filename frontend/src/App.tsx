@@ -45,7 +45,7 @@ type Tab = "overview" | "financials" | "risks" | "findings" | "claims" | "confli
 type ClaimFilter = "all" | "supported" | "contradicted" | "insufficient";
 
 const examples = ["Analyze Infosys revenue and risks", "Compare HDFC Bank and ICICI Bank", "Maruti Suzuki profitability and margins", "Compare Sun Pharma and Cipla growth"];
-type AppView = { kind: "industry"; id: string; select?: string } | { kind: "companies" } | { kind: "research" } | { kind: "ipo-list" } | { kind: "ipo-detail"; id: string } | { kind: "ipo-nse"; symbol: string };
+type AppView = { kind: "industries" } | { kind: "industry"; id: string; select?: string } | { kind: "companies"; symbol?: string } | { kind: "research" } | { kind: "ipo-list" } | { kind: "ipo-detail"; id: string } | { kind: "ipo-nse"; symbol: string };
 const POLL_INTERVAL_MS = 1500;
 const MAX_CONSECUTIVE_POLL_ERRORS = 5;
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -72,7 +72,16 @@ function Metric({ label, value, detail, tone = "neutral" }: { label: string; val
   return <div className="metric"><span className="eyebrow">{label}</span><strong>{value}</strong><span className={`metric-detail ${tone}`}>{tone === "positive" ? <ArrowUpRight size={12} /> : tone === "negative" ? <ArrowDownRight size={12} /> : null}{detail}</span></div>;
 }
 
-function App({ user, onSignOut }: { user: SessionUser; onSignOut: (next?: "signin" | "signup") => void }) {
+function readView(route: string): AppView {
+  const [kind, value, select] = route.split("/").map(part => { try { return decodeURIComponent(part); } catch { return ""; } });
+  if (kind === "industry" && value) return {kind, id: value, select};
+  if (kind === "ipo-detail" && value) return {kind, id: value};
+  if (kind === "ipo-nse" && value) return {kind, symbol: value};
+  if (kind === "industries" || kind === "research" || kind === "ipo-list") return {kind};
+  return {kind: "companies", symbol: value};
+}
+
+function App({ user, onSignOut, route }: { route: string; user: SessionUser; onSignOut: (next?: "signin" | "signup") => void }) {
   const [query, setQuery] = useState("");
   const [activeTab, setActiveTab] = useState<Tab>("overview");
   const [claimFilter, setClaimFilter] = useState<ClaimFilter>("all");
@@ -97,12 +106,19 @@ function App({ user, onSignOut }: { user: SessionUser; onSignOut: (next?: "signi
     return !c;
   }), []);
   const [industries, setIndustries] = useState<IndustrySummary[]>([]);
-  const [appView, setAppView] = useState<AppView>({ kind: "companies" });
+  const appView = readView(route);
 
   useEffect(() => { api.health().then(setHealth).catch(() => undefined); }, []);
-  useEffect(() => { industryApi.list().then(setIndustries).catch(() => undefined); }, []);
+  const [industryError, setIndustryError] = useState(false);
+  const [industryLoading, setIndustryLoading] = useState(true);
+  const loadIndustries = () => {
+    setIndustryLoading(true); setIndustryError(false);
+    industryApi.list().then(setIndustries).catch(() => setIndustryError(true)).finally(() => setIndustryLoading(false));
+  };
+  useEffect(loadIndustries, []);
 
-  const go = (next: AppView) => { setAppView(next); setSidebarOpen(false); window.scrollTo({ top: 0 }); };
+  const go = (next: AppView) => { const parts = [next.kind, "id" in next ? next.id : "symbol" in next ? next.symbol : "", "select" in next ? next.select : ""];
+    location.hash = parts.filter((part): part is string => !!part).map(encodeURIComponent).join("/"); setSidebarOpen(false); window.scrollTo({ top: 0 }); };
   const openDeepDive = (nextQuery: string) => { go({ kind: "research" }); setQuery(nextQuery); runResearch(nextQuery); };
 
   const runResearch = async (nextQuery = query, options: { fullResearch?: boolean } = {}) => {
@@ -171,11 +187,13 @@ function App({ user, onSignOut }: { user: SessionUser; onSignOut: (next?: "signi
   const closeSidebar = () => setSidebarOpen(false);
   const navSections: NavSection[] = [
     {
-      id: "nse", label: "All NSE companies",
+      id: "nse", label: "Workspace",
       items: [
-        { id: "companies", label: "Every listed company", icon: <Building2 size={18} />, active: appView.kind === "companies", onSelect: () => go({ kind: "companies" }) },
+        { id: "home", label: "Home", icon: <LayoutDashboard size={18}/>, onSelect: () => {location.hash="home";} },
+        { id: "companies", label: "Companies", icon: <Building2 size={18} />, active: appView.kind === "companies", onSelect: () => go({ kind: "companies" }) },
+        {id:"industries",label:"Industries",icon:<Layers size={18}/>,active:appView.kind==="industries",onSelect:()=>go({kind:"industries"})},
         {
-          id: "nse-industries", label: "NSE industries", icon: <Layers size={18} />, badge: industries.filter((ind) => ind.auto).length || undefined,
+          id: "nse-industries", label: "Sector shortcuts", icon: <Layers size={18} />, badge: industries.filter((ind) => ind.auto).length || undefined,
           children: industries.filter((ind) => ind.auto).map((ind) => ({
             id: ind.id, label: ind.name, icon: <Layers size={16} />, sub: true, badge: ind.company_count,
             active: appView.kind === "industry" && appView.id === ind.id, onSelect: () => go({ kind: "industry", id: ind.id }),
@@ -204,18 +222,20 @@ function App({ user, onSignOut }: { user: SessionUser; onSignOut: (next?: "signi
   return <div className="research-app">
     <a className="skip-link" href="#main-content">Skip to main content</a>
     <Sidebar sections={navSections} collapsed={collapsed} onToggle={toggleSidebar} mobileOpen={sidebarOpen} onCloseMobile={closeSidebar}
-      user={user} status={health?.demo_mode ? { tone: "amber", label: "Offline snapshot" } : { tone: "teal", label: "Live data" }} />
+      user={user} status={health?.demo_mode ? { tone: "amber", label: "Offline snapshot" } : { tone: "teal", label: "Research workspace" }} />
     <main className="main" id="main-content" tabIndex={-1}>
-      <header className="topbar"><button type="button" className="mobile-menu" aria-label="Open navigation" onClick={() => setSidebarOpen(true)}><Menu size={19} /></button><div className="breadcrumb"><span>{appView.kind === "industry" ? "NSE industries" : appView.kind === "companies" ? "Companies" : appView.kind.startsWith("ipo") ? "IPO Centre" : "Research"}</span><ChevronRight size={14} /><strong>{appView.kind === "industry" ? (industries.find((i) => i.id === appView.id)?.name ?? "Industry") : appView.kind === "companies" ? "Every listed company" : appView.kind === "ipo-list" ? "IPOs" : appView.kind === "ipo-detail" ? "IPO report" : appView.kind === "ipo-nse" ? appView.symbol : "Company research"}</strong></div><div className="topbar-meta"><span><StatusDot tone={health?.demo_mode ? "amber" : "teal"} /> {health?.demo_mode ? "Offline snapshot" : "Live data"}</span><UserMenu user={user} onSignOut={onSignOut} /></div></header>
-      <div className="content-shell">
+      <header className="topbar"><button type="button" className="mobile-menu" aria-label="Open navigation" onClick={() => setSidebarOpen(true)}><Menu size={19} /></button><div className="breadcrumb"><span>{appView.kind === "industry" || appView.kind === "industries" ? "NSE industries" : appView.kind === "companies" ? "Companies" : appView.kind.startsWith("ipo") ? "IPO Centre" : "Research"}</span><ChevronRight size={14} /><strong>{appView.kind === "industry" ? (industries.find((i) => i.id === appView.id)?.name ?? "Industry") : appView.kind === "industries" ? "All sectors" : appView.kind === "companies" ? "Every listed company" : appView.kind === "ipo-list" ? "IPOs" : appView.kind === "ipo-detail" ? "IPO report" : appView.kind === "ipo-nse" ? appView.symbol : "Company research"}</strong></div><div className="topbar-meta"><button className="workspace-action" onClick={()=>window.dispatchEvent(new Event("verifi:ask"))}>Ask VeriFi</button><a className="workspace-action" href="/verify">Verify a claim</a><UserMenu user={user} onSignOut={onSignOut} /></div></header>
+      <div className="content-shell" key={appView.kind}>
+        {appView.kind === "industries" && <section className="industry"><div className="ind-hero"><div><h1>Industries</h1><p>Choose a sector to compare companies and inspect their filings.</p></div></div>
+          {industryLoading ? <p role="status">Loading sectors…</p> : industryError ? <p role="alert">Sectors could not be loaded. <button className="workspace-action" onClick={loadIndustries}>Retry</button></p> : <div className="sector-directory">{industries.length ? industries.map(ind=><a key={ind.id} href={"#industry/"+encodeURIComponent(ind.id)}><Layers size={17}/><strong>{ind.name}</strong><small>{ind.company_count} companies</small></a>) : <p>No sectors available.</p>}</div>}</section>}
         {appView.kind === "industry" && <IndustryView key={appView.id + (appView.select ?? "")} industryId={appView.id} initialSelected={appView.select ?? null} onDeepDive={openDeepDive} />}
-        {appView.kind === "companies" && <DirectoryView onDeepDive={openDeepDive} onOpenSector={(id, symbol) => go({ kind: "industry", id, select: symbol })} />}
+        {appView.kind === "companies" && <DirectoryView initialSymbol={appView.symbol} onDeepDive={openDeepDive} onOpenSector={(id, symbol) => go({ kind: "industry", id, select: symbol })} />}
         {appView.kind === "ipo-list" && <IpoListView onOpenNse={(symbol) => go({ kind: "ipo-nse", symbol })} />}
         {appView.kind === "ipo-nse" && <NseIpoView key={appView.symbol} symbol={appView.symbol} onBack={() => go({ kind: "ipo-list" })} onOpenReport={(id) => go({ kind: "ipo-detail", id })} />}
         {appView.kind === "ipo-detail" && <IpoDetailView key={appView.id} ipoId={appView.id} onBack={() => go({ kind: "ipo-list" })} />}
         {appView.kind === "research" && <div className="view-anim">
           <section className="hero"><div><div className="hero-kicker"><ScanSearch size={13} /> Research report</div><h1>Company research</h1><p>Ask about any NSE-listed company. Figures come straight from its stored filings in under a second, and news, risks and outlook are summarised from the web in seconds. A fully verified report, with every claim checked against its source, is one click away.</p></div><div className="hero-note"><ShieldCheck size={15} /><span>Answers are instant. Only the optional verified report takes a few minutes; asking the same question again is instant.</span></div></section>
-          <section className="query-panel"><div className="query-label"><Search size={15} /><label htmlFor="research-query">Company or research query</label><kbd>ENTER</kbd></div><div className="query-row"><input id="research-query" value={query} onChange={(event) => setQuery(event.target.value)} onKeyDown={(event) => event.key === "Enter" && runResearch()} placeholder="e.g. Analyze Infosys revenue and risks" disabled={loading} /><Button variant="primary" onClick={() => runResearch()} disabled={loading}>{loading ? <><LoaderCircle size={15} className="spin" /> Running</> : <><Send size={15} /> Run research</>}</Button></div><div className="example-chips">{examples.map((example) => <button type="button" key={example} onClick={() => runResearch(example)} disabled={loading}>{example}</button>)}</div>{health && <div className={`mode-banner ${health.demo_mode ? "demo" : "live"}`}><StatusDot tone={health.demo_mode ? "amber" : "teal"} /><span>{health.demo_mode ? "Offline mode: sample sources, each labelled as sample data." : "Live: exchange filings, financial data and web sources."}</span></div>}</section>
+          <section className="query-panel"><div className="query-label"><Search size={15} /><label htmlFor="research-query">Company or research query</label><kbd>ENTER</kbd></div><div className="query-row"><input id="research-query" value={query} onChange={(event) => setQuery(event.target.value)} onKeyDown={(event) => event.key === "Enter" && runResearch()} placeholder="e.g. Analyze Infosys revenue and risks" disabled={loading} /><Button variant="primary" onClick={() => runResearch()} disabled={loading}>{loading ? <><LoaderCircle size={15} className="spin" /> Running</> : <><Send size={15} /> Run research</>}</Button></div><div className="example-chips">{examples.map((example) => <button type="button" key={example} onClick={() => runResearch(example)} disabled={loading}>{example}</button>)}</div>{health && <div className={`mode-banner ${health.demo_mode ? "demo" : "live"}`}><StatusDot tone={health.demo_mode ? "amber" : "teal"} /><span>{health.demo_mode ? "Offline mode: sample sources, each labelled as sample data." : "Exchange filings, financial data and web sources."}</span></div>}</section>
           {notice && <div className="notice-strip"><Database size={15} /><span>{notice}</span></div>}
           {phase === "answering" && <div className="notice-strip"><LoaderCircle size={15} className="spin" /><span>Checking stored filings…</span></div>}
           {unanswered && !loading && <Unanswered result={unanswered} onChoose={(name) => chooseCompany(unanswered.query, unanswered.phrase, name)} onRunResearch={() => runResearch(unanswered.query, { fullResearch: true })} />}

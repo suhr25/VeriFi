@@ -72,6 +72,7 @@ class QuarterPoint(BaseModel):
     operating_profit: float | None = None
     eps_diluted: float | None = None
     filed_at: str | None = None
+    basis: str | None = None
     audited: str | None = None
     filing_url: str | None = None
     notes: list[str] = Field(default_factory=list)

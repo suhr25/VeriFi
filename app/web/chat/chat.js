@@ -98,12 +98,14 @@
     return svg;
   }
 
+  let opener = launcher;
+  window.addEventListener("verifi:ask", () => { opener = document.activeElement; open(); });
   function open() {
     panel.hidden = false; launcher.hidden = true; launcher.setAttribute("aria-expanded", "true");
     draw(); input.focus();
   }
   function close() {
-    panel.hidden = true; launcher.hidden = false; launcher.setAttribute("aria-expanded", "false"); launcher.focus();
+    panel.hidden = true; launcher.hidden = false; launcher.setAttribute("aria-expanded", "false"); opener?.focus();
   }
   function reset() { messages = []; save(); draw(); input.focus(); }
   launcher.addEventListener("click", open);

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import "./industry.css";
+import { useDialogFocus } from "../lib/useDialogFocus";
 import { AlertTriangle, ArrowDown, ArrowUp, BadgeCheck, Building2, CircleHelp, LoaderCircle, RefreshCw } from "lucide-react";
 import { companyApi, type CompanyDetail, type CompanyDirectory, type DirectoryRow } from "../services/api";
 import { inr, pct } from "../lib/format";
@@ -10,7 +11,7 @@ type SortKey = "name" | "revenue_ttm" | "revenue_growth_yoy" | "net_income_ttm" 
 const PAGE = 50;
 const NO_SECTOR = "__none__";
 
-const COLUMNS: { key: SortKey; label: string; help: string; fmt: (r: DirectoryRow) => string }[] = [
+const COLUMNS: { key: Exclude<SortKey, "name">; label: string; help: string; fmt: (r: DirectoryRow) => string }[] = [
   { key: "revenue_ttm", label: "Revenue (TTM)", help: "Last four quarters. Banks: total income; insurers: net premium.", fmt: (r) => inr(r.revenue_ttm) },
   { key: "revenue_growth_yoy", label: "Growth", help: "Latest quarter vs. the same quarter a year earlier.", fmt: (r) => pct(r.revenue_growth_yoy, 1, true) },
   { key: "net_income_ttm", label: "Net profit (TTM)", help: "Profit attributable to shareholders, last four quarters.", fmt: (r) => inr(r.net_income_ttm) },
@@ -19,7 +20,7 @@ const COLUMNS: { key: SortKey; label: string; help: string; fmt: (r: DirectoryRo
 ];
 
 /** Every NSE-listed company, from its own stored filings. */
-export function DirectoryView({ onOpenSector, onDeepDive }: { onOpenSector: (sectorId: string, symbol: string) => void; onDeepDive: (q: string) => void }) {
+export function DirectoryView({ onOpenSector, onDeepDive, initialSymbol }: { initialSymbol?: string; onOpenSector: (sectorId: string, symbol: string) => void; onDeepDive: (q: string) => void }) {
   const [dir, setDir] = useState<CompanyDirectory | null>(null);
   const [error, setError] = useState("");
   const [query, setQuery] = useState("");
@@ -27,10 +28,12 @@ export function DirectoryView({ onOpenSector, onDeepDive }: { onOpenSector: (sec
   const [withResults, setWithResults] = useState(true);
   const [sortKey, setSortKey] = useState<SortKey>("revenue_ttm");
   const [desc, setDesc] = useState(true);
+  const [hint, setHint] = useState("");
+  const [expanded, setExpanded] = useState(false);
   const [limit, setLimit] = useState(PAGE);
   const [open, setOpen] = useState<{ symbol: string; detail: CompanyDetail | null; error: string } | null>(null);
 
-  const load = () => { setError(""); companyApi.directory().then(setDir).catch((e) => setError(e instanceof Error ? e.message : String(e))); };
+  const load = () => { setError(""); companyApi.directory().then(data => {setDir(data); setWithResults(data.with_results > 0);}).catch((e) => setError(e instanceof Error ? e.message : String(e))); };
   useEffect(load, []);
 
   const sectors = useMemo(() => {
@@ -49,7 +52,7 @@ export function DirectoryView({ onOpenSector, onDeepDive }: { onOpenSector: (sec
     return list.sort((a, b) => {
       if (sortKey === "name") return desc ? b.name.localeCompare(a.name) : a.name.localeCompare(b.name);
       const av = a[sortKey], bv = b[sortKey];
-      if (av == null) return 1;
+      if (av == null) return bv == null ? 0 : 1;
       if (bv == null) return -1;
       return desc ? bv - av : av - bv;
     });
@@ -64,10 +67,17 @@ export function DirectoryView({ onOpenSector, onDeepDive }: { onOpenSector: (sec
       .catch((e) => setOpen((cur) => (cur?.symbol === symbol ? { symbol, detail: null, error: e instanceof Error ? e.message : String(e) } : cur)));
   };
 
+  useEffect(() => { if (initialSymbol) openCompany(initialSymbol); else setOpen(null); }, [initialSymbol]);
+  const dismiss = () => {
+    setOpen(null);
+    if (initialSymbol) location.hash = "companies";
+  };
+  const pendingRef = useDialogFocus<HTMLElement>(!!dir && !!open && !open.detail, dismiss);
+  const reset = () => {setQuery(""); setSector(""); setWithResults(false); setLimit(PAGE);};
   if (!dir) {
     return error
       ? <div className="error-panel"><AlertTriangle size={18} /><div><strong>The company list could not be loaded</strong><span>{error}</span></div><button type="button" onClick={load} aria-label="Retry"><RefreshCw size={16} /></button></div>
-      : <div className="industry" aria-busy="true"><div className="skel skel-title" /><div className="skel skel-line" /><div className="skel skel-panel" /></div>;
+      : <div className="industry" aria-busy="true"><div className="skel skel-title" /><div className="skel skel-line" />{Array.from({length:10}, (_,i)=><div className="skel dir-skeleton" key={i}/>)}</div>;
   }
 
   const shown = rows.slice(0, limit);
@@ -76,12 +86,8 @@ export function DirectoryView({ onOpenSector, onDeepDive }: { onOpenSector: (sec
       <section className="ind-hero">
         <div>
           <div className="hero-kicker"><Building2 size={14} /> ALL COMPANIES · NSE</div>
-          <h1>Every listed company</h1>
-          <p>
-            All {dir.total.toLocaleString("en-IN")} companies listed on NSE, from their own quarterly filings.
-            {" "}{dir.with_results.toLocaleString("en-IN")} have results VeriFi can read; companies in NSE's NIFTY Total Market and
-            Microcap 250 indices are also compared within their sector.
-          </p>
+          <h1>Company directory</h1>
+          <p>Compare financial results across {dir.total.toLocaleString("en-IN")} NSE listings. {dir.with_results.toLocaleString("en-IN")} have readable filings.</p>
         </div>
       </section>
 
@@ -94,20 +100,24 @@ export function DirectoryView({ onOpenSector, onDeepDive }: { onOpenSector: (sec
           <option value={NO_SECTOR}>No NSE sector</option>
         </select>
         <label className="dir-check"><input type="checkbox" checked={withResults} onChange={(e) => { setWithResults(e.target.checked); setLimit(PAGE); }} /> Only companies with results</label>
-        <span className="source-count">{rows.length.toLocaleString("en-IN")} companies</span>
+        {(query || sector || withResults) && <button className="link-button" onClick={reset}>Reset filters</button>}
+        <span aria-live="polite" className="source-count">{rows.length.toLocaleString("en-IN")} companies</span>
       </div>
 
-      <div className="result-panel">
+      <button className="dir-expand workspace-action" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?"Show key metrics":"Show all metrics"}</button>
+      <div role="status" className="directory-hint">{hint}</div>
+      <div onFocus={e=>setHint((e.target as HTMLElement).closest<HTMLElement>("[title]")?.title ?? "")}
+        onBlur={()=>setHint("")} className={"result-panel directory-panel "+(expanded?"expanded":"")}>
         <div className="table-wrap peer-wrap">
           <table className="peer-table dir-table">
             <thead>
               <tr>
                 <th className="sticky-col" aria-sort={sortKey === "name" ? (desc ? "descending" : "ascending") : "none"}>
-                  <button type="button" onClick={() => sortBy("name")}>Company{sortKey === "name" && (desc ? <ArrowDown size={11} /> : <ArrowUp size={11} />)}</button>
+                  <button type="button" onClick={() => sortBy("name")}>Company{sortKey === "name" ? (desc ? <ArrowDown size={11} /> : <ArrowUp size={11} />) : " ↕"}</button>
                 </th>
                 {COLUMNS.map((col) => (
                   <th key={col.key} className="num" aria-sort={sortKey === col.key ? (desc ? "descending" : "ascending") : "none"}>
-                    <button type="button" onClick={() => sortBy(col.key)} title={col.help}>{col.label}{sortKey === col.key && (desc ? <ArrowDown size={11} /> : <ArrowUp size={11} />)}</button>
+                    <button type="button" onClick={() => sortBy(col.key)} title={col.help}><span>{col.label}</span>{sortKey === col.key ? (desc ? <ArrowDown size={11} /> : <ArrowUp size={11} />) : " ↕"}</button>
                   </th>
                 ))}
                 <th className="num">Latest quarter</th>
@@ -120,21 +130,23 @@ export function DirectoryView({ onOpenSector, onDeepDive }: { onOpenSector: (sec
                   <td className="sticky-col">
                     <div className="co-cell">
                       <span className="co-mono">{r.name.slice(0, 2).toUpperCase()}</span>
-                      <div><strong>{r.name}</strong><small>{r.symbol}{r.sector ? ` · ${r.sector}` : ""}{r.tier ? ` · ${r.tier}` : ""}</small></div>
+                      <div><strong>{r.name}</strong><small>{r.symbol}<span className="co-classification">{r.sector ? ` · ${r.sector}` : ""}{r.tier ? ` · ${r.tier}` : ""}</span></small></div>
                       {r.available && (r.verification_status === "verified"
-                        ? <span className="vbadge ok" title="Every cross-check passed"><BadgeCheck size={13} /></span>
+                        ? <span tabIndex={0} className="vbadge ok" title="Every cross-check passed"><BadgeCheck size={13} /></span>
                         : r.verification_status === "mismatch"
-                          ? <span className="vbadge bad" title="At least one figure disagrees with reported statements"><AlertTriangle size={13} /></span>
-                          : <span className="vbadge na" title="Not enough reported data to cross-check"><CircleHelp size={13} /></span>)}
+                          ? <span tabIndex={0} className="vbadge bad" title="At least one figure disagrees with reported statements"><AlertTriangle size={13} /></span>
+                          : <span tabIndex={0} className="vbadge na" title="Not enough reported data to cross-check"><CircleHelp size={13} /></span>)}
                     </div>
                   </td>
-                  {COLUMNS.map((col) => <td key={col.key} className="num">{r.available ? col.fmt(r) : "—"}</td>)}
-                  <td className="num">{r.latest_quarter ?? (r.available ? "—" : "no readable results")}</td>
+                  {COLUMNS.map((col) => <td key={col.key} className={`num ${col.key.includes("growth") && r[col.key]!=null ? (r[col.key]!<0?"loss":"gain"):""}`}>
+                    {r.available && r[col.key]!=null ? col.fmt(r) : <span tabIndex={0} title="This metric is unavailable in the readable filings">N/A</span>}</td>)}
+                  <td className="num">{r.latest_quarter ? new Date(r.latest_quarter+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}) : "No filing"}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+        {!rows.length && <p className="directory-empty">No companies match these filters. <button className="link-button" onClick={reset}>Reset filters</button></p>}
         {rows.length > shown.length && (
           <div className="peer-more">
             <button type="button" className="button button-secondary" onClick={() => setLimit(limit + PAGE)}>Show {Math.min(PAGE, rows.length - shown.length)} more</button>
@@ -150,9 +162,9 @@ export function DirectoryView({ onOpenSector, onDeepDive }: { onOpenSector: (sec
 
       {open && !open.detail && (
         <>
-          <div className="drawer-overlay" onClick={() => setOpen(null)} />
-          <aside className="drawer" role="dialog" aria-modal="true" aria-label="Company detail">
-            <div className="drawer-body">
+          <div className="drawer-overlay" onClick={dismiss} />
+          <aside ref={pendingRef} className="drawer" role="dialog" aria-modal="true" aria-label="Company detail">
+            <div className="drawer-body"><button className="workspace-action" onClick={dismiss}>Close</button>
               {open.error
                 ? <div className="error-panel"><AlertTriangle size={18} /><div><strong>{open.symbol} could not be loaded</strong><span>{open.error}</span></div></div>
                 : <p className="source-count"><LoaderCircle size={14} className="spin" /> Loading {open.symbol} - fetching its filings from NSE if VeriFi has none yet…</p>}
@@ -162,7 +174,7 @@ export function DirectoryView({ onOpenSector, onDeepDive }: { onOpenSector: (sec
       )}
       {open?.detail && (
         <MetricsContext.Provider value={metricSet(open.detail.company.profile ?? "general")}>
-          <CompanyPanel company={open.detail.company} companies={[open.detail.company]} onClose={() => setOpen(null)} onDeepDive={onDeepDive}
+          <CompanyPanel company={open.detail.company} companies={[open.detail.company]} onClose={dismiss} onDeepDive={onDeepDive}
             sectorName={open.detail.sector?.name ?? null}
             onOpenSector={open.detail.sector ? () => onOpenSector(open.detail!.sector!.id, open.detail!.company.symbol) : undefined} />
         </MetricsContext.Provider>
