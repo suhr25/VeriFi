@@ -4,7 +4,7 @@ import re
 from dataclasses import dataclass, field
 from datetime import date
 
-from app.industry.universe import find_universe_mentions
+from app.industry.companies import resolve
 from app.schemas.industry import IndustryCompanyRef
 
 METRIC_WORDS: list[tuple[str, list[str]]] = [
@@ -46,6 +46,8 @@ class Intent:
     period: PeriodRequest | None
     wants_qualitative: bool
     qualitative_terms: list[str] = field(default_factory=list)
+    # Names several listed companies share ("Reliance"): (phrase, [(symbol, name)]).
+    ambiguous: list[tuple[str, list[tuple[str, str]]]] = field(default_factory=list)
 
 
 def _year(text: str) -> int:
@@ -81,7 +83,12 @@ def parse_period(text: str) -> PeriodRequest | None:
 
 
 def parse(query: str) -> Intent:
-    companies = find_universe_mentions(query)
+    from app.industry import listings
+
+    resolved = resolve(query)
+    companies = resolved.companies
+    directory = listings.directory()
+    ambiguous = [(m.phrase, [(s, directory.companies[s].name) for s in m.symbols]) for m in resolved.ambiguous]
     metrics: list[str] = []
     for pattern, keys in METRIC_WORDS:
         if re.search(pattern, query, re.IGNORECASE):
@@ -97,4 +104,5 @@ def parse(query: str) -> Intent:
         period=parse_period(query),
         wants_qualitative=bool(qualitative),
         qualitative_terms=qualitative,
+        ambiguous=ambiguous,
     )

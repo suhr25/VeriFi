@@ -1,6 +1,6 @@
-import { useState } from "react";
-import { AlertTriangle, ArrowUpRight, BadgeCheck, CircleHelp, Database, FileText, Layers, ScanSearch, Trophy, Zap } from "lucide-react";
-import type { CompanyMetrics, ComparisonRow, DatabaseAnswer as Answer } from "../services/api";
+import { useEffect, useState } from "react";
+import { AlertTriangle, ArrowUpRight, BadgeCheck, CircleHelp, Database, FileText, Globe2, Layers, LoaderCircle, Newspaper, ScanSearch, Trophy, Zap } from "lucide-react";
+import { api, type Brief, type CompanyMetrics, type ComparisonRow, type DatabaseAnswer as Answer } from "../services/api";
 import { ago, inr, pct } from "../lib/format";
 import { QuarterBars } from "../industry/charts";
 import "./answer.css";
@@ -15,11 +15,27 @@ function fmt(kind: ComparisonRow["kind"], v: number | null | undefined): string 
   return "₹" + v.toFixed(2);
 }
 
-export function DatabaseAnswer({ answer, onRunResearch, onOpenIndustry }: {
+export function DatabaseAnswer({ answer, researching = false, onRunResearch, onOpenIndustry }: {
   answer: Answer;
+  researching?: boolean;
   onRunResearch: () => void;
   onOpenIndustry: () => void;
 }) {
+  // News/risks/outlook from the web: loaded straight away when the question
+  // asks for them, otherwise on request (each brief spends web searches).
+  const [brief, setBrief] = useState<{ state: "idle" | "loading" | "done" | "error"; data?: Brief; error?: string }>({ state: "idle" });
+  const loadBrief = () => {
+    setBrief({ state: "loading" });
+    api.brief(answer.query)
+      .then((data) => setBrief({ state: "done", data }))
+      .catch((e) => setBrief({ state: "error", error: e instanceof Error ? e.message : String(e) }));
+  };
+  useEffect(() => {
+    setBrief({ state: "idle" });
+    if (answer.wants_qualitative) loadBrief();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [answer.query]);
+
   const cos = answer.companies.filter((c) => c.available);
   const title = cos.map((c) => c.short_name).join(" vs ");
   const focus = new Set(answer.focus_metrics);
@@ -46,6 +62,8 @@ export function DatabaseAnswer({ answer, onRunResearch, onOpenIndustry }: {
       <ol className="dba-summary">
         {answer.summary.map((line, i) => <li key={i} style={{ ["--i" as string]: i }}>{line}</li>)}
       </ol>
+
+      {brief.state !== "idle" && <BriefBlock brief={brief} />}
 
       {answer.period_label && (
         <PeriodBlock answer={answer} companies={cos} />
@@ -76,16 +94,52 @@ export function DatabaseAnswer({ answer, onRunResearch, onOpenIndustry }: {
         </div>
       </section>
 
-      <div className={`dba-next ${answer.wants_qualitative ? "strong" : ""}`}>
+      <div className="dba-next">
         <div>
-          <strong>{answer.wants_qualitative ? `The database holds reported financials - not ${answer.qualitative_terms.join(", ")}.` : "Need news, risks or management commentary?"}</strong>
-          <p>A full report reads live sources (news, filings, coverage) and checks each claim against its source. It takes a few minutes the first time; asking the same question again is instant.</p>
+          <strong>{brief.state === "idle" ? "Need news, risks or outlook?" : "Want every claim checked against its source?"}</strong>
+          <p>{brief.state === "idle"
+            ? "A quick brief summarises the latest web coverage in a few seconds. The verified report goes further: it reads each article and checks every claim against the passage it came from, which takes a few minutes."
+            : "The verified report reads each article and checks every claim against the passage it came from. It takes a few minutes the first time; the same question again is instant."}</p>
         </div>
         <div className="dba-next-actions">
-          <button type="button" className="button button-primary" onClick={onRunResearch}><ScanSearch size={15} /> Run full report</button>
+          {brief.state === "idle" && <button type="button" className="button button-primary" onClick={loadBrief}><Newspaper size={15} /> News &amp; risks (seconds)</button>}
+          <button type="button" className={`button ${brief.state === "idle" ? "button-secondary" : "button-primary"}`} onClick={onRunResearch} disabled={researching}>
+            {researching ? <><LoaderCircle size={15} className="spin" /> Verifying…</> : <><ScanSearch size={15} /> Verified report (minutes)</>}
+          </button>
           <button type="button" className="button button-secondary" onClick={onOpenIndustry}><Layers size={15} /> Industry view</button>
         </div>
       </div>
+    </section>
+  );
+}
+
+function BriefBlock({ brief }: { brief: { state: string; data?: Brief; error?: string } }) {
+  const d = brief.data;
+  return (
+    <section className="dba-block dba-brief" aria-live="polite">
+      <div className="section-title">
+        <span className="eyebrow"><Globe2 size={12} /> News, risks and outlook · from the web</span>
+        {d && <span className="dba-speed"><Zap size={12} /> {(d.elapsed_ms / 1000).toFixed(1)} s{d.cached ? " · recent" : ""}</span>}
+      </div>
+      {brief.state === "loading" && <p className="dba-brief-wait"><LoaderCircle size={14} className="spin" /> Reading the latest coverage…</p>}
+      {brief.state === "error" && <p className="dba-missing"><AlertTriangle size={14} /> {brief.error}</p>}
+      {d && d.points.length === 0 && <p className="dba-missing"><CircleHelp size={14} /> The web search found nothing useful on this. Try the verified report.</p>}
+      {d && d.points.length > 0 && <>
+        <ul className="dba-brief-points">
+          {d.points.map((p, i) => (
+            <li key={i}>{p.text}{" "}{p.sources.map((n) => {
+              const src = d.sources.find((s) => s.n === n);
+              return src ? <a key={n} className="cite" href={src.url} target="_blank" rel="noreferrer" title={`${src.title} - ${src.publisher}`}>{n}</a> : null;
+            })}</li>
+          ))}
+        </ul>
+        <ol className="dba-brief-sources">
+          {d.sources.map((s) => (
+            <li key={s.n} value={s.n}><a href={s.url} target="_blank" rel="noreferrer">{s.title}</a> <span>{s.publisher}{s.date ? ` · ${s.date}` : ""}</span></li>
+          ))}
+        </ol>
+        <p className="dba-note">{d.llm ? "Summarised by AI from search-result excerpts and linked to each source; not checked claim by claim." : "Search-result excerpts as published; the AI summary wasn't available."}</p>
+      </>}
     </section>
   );
 }

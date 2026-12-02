@@ -168,7 +168,8 @@ each company's share of industry revenue. It makes no LLM calls and uses no mark
 - **Source:** each company's consolidated quarterly results XBRL as filed with the exchange,
   stored in the database. Yahoo Finance was used originally and was dropped: its figures
   were stale, it omitted whole quarters, and it reported Infosys in USD.
-- **Universe as data**: `sample_data/industries.json`. Adding an industry is a JSON edit.
+- **Universe as data**: `sample_data/industries.json`. Adding an industry is a JSON edit (see
+  "Adding a sector" below).
 - **Consistency checks** (`app/industry/analytics.py`), deterministic with no LLM:
   - The four quarterly filings of a fiscal year must add up to that year's annual figures.
   - Reported EPS must be consistent with net profit and shares in issue.
@@ -178,6 +179,63 @@ each company's share of industry revenue. It makes no LLM calls and uses no mark
   the reason, and a note appears in the company panel.
 
 API: `GET /api/industries`, `GET /api/industries/{id}[?refresh=true]`.
+
+### Adding a sector
+
+Add an entry to `sample_data/industries.json` with its companies (NSE symbols) and a `profile`,
+which decides the metrics, labels and checks:
+
+| `profile` | For | Top line | Margin shown | Extra metrics and checks |
+|---|---|---|---|---|
+| `general` (default) | IT, pharma, FMCG, auto, energy, metals, infra | Revenue | Operating margin | - |
+| `lender` | NBFCs | Revenue | Pre-tax margin (interest is not added back) | - |
+| `bank` | Banks (RBI results format) | Total income | Pre-provision operating margin | NII, cost-to-income, gross/net NPA; total income = interest earned + other income; PBT = operating profit - provisions + exceptional items |
+| `insurer` | Insurers (IRDAI results format) | Net premium income | - | Solvency ratio, expense-of-management ratio |
+
+The filing format (Ind AS, bank or insurer) is detected from each filing's own XBRL tags.
+Consolidated results are used; a company that files standalone results only (no subsidiaries,
+e.g. SBI Life) uses those, and the company panel says so.
+
+Then restart the server (`industries.json` is read once at startup) and fetch the filings:
+
+```bash
+python -m app.cli sync --industry <id>     # fetch the new sector's filings now (4 companies at a time)
+python -m app.cli export-seed <id>         # optional: save them as offline seed data for DEMO_MODE
+```
+
+Opening the sector in the app also fetches anything missing.
+
+### Every NSE-listed company
+
+Beyond the hand-picked sectors, VeriFi covers all ~2,640 companies listed on NSE:
+
+- **Company directory** ("Every listed company" in the sidebar, `GET /api/companies`): every
+  listed company with revenue, profit, growth and margin from its own filings, searchable and
+  filterable by sector. Opening one shows its quarterly figures, checks and source filings
+  (`GET /api/companies/{symbol}`, which fetches the filings first when VeriFi holds none).
+- **NSE sector dashboards** (`app/industry/sectors.py`): one per NSE sector for the ~750
+  companies in the NIFTY Total Market and Microcap 250 indices, the only companies NSE publishes
+  a sector for. Financial Services is split by the format each company files in: Banks,
+  Insurance, and Financial Services (non-bank), each on its own metrics. Sectors with fewer than
+  three companies are pooled as "Other sectors". In big sectors, the takeaways name leaders among
+  the companies that earn 80% of sector revenue, so a micro-cap growing off a tiny base doesn't
+  headline the page.
+- **Answers, the chatbot and Verify** recognise any listed company (`app/industry/companies.py`,
+  backed by `app/industry/listings.py`). A name several companies share ("Reliance", "Tata")
+  gets a question back, never a guess.
+- **Results formats** read: Ind AS, banks (RBI), life insurers (IRDAI), general insurers (GI)
+  and Ind AS 117 insurers. A company that stops filing consolidated results is read standalone
+  throughout, so a series never mixes the two bases.
+
+```bash
+python -m app.cli sync-listed     # fetch every listed company's filings (~20 min; resumable)
+python -m app.cli classify        # rebuild the NSE sector classification (run after sync-listed)
+python -m app.cli reparse --empty # re-read companies whose filings yielded nothing, after a parser change
+```
+
+Restart the server after `classify` so the sector list reloads. About 90% of listed companies
+have results VeriFi can read; the rest haven't filed integrated results or file in a format it
+doesn't read yet.
 
 ## IPO Centre
 
@@ -219,6 +277,67 @@ text (`app/rag/indexer.py:_store_cache`) so a second question about the same IPO
 instead of re-chunking and re-embedding the same document from scratch.
 
 API: `GET /api/ipos[?board=mainboard]`, `GET /api/ipos/{id}`, `POST /api/ipos/{id}/ask`.
+
+## Verify with VeriFi
+
+A claim checker at **`/verify`**, linked from the "Verify a claim" button on every page. You paste
+a claim such as *"Infosys's profit grew 12% this quarter"*, optionally with where you read it
+(attribution only). VeriFi checks it against the same verified NSE filing facts the dashboard
+uses (`financial_facts`). No LLM is involved: parsing and arithmetic are deterministic.
+
+- **Parse, then ask.** `app/verify/parser.py` extracts company, metric, period, basis, value,
+  units, currency and scope. Every field can be edited. "This quarter", a bare "profit", a
+  calendar-vs-fiscal "Q2 2026" or a missing unit never decide the verdict. VeriFi asks a question
+  instead. A growth figure with no stated basis is shown as two conditional readings (YoY and QoQ).
+- **Any NSE-listed company.** Claims aren't limited to the sector dashboards' companies.
+  `app/industry/listings.py` holds NSE's list of all ~2,640 listed companies: a copy ships in
+  `sample_data/nse_listed_companies.csv`, and the live list is cached in `data/` and refreshed
+  weekly. A claim names a company by full name, the start of its name ("Sun Pharma"), its NSE
+  symbol in capitals ("IRCTC"), or a common brand or former name ("Zomato" → ETERNAL). A name
+  several companies share ("Reliance", "Tata") makes VeriFi ask which one is meant. A name it
+  can't match ("Apple", "Reliance Jio") is never mapped to a different company: VeriFi says it
+  checks NSE-listed companies only. The first check of a company VeriFi doesn't hold fetches its
+  filings from NSE (about a second) and stores them. Later checks read the database, and the
+  filings are refetched once they go stale. A listed company with no readable quarterly results
+  gets Insufficient evidence, with the reason.
+- **Verdicts:** Supported, Missing context, Contradicted or Insufficient evidence
+  (`app/verify/engine.py`). Revenue, net profit (attributable to owners), profit before tax and
+  basic/diluted EPS are covered, as reported values, YoY/QoQ % changes, absolute changes or direction
+  only. All maths uses `Decimal`. The rounding rules are in `app/verify/numbers.py` and shown on
+  every result. Only consolidated results are stored, so standalone claims and non-INR claims return
+  Insufficient evidence instead of a guess.
+- **Evidence:** the formula, every input labelled *source-reported*, *reconciled* or
+  *VeriFi-calculated*, and the filing link. On request VeriFi downloads the filing's XBRL once
+  (NSE archive hosts only) and quotes the exact fact rows verbatim, with the file's SHA-256
+  (`app/verify/sources.py`, tables `source_fetches` / `source_excerpts`). When the rows can't be
+  read, the result says "document-level link only".
+- **Receipts:** checking stores nothing. Publishing is explicit (`confirm_public`). The server
+  re-runs the check, keeps the attribution URL out unless you opt in, and stores no name or email.
+  It hashes the canonical payload (SHA-256), and the receipt is never edited. Public view:
+  `/r/{id}`. Signed-in owners can withdraw a receipt, which makes it return 410.
+- **Audit a spreadsheet:** download the XLSX template, fill it in and upload it. Each row is
+  flagged *matches*, *wrong*, *missing evidence* or *ambiguous*, and you can download an annotated
+  copy. Uploads are untrusted: size, zip-bomb and header checks run first, formulas are never
+  evaluated, macros never run, and nothing is stored.
+- **Growth breakdown:** segment contributions to a revenue change, from the `SegmentRevenue` rows
+  in both filings, plus the residual. Geography isn't tagged in these filings, and the page says so.
+- **IPO proceeds:** planned uses from the stored IPO record. VeriFi holds no post-listing
+  utilisation disclosure, so spent and reallocated amounts show as unavailable.
+- **Browser extension** (`extension/`, Manifest V3): right-click a selection and choose "Verify with VeriFi".
+  The page opens prefilled and waits for you. It uses only the `contextMenus` and `storage` permissions,
+  with a configurable base URL. The selection travels in the URL fragment, which is never sent to the
+  server, and the page removes it from the address bar. See `extension/README.md`.
+
+**Worked example (real filing):** press *Load the worked example*, answer *net profit* and
+*Q1 FY27*, and open the two linked XBRL files. Both `ProfitOrLossAttributableToOwnersOfParent`
+rows are quoted on the page: 77690000000 and 69210000000. (77,690,000,000 − 69,210,000,000) ÷
+69,210,000,000 × 100 = **12.25% YoY**, which supports "12%". Against Q4 FY26 (85,010,000,000) the
+change is **−8.61% QoQ**, so the unqualified claim is *Missing context*.
+
+API (all under `/api/verify`, session required): `POST /parse`, `POST /check`, `GET /evidence/{doc}`,
+`GET /companies`, `GET /listed`, `GET /demo`, `POST|GET /receipts`, `DELETE /receipts/{id}`, `GET /sheet/template`,
+`POST /sheet/audit`, `POST /sheet/annotated`, `GET /growth-breakdown`,
+`GET /ipo-proceeds[/{id}]`. Public: `GET /api/public/receipts/{id}`.
 
 ## 4. Retrieval-Augmented Generation
 
@@ -382,7 +501,7 @@ npm install
 npm run build
 cd ..
 docker compose up -d --wait db   # if DATABASE_URL is postgresql:// - see section 6
-uvicorn app.main:app --reload --port 8000
+uvicorn app.main:app --reload --reload-dir app --port 8000
 ```
 
 (`scripts/dev.ps1` / `scripts/dev.sh` do all of this in one command - see section 6.)

@@ -12,9 +12,13 @@ from app.schemas import Basis, Claim, ClaimType, Evidence, ResearchPlan, Source
 
 logger = logging.getLogger("financial_research_agent.extraction.claim_extractor")
 
-MAX_SOURCE_CHARS_FOR_LLM = 3500
-SOURCE_BATCH_SIZE = 3
-MAX_EXTRACTION_COMPLETION_TOKENS = 2600
+MAX_SOURCE_CHARS_FOR_LLM = 3000
+# One source per call with a claim cap: three sources at once overflowed the
+# completion limit (truncated JSON -> a retry -> the mock fallback), which
+# cost about as much of the per-minute token budget as the rest of the run.
+SOURCE_BATCH_SIZE = 1
+MAX_CLAIMS_PER_SOURCE = 6
+MAX_EXTRACTION_COMPLETION_TOKENS = 1500
 
 
 def _build_rag_query(plan: ResearchPlan) -> str:
@@ -46,7 +50,7 @@ class _ExtractionOutput(BaseModel):
     claims: list[_ExtractedClaimDraft] = Field(default_factory=list)
 
 
-EXTRACTOR_SYSTEM_PROMPT = """You are the Claim Extractor of a financial research agent.
+EXTRACTOR_SYSTEM_PROMPT_TEMPLATE = """You are the Claim Extractor of a financial research agent.
 Given the text of ONE source document, extract every distinct factual claim about the
 company/companies of interest that is EXPLICITLY stated in the text - do not infer or
 invent anything not present.
@@ -74,8 +78,12 @@ guessing the requested one.
 For every single claim, `quoted_evidence` MUST be an exact, verbatim, character-for-character
 substring copied from the SOURCE TEXT below (not paraphrased, not summarized) that supports the
 claim - this will be programmatically located in the source text, so it must match exactly.
-If the source contains nothing relevant, return an empty claims list.
+If the source contains nothing relevant, return an empty claims list. Return at most
+{max_claims} claims per source - the most important and specific ones - and keep each
+quoted_evidence to one sentence.
 """
+
+EXTRACTOR_SYSTEM_PROMPT = EXTRACTOR_SYSTEM_PROMPT_TEMPLATE.replace("{max_claims}", str(MAX_CLAIMS_PER_SOURCE))
 
 
 class ClaimExtractor:
@@ -86,10 +94,16 @@ class ClaimExtractor:
         if self.llm is None:
             claims: list[Claim] = []
             for source in sources:
-                claims.extend(self._mock_extract(research_run_id, source, plan))
+                claims.extend(_database_claims(research_run_id, source) if source.metadata.get("facts")
+                              else self._mock_extract(research_run_id, source, plan))
             return claims
 
         claims = []
+        # Stored filing figures are already structured: no LLM call needed.
+        for source in sources:
+            if source.metadata.get("facts"):
+                claims.extend(_database_claims(research_run_id, source))
+        sources = [s for s in sources if not s.metadata.get("facts")]
         for start in range(0, len(sources), SOURCE_BATCH_SIZE):
             batch = sources[start : start + SOURCE_BATCH_SIZE]
             try:
@@ -207,6 +221,20 @@ class ClaimExtractor:
             )
 
         return claims
+
+
+def _database_claims(research_run_id: str, source: Source) -> list[Claim]:
+    """Claims for the figures a database source states, one per sentence."""
+    entity = source.metadata.get("company_name") or source.title
+    claims = []
+    for fact in source.metadata.get("facts", []):
+        evidence = make_evidence(source, fact["sentence"])
+        if evidence is None:
+            continue
+        claims.append(Claim(research_run_id=research_run_id, claim_type=ClaimType.NUMERIC, entity=entity, metric=fact["metric"],
+                            value=fact["value"], unit=fact["unit"], period=fact["period"], basis=Basis.GAAP,
+                            source_id=source.source_id, evidence_span=evidence, statement=fact["sentence"].rstrip(".")))
+    return claims
 
 
 def _same_company(entity: str, source: Source, plan: ResearchPlan) -> bool:

@@ -1,0 +1,4514 @@
+{
+"360ONE": {
+"format": "indas",
+"name": "360 ONE WAM",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"AADHARHFC": {
+"format": "indas",
+"name": "Aadhar Housing Finance",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"AARTIIND": {
+"format": "indas",
+"name": "Aarti Industries",
+"sector": "Chemicals",
+"tier": "Small cap"
+},
+"AARTIPHARM": {
+"format": "indas",
+"name": "Aarti Pharmalabs",
+"sector": "Healthcare",
+"tier": "Micro cap"
+},
+"AAVAS": {
+"format": "indas",
+"name": "Aavas Financiers",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"ABB": {
+"format": "indas",
+"name": "ABB India",
+"sector": "Capital Goods",
+"tier": "Large cap"
+},
+"ABBOTINDIA": {
+"format": "indas",
+"name": "Abbott India",
+"sector": "Healthcare",
+"tier": "Mid cap"
+},
+"ABCAPITAL": {
+"format": "indas",
+"name": "Aditya Birla Capital",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"ABDL": {
+"format": "indas",
+"name": "Allied Blenders and Distillers",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Small cap"
+},
+"ABFRL": {
+"format": "indas",
+"name": "Aditya Birla Fashion and Retail",
+"sector": "Consumer Services",
+"tier": "Micro cap"
+},
+"ABLBL": {
+"format": "indas",
+"name": "Aditya Birla Lifestyle Brands",
+"sector": "Consumer Services",
+"tier": "Micro cap"
+},
+"ABREL": {
+"format": "indas",
+"name": "Aditya Birla Real Estate",
+"sector": "Realty",
+"tier": "Small cap"
+},
+"ABSLAMC": {
+"format": "indas",
+"name": "Aditya Birla Sun Life AMC",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"ACC": {
+"format": "indas",
+"name": "ACC",
+"sector": "Construction Materials",
+"tier": "Small cap"
+},
+"ACE": {
+"format": "indas",
+"name": "Action Construction Equipment",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"ACI": {
+"format": "indas",
+"name": "Archean Chemical Industries",
+"sector": "Chemicals",
+"tier": "Micro cap"
+},
+"ACMESOLAR": {
+"format": "indas",
+"name": "ACME Solar Holdings",
+"sector": "Power",
+"tier": "Small cap"
+},
+"ACUTAAS": {
+"format": "indas",
+"name": "Acutaas Chemicals",
+"sector": "Healthcare",
+"tier": "Small cap"
+},
+"ADANIENSOL": {
+"format": "indas",
+"name": "Adani Energy Solutions",
+"sector": "Power",
+"tier": "Large cap"
+},
+"ADANIENT": {
+"format": "indas",
+"name": "Adani Enterprises",
+"sector": "Metals & Mining",
+"tier": "Large cap"
+},
+"ADANIGREEN": {
+"format": "indas",
+"name": "Adani Green Energy",
+"sector": "Power",
+"tier": "Large cap"
+},
+"ADANIPORTS": {
+"format": "indas",
+"name": "Adani Ports and Special Economic Zone",
+"sector": "Services",
+"tier": "Large cap"
+},
+"ADANIPOWER": {
+"format": "indas",
+"name": "Adani Power",
+"sector": "Power",
+"tier": "Large cap"
+},
+"ADVENZYMES": {
+"format": "indas",
+"name": "Advanced Enzyme Tech",
+"sector": "Healthcare",
+"tier": "Micro cap"
+},
+"AEGISLOG": {
+"format": "indas",
+"name": "Aegis Logistics",
+"sector": "Oil Gas & Consumable Fuels",
+"tier": "Small cap"
+},
+"AEGISVOPAK": {
+"format": "indas",
+"name": "Aegis Vopak Terminals",
+"sector": "Oil Gas & Consumable Fuels",
+"tier": "Small cap"
+},
+"AEQUS": {
+"format": "indas",
+"name": "Aequs",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"AEROFLEX": {
+"format": "indas",
+"name": "Aeroflex Industries",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"AETHER": {
+"format": "indas",
+"name": "Aether Industries",
+"sector": "Chemicals",
+"tier": "Small cap"
+},
+"AFCONS": {
+"format": "indas",
+"name": "Afcons Infrastructure",
+"sector": "Construction",
+"tier": "Small cap"
+},
+"AFFLE": {
+"format": "indas",
+"name": "Affle 3i",
+"sector": "Information Technology",
+"tier": "Small cap"
+},
+"AIAENG": {
+"format": "indas",
+"name": "AIA Engineering",
+"sector": "Capital Goods",
+"tier": "Mid cap"
+},
+"AIIL": {
+"format": "indas",
+"name": "Authum Investment & Infrastructure",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"AJANTPHARM": {
+"format": "indas",
+"name": "Ajanta Pharmaceuticals",
+"sector": "Healthcare",
+"tier": "Mid cap"
+},
+"AKUMS": {
+"format": "indas",
+"name": "Akums Drugs and Pharmaceuticals",
+"sector": "Healthcare",
+"tier": "Micro cap"
+},
+"ALKEM": {
+"format": "indas",
+"name": "Alkem Laboratories",
+"sector": "Healthcare",
+"tier": "Mid cap"
+},
+"ALKYLAMINE": {
+"format": "indas",
+"name": "Alkyl Amines Chemicals",
+"sector": "Chemicals",
+"tier": "Micro cap"
+},
+"AMAGI": {
+"format": "indas",
+"name": "Amagi Media Labs",
+"sector": "Information Technology",
+"tier": "Micro cap"
+},
+"AMBER": {
+"format": "indas",
+"name": "Amber Enterprises India",
+"sector": "Consumer Durables",
+"tier": "Small cap"
+},
+"AMBUJACEM": {
+"format": "indas",
+"name": "Ambuja Cements",
+"sector": "Construction Materials",
+"tier": "Large cap"
+},
+"ANANDRATHI": {
+"format": "indas",
+"name": "Anand Rathi Wealth",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"ANANTRAJ": {
+"format": "indas",
+"name": "Anant Raj",
+"sector": "Realty",
+"tier": "Small cap"
+},
+"ANGELONE": {
+"format": "indas",
+"name": "Angel One",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"ANTHEM": {
+"format": "indas",
+"name": "Anthem Biosciences",
+"sector": "Healthcare",
+"tier": "Mid cap"
+},
+"ANURAS": {
+"format": "indas",
+"name": "Anupam Rasayan India",
+"sector": "Chemicals",
+"tier": "Small cap"
+},
+"APARINDS": {
+"format": "indas",
+"name": "Apar Industries",
+"sector": "Capital Goods",
+"tier": "Mid cap"
+},
+"APLAPOLLO": {
+"format": "indas",
+"name": "APL Apollo Tubes",
+"sector": "Capital Goods",
+"tier": "Mid cap"
+},
+"APOLLO": {
+"format": "indas",
+"name": "Apollo Micro Systems",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"APOLLOHOSP": {
+"format": "indas",
+"name": "Apollo Hospitals Enterprise",
+"sector": "Healthcare",
+"tier": "Large cap"
+},
+"APOLLOTYRE": {
+"format": "indas",
+"name": "Apollo Tyres",
+"sector": "Automobile and Auto Components",
+"tier": "Small cap"
+},
+"APTUS": {
+"format": "indas",
+"name": "Aptus Value Housing Finance India",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"ARE&M": {
+"format": "indas",
+"name": "Amara Raja Energy & Mobility",
+"sector": "Automobile and Auto Components",
+"tier": "Small cap"
+},
+"ARVIND": {
+"format": "indas",
+"name": "Arvind",
+"sector": "Textiles",
+"tier": "Micro cap"
+},
+"ARVINDFASN": {
+"format": "indas",
+"name": "Arvind Fashions",
+"sector": "Consumer Services",
+"tier": "Micro cap"
+},
+"ASAHIINDIA": {
+"format": "indas",
+"name": "Asahi India Glass",
+"sector": "Automobile and Auto Components",
+"tier": "Small cap"
+},
+"ASHAPURMIN": {
+"format": "indas",
+"name": "Ashapura Minechem",
+"sector": "Metals & Mining",
+"tier": "Micro cap"
+},
+"ASHOKA": {
+"format": "indas",
+"name": "Ashoka Buildcon",
+"sector": "Construction",
+"tier": "Micro cap"
+},
+"ASHOKLEY": {
+"format": "indas",
+"name": "Ashok Leyland",
+"sector": "Capital Goods",
+"tier": "Mid cap"
+},
+"ASIANPAINT": {
+"format": "indas",
+"name": "Asian Paints",
+"sector": "Consumer Durables",
+"tier": "Large cap"
+},
+"ASTERDM": {
+"format": "indas",
+"name": "Aster DM Quality Care",
+"sector": "Healthcare",
+"tier": "Mid cap"
+},
+"ASTRAL": {
+"format": "indas",
+"name": "Astral",
+"sector": "Capital Goods",
+"tier": "Mid cap"
+},
+"ASTRAMICRO": {
+"format": "indas",
+"name": "Astra Microwave Products",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"ATGL": {
+"format": "indas",
+"name": "Adani Total Gas",
+"sector": "Oil Gas & Consumable Fuels",
+"tier": "Mid cap"
+},
+"ATHERENERG": {
+"format": "indas",
+"name": "Ather Energy",
+"sector": "Automobile and Auto Components",
+"tier": "Small cap"
+},
+"ATLANTAELE": {
+"format": "indas",
+"name": "Atlanta Electricals",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"ATUL": {
+"format": "indas",
+"name": "Atul",
+"sector": "Chemicals",
+"tier": "Small cap"
+},
+"AUBANK": {
+"format": "bank",
+"name": "AU Small Finance Bank",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"AURIONPRO": {
+"format": "indas",
+"name": "Aurionpro Solution",
+"sector": "Information Technology",
+"tier": "Micro cap"
+},
+"AUROPHARMA": {
+"format": "indas",
+"name": "Aurobindo Pharma",
+"sector": "Healthcare",
+"tier": "Mid cap"
+},
+"AVALON": {
+"format": "indas",
+"name": "Avalon Technologies",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"AVANTIFEED": {
+"format": "indas",
+"name": "Avanti Feeds",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Small cap"
+},
+"AVL": {
+"format": "indas",
+"name": "Aditya Vision",
+"sector": "Consumer Services",
+"tier": "Micro cap"
+},
+"AWL": {
+"format": "indas",
+"name": "AWL Agri Business",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Small cap"
+},
+"AXISBANK": {
+"format": "bank",
+"name": "Axis Bank",
+"sector": "Financial Services",
+"tier": "Large cap"
+},
+"AXISCADES": {
+"format": "indas",
+"name": "AXISCADES Technologies",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"AZAD": {
+"format": "indas",
+"name": "Azad Engineering",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"BAGMANE": {
+"format": "indas",
+"name": "Bagmane Prime Office REIT",
+"sector": "Realty",
+"tier": "Small cap"
+},
+"BAJAJ-AUTO": {
+"format": "indas",
+"name": "Bajaj Auto",
+"sector": "Automobile and Auto Components",
+"tier": "Large cap"
+},
+"BAJAJCON": {
+"format": "indas",
+"name": "Bajaj Consumer Care",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Micro cap"
+},
+"BAJAJFINSV": {
+"format": "indas",
+"name": "Bajaj Finserv",
+"sector": "Financial Services",
+"tier": "Large cap"
+},
+"BAJAJHFL": {
+"format": "indas",
+"name": "Bajaj Housing Finance",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"BAJAJHLDNG": {
+"format": "indas",
+"name": "Bajaj Holdings & Investment",
+"sector": "Financial Services",
+"tier": "Large cap"
+},
+"BAJFINANCE": {
+"format": "indas",
+"name": "Bajaj Finance",
+"sector": "Financial Services",
+"tier": "Large cap"
+},
+"BALAMINES": {
+"format": "indas",
+"name": "Balaji Amines",
+"sector": "Chemicals",
+"tier": "Micro cap"
+},
+"BALKRISIND": {
+"format": "indas",
+"name": "Balkrishna Industries",
+"sector": "Automobile and Auto Components",
+"tier": "Mid cap"
+},
+"BALRAMCHIN": {
+"format": "indas",
+"name": "Balrampur Chini Mills",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Small cap"
+},
+"BALUFORGE": {
+"format": "indas",
+"name": "Balu Forge Industries",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"BANCOINDIA": {
+"format": "indas",
+"name": "Banco Products (India)",
+"sector": "Automobile and Auto Components",
+"tier": "Micro cap"
+},
+"BANDHANBNK": {
+"format": "bank",
+"name": "Bandhan Bank",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"BANKBARODA": {
+"format": "bank",
+"name": "Bank of Baroda",
+"sector": "Financial Services",
+"tier": "Large cap"
+},
+"BANKINDIA": {
+"format": "bank",
+"name": "Bank of India",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"BATAINDIA": {
+"format": "indas",
+"name": "Bata India",
+"sector": "Consumer Durables",
+"tier": "Small cap"
+},
+"BBOX": {
+"format": "indas",
+"name": "Black Box",
+"sector": "Information Technology",
+"tier": "Small cap"
+},
+"BDL": {
+"format": "indas",
+"name": "Bharat Dynamics",
+"sector": "Capital Goods",
+"tier": "Mid cap"
+},
+"BECTORFOOD": {
+"format": "indas",
+"name": "Mrs. Bectors Food Specialities",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Micro cap"
+},
+"BEL": {
+"format": "indas",
+"name": "Bharat Electronics",
+"sector": "Capital Goods",
+"tier": "Large cap"
+},
+"BELRISE": {
+"format": "indas",
+"name": "Belrise Industries",
+"sector": "Automobile and Auto Components",
+"tier": "Small cap"
+},
+"BEML": {
+"format": "indas",
+"name": "BEML",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"BERGEPAINT": {
+"format": "indas",
+"name": "Berger Paints India",
+"sector": "Consumer Durables",
+"tier": "Mid cap"
+},
+"BHARATCOAL": {
+"format": "indas",
+"name": "Bharat Coking Coal",
+"sector": "Oil Gas & Consumable Fuels",
+"tier": "Small cap"
+},
+"BHARATFORG": {
+"format": "indas",
+"name": "Bharat Forge",
+"sector": "Automobile and Auto Components",
+"tier": "Mid cap"
+},
+"BHARTIARTL": {
+"format": "indas",
+"name": "Bharti Airtel",
+"sector": "Telecommunication",
+"tier": "Large cap"
+},
+"BHARTIHEXA": {
+"format": "indas",
+"name": "Bharti Hexacom",
+"sector": "Telecommunication",
+"tier": "Mid cap"
+},
+"BHEL": {
+"format": "indas",
+"name": "Bharat Heavy Electricals",
+"sector": "Capital Goods",
+"tier": "Mid cap"
+},
+"BIOCON": {
+"format": "indas",
+"name": "Biocon",
+"sector": "Healthcare",
+"tier": "Mid cap"
+},
+"BIRET": {
+"format": "indas",
+"name": "Brookfield India Real Estate Trust",
+"sector": "Realty",
+"tier": "Small cap"
+},
+"BIRLACORPN": {
+"format": "indas",
+"name": "Birla Corporation",
+"sector": "Construction Materials",
+"tier": "Micro cap"
+},
+"BLACKBUCK": {
+"format": "indas",
+"name": "Blackbuck",
+"sector": "Services",
+"tier": "Micro cap"
+},
+"BLS": {
+"format": "indas",
+"name": "BLS International Services",
+"sector": "Consumer Services",
+"tier": "Small cap"
+},
+"BLUEJET": {
+"format": "indas",
+"name": "Blue Jet Healthcare",
+"sector": "Healthcare",
+"tier": "Micro cap"
+},
+"BLUESTARCO": {
+"format": "indas",
+"name": "Blue Star",
+"sector": "Consumer Durables",
+"tier": "Mid cap"
+},
+"BLUESTONE": {
+"format": "indas",
+"name": "BlueStone Jewellery and Lifestyle",
+"sector": "Consumer Durables",
+"tier": "Micro cap"
+},
+"BORORENEW": {
+"format": "indas",
+"name": "Borosil Renewables",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"BOSCHLTD": {
+"format": "indas",
+"name": "Bosch",
+"sector": "Automobile and Auto Components",
+"tier": "Large cap"
+},
+"BPCL": {
+"format": "indas",
+"name": "Bharat Petroleum Corporation",
+"sector": "Oil Gas & Consumable Fuels",
+"tier": "Large cap"
+},
+"BRIGADE": {
+"format": "indas",
+"name": "Brigade Enterprises",
+"sector": "Realty",
+"tier": "Small cap"
+},
+"BRITANNIA": {
+"format": "indas",
+"name": "Britannia Industries",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Large cap"
+},
+"BSE": {
+"format": "indas",
+"name": "BSE",
+"sector": "Financial Services",
+"tier": "Large cap"
+},
+"BSOFT": {
+"format": "indas",
+"name": "Birlasoft",
+"sector": "Information Technology",
+"tier": "Small cap"
+},
+"CAMPUS": {
+"format": "indas",
+"name": "Campus Activewear",
+"sector": "Consumer Durables",
+"tier": "Micro cap"
+},
+"CAMS": {
+"format": "indas",
+"name": "Computer Age Management Services",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"CANBK": {
+"format": "bank",
+"name": "Canara Bank",
+"sector": "Financial Services",
+"tier": "Large cap"
+},
+"CANFINHOME": {
+"format": "indas",
+"name": "Can Fin Homes",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"CANHLIFE": {
+"format": "insurer",
+"name": "Canara HSBC Life Insurance Company",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"CAPILLARY": {
+"format": "indas",
+"name": "Capillary Technologies India",
+"sector": "Information Technology",
+"tier": "Micro cap"
+},
+"CAPLIPOINT": {
+"format": "indas",
+"name": "Caplin Point Laboratories",
+"sector": "Healthcare",
+"tier": "Small cap"
+},
+"CARBORUNIV": {
+"format": "indas",
+"name": "Carborundum Universal",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"CARTRADE": {
+"format": "indas",
+"name": "Cartrade Tech",
+"sector": "Consumer Services",
+"tier": "Small cap"
+},
+"CASTROLIND": {
+"format": "indas",
+"name": "Castrol India",
+"sector": "Oil Gas & Consumable Fuels",
+"tier": "Small cap"
+},
+"CCL": {
+"format": "indas",
+"name": "CCL Products (I)",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Small cap"
+},
+"CDSL": {
+"format": "indas",
+"name": "Central Depository Services (India)",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"CEATLTD": {
+"format": "indas",
+"name": "Ceat",
+"sector": "Automobile and Auto Components",
+"tier": "Small cap"
+},
+"CEIGALL": {
+"format": "indas",
+"name": "Ceigall India",
+"sector": "Construction",
+"tier": "Micro cap"
+},
+"CELLO": {
+"format": "indas",
+"name": "Cello World",
+"sector": "Consumer Durables",
+"tier": "Micro cap"
+},
+"CEMPRO": {
+"format": "indas",
+"name": "Cemindia Projects",
+"sector": "Construction",
+"tier": "Small cap"
+},
+"CENTRALBK": {
+"format": "bank",
+"name": "Central Bank of India",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"CENTUM": {
+"format": "indas",
+"name": "Centum Electronics",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"CERA": {
+"format": "indas",
+"name": "Cera Sanitaryware",
+"sector": "Consumer Durables",
+"tier": "Micro cap"
+},
+"CESC": {
+"format": "indas",
+"name": "CESC",
+"sector": "Power",
+"tier": "Small cap"
+},
+"CGCL": {
+"format": "indas",
+"name": "Capri Global Capital",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"CGPOWER": {
+"format": "indas",
+"name": "CG Power and Industrial Solutions",
+"sector": "Capital Goods",
+"tier": "Large cap"
+},
+"CHALET": {
+"format": "indas",
+"name": "Chalet Hotels",
+"sector": "Consumer Services",
+"tier": "Micro cap"
+},
+"CHAMBLFERT": {
+"format": "indas",
+"name": "Chambal Fertilizers & Chemicals",
+"sector": "Chemicals",
+"tier": "Small cap"
+},
+"CHENNPETRO": {
+"format": "indas",
+"name": "Chennai Petroleum Corporation",
+"sector": "Oil Gas & Consumable Fuels",
+"tier": "Small cap"
+},
+"CHOICEIN": {
+"format": "indas",
+"name": "Choice International",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"CHOLAFIN": {
+"format": "indas",
+"name": "Cholamandalam Investment and Finance Company",
+"sector": "Financial Services",
+"tier": "Large cap"
+},
+"CHOLAHLDNG": {
+"format": "indas",
+"name": "Cholamandalam Financial Holdings",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"CIEINDIA": {
+"format": "indas",
+"name": "CIE Automotive India",
+"sector": "Automobile and Auto Components",
+"tier": "Small cap"
+},
+"CIPLA": {
+"format": "indas",
+"name": "Cipla",
+"sector": "Healthcare",
+"tier": "Large cap"
+},
+"CLEAN": {
+"format": "indas",
+"name": "Clean Science and Technology",
+"sector": "Chemicals",
+"tier": "Small cap"
+},
+"CLEANMAX": {
+"format": "indas",
+"name": "Clean Max Enviro Energy Solutions",
+"sector": "Power",
+"tier": "Small cap"
+},
+"CMPDI": {
+"format": "indas",
+"name": "Central Mine Planning & Design Institute",
+"sector": "Services",
+"tier": "Small cap"
+},
+"CMRGREEN": {
+"format": "indas",
+"name": "CMR Green Technologies",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"CMSINFO": {
+"format": "indas",
+"name": "CMS Info Systems",
+"sector": "Services",
+"tier": "Micro cap"
+},
+"COALINDIA": {
+"format": "indas",
+"name": "Coal India",
+"sector": "Oil Gas & Consumable Fuels",
+"tier": "Large cap"
+},
+"COCHINSHIP": {
+"format": "indas",
+"name": "Cochin Shipyard",
+"sector": "Capital Goods",
+"tier": "Mid cap"
+},
+"COFORGE": {
+"format": "indas",
+"name": "Coforge",
+"sector": "Information Technology",
+"tier": "Mid cap"
+},
+"COHANCE": {
+"format": "indas",
+"name": "Cohance Lifesciences",
+"sector": "Healthcare",
+"tier": "Small cap"
+},
+"COLPAL": {
+"format": "indas",
+"name": "Colgate Palmolive (India)",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Mid cap"
+},
+"CONCOR": {
+"format": "indas",
+"name": "Container Corporation of India",
+"sector": "Services",
+"tier": "Mid cap"
+},
+"CONCORDBIO": {
+"format": "indas",
+"name": "Concord Biotech",
+"sector": "Healthcare",
+"tier": "Small cap"
+},
+"COROMANDEL": {
+"format": "indas",
+"name": "Coromandel International",
+"sector": "Chemicals",
+"tier": "Mid cap"
+},
+"CPPLUS": {
+"format": "indas",
+"name": "Aditya Infotech",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"CRAFTSMAN": {
+"format": "indas",
+"name": "Craftsman Automation",
+"sector": "Automobile and Auto Components",
+"tier": "Small cap"
+},
+"CRAMC": {
+"format": "indas",
+"name": "Canara Robeco Asset Management Company",
+"sector": "Financial Services",
+"tier": "Micro cap"
+},
+"CREDITACC": {
+"format": "indas",
+"name": "CreditAccess Grameen",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"CRISIL": {
+"format": "indas",
+"name": "CRISIL",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"CROMPTON": {
+"format": "indas",
+"name": "Crompton Greaves Consumer Electricals",
+"sector": "Consumer Durables",
+"tier": "Small cap"
+},
+"CSBBANK": {
+"format": "bank",
+"name": "CSB Bank",
+"sector": "Financial Services",
+"tier": "Micro cap"
+},
+"CUB": {
+"format": "bank",
+"name": "City Union Bank",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"CUMMINSIND": {
+"format": "indas",
+"name": "Cummins India",
+"sector": "Capital Goods",
+"tier": "Large cap"
+},
+"CUPID": {
+"format": "indas",
+"name": "Cupid",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Small cap"
+},
+"CYIENT": {
+"format": "indas",
+"name": "Cyient",
+"sector": "Information Technology",
+"tier": "Small cap"
+},
+"DABUR": {
+"format": "indas",
+"name": "Dabur India",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Mid cap"
+},
+"DALBHARAT": {
+"format": "indas",
+"name": "Dalmia Bharat",
+"sector": "Construction Materials",
+"tier": "Mid cap"
+},
+"DATAMATICS": {
+"format": "indas",
+"name": "Datamatics Global Services",
+"sector": "Information Technology",
+"tier": "Micro cap"
+},
+"DATAPATTNS": {
+"format": "indas",
+"name": "Data Patterns (India)",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"DBL": {
+"format": "indas",
+"name": "Dilip Buildcon",
+"sector": "Construction",
+"tier": "Micro cap"
+},
+"DBREALTY": {
+"format": "indas",
+"name": "VALOR ESTATE",
+"sector": "Realty",
+"tier": "Micro cap"
+},
+"DCBBANK": {
+"format": "bank",
+"name": "DCB Bank",
+"sector": "Financial Services",
+"tier": "Micro cap"
+},
+"DEEPAKFERT": {
+"format": "indas",
+"name": "Deepak Fertilisers & Petrochemicals Corp.",
+"sector": "Chemicals",
+"tier": "Small cap"
+},
+"DEEPAKNTR": {
+"format": "indas",
+"name": "Deepak Nitrite",
+"sector": "Chemicals",
+"tier": "Small cap"
+},
+"DELHIVERY": {
+"format": "indas",
+"name": "Delhivery",
+"sector": "Services",
+"tier": "Small cap"
+},
+"DEVYANI": {
+"format": "indas",
+"name": "Devyani International",
+"sector": "Consumer Services",
+"tier": "Small cap"
+},
+"DIACABS": {
+"format": "indas",
+"name": "Diamond Power Infrastructure",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"DIVISLAB": {
+"format": "indas",
+"name": "Divi's Laboratories",
+"sector": "Healthcare",
+"tier": "Large cap"
+},
+"DIXON": {
+"format": "indas",
+"name": "Dixon Technologies (India)",
+"sector": "Consumer Durables",
+"tier": "Mid cap"
+},
+"DLF": {
+"format": "indas",
+"name": "DLF",
+"sector": "Realty",
+"tier": "Large cap"
+},
+"DMART": {
+"format": "indas",
+"name": "Avenue Supermarts",
+"sector": "Consumer Services",
+"tier": "Large cap"
+},
+"DOMS": {
+"format": "indas",
+"name": "DOMS Industries",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Small cap"
+},
+"DRREDDY": {
+"format": "indas",
+"name": "Dr. Reddy's Laboratories",
+"sector": "Healthcare",
+"tier": "Large cap"
+},
+"DUMMYINXGN": {
+"format": "indas",
+"name": "Dummy Inox Green",
+"sector": "Construction",
+"tier": "Micro cap"
+},
+"DYNAMATECH": {
+"format": "indas",
+"name": "Dynamatic Technologies",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"E2E": {
+"format": "indas",
+"name": "E2E NETWORKS",
+"sector": "Information Technology",
+"tier": "Micro cap"
+},
+"EBGNG": {
+"format": "indas",
+"name": "GNG Electronics",
+"sector": "Information Technology",
+"tier": "Micro cap"
+},
+"ECLERX": {
+"format": "indas",
+"name": "eClerx Services",
+"sector": "Services",
+"tier": "Small cap"
+},
+"EDELWEISS": {
+"format": "indas",
+"name": "Edelweiss Financial Services",
+"sector": "Financial Services",
+"tier": "Micro cap"
+},
+"EICHERMOT": {
+"format": "indas",
+"name": "Eicher Motors",
+"sector": "Automobile and Auto Components",
+"tier": "Large cap"
+},
+"EIDPARRY": {
+"format": "indas",
+"name": "E.I.D. Parry (India)",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Small cap"
+},
+"EIEL": {
+"format": "indas",
+"name": "Enviro Infra Engineers",
+"sector": "Utilities",
+"tier": "Micro cap"
+},
+"EIHOTEL": {
+"format": "indas",
+"name": "EIH",
+"sector": "Consumer Services",
+"tier": "Small cap"
+},
+"ELECON": {
+"format": "indas",
+"name": "Elecon Engineering Co.",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"ELECTCAST": {
+"format": "indas",
+"name": "Electrosteel Castings",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"ELGIEQUIP": {
+"format": "indas",
+"name": "Elgi Equipments",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"ELLEN": {
+"format": "indas",
+"name": "Ellenbarrie Industrial Gases",
+"sector": "Chemicals",
+"tier": "Micro cap"
+},
+"EMAMILTD": {
+"format": "indas",
+"name": "Emami",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Small cap"
+},
+"EMBASSY": {
+"format": "indas",
+"name": "EMBASSY OFFICE PARKS REIT",
+"sector": "Realty",
+"tier": "Mid cap"
+},
+"EMBDL": {
+"format": "indas",
+"name": "Embassy Developments",
+"sector": "Realty",
+"tier": "Micro cap"
+},
+"EMCURE": {
+"format": "indas",
+"name": "Emcure Pharmaceuticals",
+"sector": "Healthcare",
+"tier": "Small cap"
+},
+"EMIL": {
+"format": "indas",
+"name": "Electronics Mart India",
+"sector": "Consumer Services",
+"tier": "Micro cap"
+},
+"EMMVEE": {
+"format": "indas",
+"name": "Emmvee Photovoltaic Power",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"ENDURANCE": {
+"format": "indas",
+"name": "Endurance Technologies",
+"sector": "Automobile and Auto Components",
+"tier": "Mid cap"
+},
+"ENGINERSIN": {
+"format": "indas",
+"name": "Engineers India",
+"sector": "Construction",
+"tier": "Small cap"
+},
+"ENRIN": {
+"format": "indas",
+"name": "Siemens Energy India",
+"sector": "Capital Goods",
+"tier": "Large cap"
+},
+"ENTERO": {
+"format": "indas",
+"name": "Entero Healthcare Solutions",
+"sector": "Consumer Services",
+"tier": "Micro cap"
+},
+"EPL": {
+"format": "indas",
+"name": "EPL",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"EQUITASBNK": {
+"format": "bank",
+"name": "Equitas Small Finance Bank",
+"sector": "Financial Services",
+"tier": "Micro cap"
+},
+"ERIS": {
+"format": "indas",
+"name": "Eris Lifesciences",
+"sector": "Healthcare",
+"tier": "Micro cap"
+},
+"ESCORTS": {
+"format": "indas",
+"name": "Escorts Kubota",
+"sector": "Capital Goods",
+"tier": "Mid cap"
+},
+"ETERNAL": {
+"format": "indas",
+"name": "Eternal",
+"sector": "Consumer Services",
+"tier": "Large cap"
+},
+"EXIDEIND": {
+"format": "indas",
+"name": "Exide Industries",
+"sector": "Automobile and Auto Components",
+"tier": "Mid cap"
+},
+"FACT": {
+"format": "indas",
+"name": "Fertilisers and Chemicals Travancore",
+"sector": "Chemicals",
+"tier": "Mid cap"
+},
+"FEDERALBNK": {
+"format": "bank",
+"name": "Federal Bank",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"FEDFINA": {
+"format": "indas",
+"name": "Fedbank Financial Services",
+"sector": "Financial Services",
+"tier": "Micro cap"
+},
+"FIEMIND": {
+"format": "indas",
+"name": "Fiem Industries",
+"sector": "Automobile and Auto Components",
+"tier": "Micro cap"
+},
+"FINCABLES": {
+"format": "indas",
+"name": "Finolex Cables",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"FINPIPE": {
+"format": "indas",
+"name": "Finolex Industries",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"FIRSTCRY": {
+"format": "indas",
+"name": "Brainbees Solutions",
+"sector": "Consumer Services",
+"tier": "Small cap"
+},
+"FIVESTAR": {
+"format": "indas",
+"name": "Five-Star Business Finance",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"FLUOROCHEM": {
+"format": "indas",
+"name": "Gujarat Fluorochemicals",
+"sector": "Chemicals",
+"tier": "Mid cap"
+},
+"FORCEMOT": {
+"format": "indas",
+"name": "Force Motors",
+"sector": "Automobile and Auto Components",
+"tier": "Small cap"
+},
+"FORTIS": {
+"format": "indas",
+"name": "Fortis Healthcare",
+"sector": "Healthcare",
+"tier": "Mid cap"
+},
+"FRACTAL": {
+"format": "indas",
+"name": "Fractal Analytics",
+"sector": "Information Technology",
+"tier": "Small cap"
+},
+"FSL": {
+"format": "indas",
+"name": "Firstsource Solutions",
+"sector": "Services",
+"tier": "Small cap"
+},
+"GABRIEL": {
+"format": "indas",
+"name": "Gabriel India",
+"sector": "Automobile and Auto Components",
+"tier": "Small cap"
+},
+"GAEL": {
+"format": "indas",
+"name": "Gujarat Ambuja Exports",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Micro cap"
+},
+"GAIL": {
+"format": "indas",
+"name": "GAIL (India)",
+"sector": "Oil Gas & Consumable Fuels",
+"tier": "Large cap"
+},
+"GALLANTT": {
+"format": "indas",
+"name": "Gallantt Ispat",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"GENUSPOWER": {
+"format": "indas",
+"name": "Genus Power Infrastructures",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"GESHIP": {
+"format": "indas",
+"name": "Great Eastern Shipping Co.",
+"sector": "Services",
+"tier": "Small cap"
+},
+"GICRE": {
+"format": "insurer",
+"name": "General Insurance Corporation of India",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"GILLETTE": {
+"format": "indas",
+"name": "Gillette India",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Small cap"
+},
+"GLAND": {
+"format": "indas",
+"name": "Gland Pharma",
+"sector": "Healthcare",
+"tier": "Small cap"
+},
+"GLAXO": {
+"format": "indas",
+"name": "Glaxosmithkline Pharmaceuticals",
+"sector": "Healthcare",
+"tier": "Mid cap"
+},
+"GLENMARK": {
+"format": "indas",
+"name": "Glenmark Pharmaceuticals",
+"sector": "Healthcare",
+"tier": "Mid cap"
+},
+"GMDCLTD": {
+"format": "indas",
+"name": "Gujarat Mineral Development Corporation",
+"sector": "Metals & Mining",
+"tier": "Small cap"
+},
+"GMRAIRPORT": {
+"format": "indas",
+"name": "GMR Airports",
+"sector": "Services",
+"tier": "Mid cap"
+},
+"GMRP&UI": {
+"format": "indas",
+"name": "GMR Power and Urban Infra",
+"sector": "Power",
+"tier": "Micro cap"
+},
+"GNFC": {
+"format": "indas",
+"name": "Gujarat Narmada Valley Fertilizers and Chemicals",
+"sector": "Chemicals",
+"tier": "Micro cap"
+},
+"GODFRYPHLP": {
+"format": "indas",
+"name": "Godfrey Phillips India",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Mid cap"
+},
+"GODREJAGRO": {
+"format": "indas",
+"name": "Godrej Agrovet",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Micro cap"
+},
+"GODREJCP": {
+"format": "indas",
+"name": "Godrej Consumer Products",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Large cap"
+},
+"GODREJIND": {
+"format": "indas",
+"name": "Godrej Industries",
+"sector": "Diversified",
+"tier": "Mid cap"
+},
+"GODREJPROP": {
+"format": "indas",
+"name": "Godrej Properties",
+"sector": "Realty",
+"tier": "Mid cap"
+},
+"GOKEX": {
+"format": "indas",
+"name": "Gokaldas Exports",
+"sector": "Textiles",
+"tier": "Micro cap"
+},
+"GOKULAGRO": {
+"format": "indas",
+"name": "Gokul Agro Resources",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Micro cap"
+},
+"GOLDIAM": {
+"format": "indas",
+"name": "Goldiam International",
+"sector": "Consumer Durables",
+"tier": "Micro cap"
+},
+"GPIL": {
+"format": "indas",
+"name": "Godawari Power & Ispat",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"GPPL": {
+"format": "indas",
+"name": "Gujarat Pipavav Port",
+"sector": "Services",
+"tier": "Micro cap"
+},
+"GRANULES": {
+"format": "indas",
+"name": "Granules India",
+"sector": "Healthcare",
+"tier": "Small cap"
+},
+"GRAPHITE": {
+"format": "indas",
+"name": "Graphite India",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"GRASIM": {
+"format": "indas",
+"name": "Grasim Industries",
+"sector": "Construction Materials",
+"tier": "Large cap"
+},
+"GRAVITA": {
+"format": "indas",
+"name": "Gravita India",
+"sector": "Metals & Mining",
+"tier": "Small cap"
+},
+"GREAVESCOT": {
+"format": "indas",
+"name": "Greaves Cotton",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"GRINDWELL": {
+"format": "indas",
+"name": "Grindwell Norton",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"GROWW": {
+"format": "indas",
+"name": "Billionbrains Garage Ventures",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"GRSE": {
+"format": "indas",
+"name": "Garden Reach Shipbuilders & Engineers",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"GRWRHITECH": {
+"format": "indas",
+"name": "Garware Hi-Tech Films",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"GSFC": {
+"format": "indas",
+"name": "Gujarat State Fertilizers & Chemicals",
+"sector": "Chemicals",
+"tier": "Micro cap"
+},
+"GUJALKALI": {
+"format": "indas",
+"name": "Gujarat Alkalies & Chemicals",
+"sector": "Chemicals",
+"tier": "Micro cap"
+},
+"GVT&D": {
+"format": "indas",
+"name": "GE Vernova T&D India",
+"sector": "Capital Goods",
+"tier": "Mid cap"
+},
+"HAL": {
+"format": "indas",
+"name": "Hindustan Aeronautics",
+"sector": "Capital Goods",
+"tier": "Large cap"
+},
+"HAPPSTMNDS": {
+"format": "indas",
+"name": "Happiest Minds Technologies",
+"sector": "Information Technology",
+"tier": "Micro cap"
+},
+"HAPPYFORGE": {
+"format": "indas",
+"name": "Happy Forgings",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"HAVELLS": {
+"format": "indas",
+"name": "Havells India",
+"sector": "Consumer Durables",
+"tier": "Mid cap"
+},
+"HBLENGINE": {
+"format": "indas",
+"name": "HBL Engineering",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"HCC": {
+"format": "indas",
+"name": "Hindustan Construction Co.",
+"sector": "Construction",
+"tier": "Micro cap"
+},
+"HCG": {
+"format": "indas",
+"name": "Healthcare Global Enterprises",
+"sector": "Healthcare",
+"tier": "Micro cap"
+},
+"HCLTECH": {
+"format": "indas",
+"name": "HCL Technologies",
+"sector": "Information Technology",
+"tier": "Large cap"
+},
+"HDBFS": {
+"format": "indas",
+"name": "HDB Financial Services",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"HDFCAMC": {
+"format": "indas",
+"name": "HDFC Asset Management Company",
+"sector": "Financial Services",
+"tier": "Large cap"
+},
+"HDFCBANK": {
+"format": "bank",
+"name": "HDFC Bank",
+"sector": "Financial Services",
+"tier": "Large cap"
+},
+"HDFCLIFE": {
+"format": "insurer",
+"name": "HDFC Life Insurance Company",
+"sector": "Financial Services",
+"tier": "Large cap"
+},
+"HEGAM": {
+"format": "indas",
+"name": "HEG Advanced Materials",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"HEGRAPHITE": {
+"format": "indas",
+"name": "HEG",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"HERITGFOOD": {
+"format": "indas",
+"name": "Heritage Foods",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Micro cap"
+},
+"HEROMOTOCO": {
+"format": "indas",
+"name": "Hero MotoCorp",
+"sector": "Automobile and Auto Components",
+"tier": "Mid cap"
+},
+"HEXT": {
+"format": "indas",
+"name": "Hexaware Technologies",
+"sector": "Information Technology",
+"tier": "Mid cap"
+},
+"HFCL": {
+"format": "indas",
+"name": "HFCL",
+"sector": "Telecommunication",
+"tier": "Small cap"
+},
+"HGINFRA": {
+"format": "indas",
+"name": "H.G. Infra Engineering",
+"sector": "Construction",
+"tier": "Micro cap"
+},
+"HINDALCO": {
+"format": "indas",
+"name": "Hindalco Industries",
+"sector": "Metals & Mining",
+"tier": "Large cap"
+},
+"HINDCOPPER": {
+"format": "indas",
+"name": "Hindustan Copper",
+"sector": "Metals & Mining",
+"tier": "Mid cap"
+},
+"HINDPETRO": {
+"format": "indas",
+"name": "Hindustan Petroleum Corporation",
+"sector": "Oil Gas & Consumable Fuels",
+"tier": "Mid cap"
+},
+"HINDUNILVR": {
+"format": "indas",
+"name": "Hindustan Unilever",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Large cap"
+},
+"HINDZINC": {
+"format": "indas",
+"name": "Hindustan Zinc",
+"sector": "Metals & Mining",
+"tier": "Large cap"
+},
+"HOMEFIRST": {
+"format": "indas",
+"name": "Home First Finance Company India",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"HONASA": {
+"format": "indas",
+"name": "Honasa Consumer",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Small cap"
+},
+"HONAUT": {
+"format": "indas",
+"name": "Honeywell Automation India",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"HSCL": {
+"format": "indas",
+"name": "Himadri Speciality Chemical",
+"sector": "Chemicals",
+"tier": "Small cap"
+},
+"HUDCO": {
+"format": "indas",
+"name": "Housing & Urban Development Corporation",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"HYUNDAI": {
+"format": "indas",
+"name": "Hyundai Motor India",
+"sector": "Automobile and Auto Components",
+"tier": "Large cap"
+},
+"ICICIAMC": {
+"format": "indas",
+"name": "ICICI Prudential Asset Management Company",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"ICICIBANK": {
+"format": "bank",
+"name": "ICICI Bank",
+"sector": "Financial Services",
+"tier": "Large cap"
+},
+"ICICIGI": {
+"format": "insurer",
+"name": "ICICI Lombard General Insurance Company",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"ICICILIFE": {
+"format": "insurer",
+"name": "ICICI Life Insurance",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"ICIL": {
+"format": "indas",
+"name": "Indo Count Industries",
+"sector": "Textiles",
+"tier": "Micro cap"
+},
+"IDBI": {
+"format": "bank",
+"name": "IDBI Bank",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"IDEA": {
+"format": "indas",
+"name": "Vodafone Idea",
+"sector": "Telecommunication",
+"tier": "Large cap"
+},
+"IDFCFIRSTB": {
+"format": "bank",
+"name": "IDFC First Bank",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"IEX": {
+"format": "indas",
+"name": "Indian Energy Exchange",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"IFBIND": {
+"format": "indas",
+"name": "IFB Industries",
+"sector": "Consumer Durables",
+"tier": "Micro cap"
+},
+"IFCI": {
+"format": "indas",
+"name": "IFCI",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"IGIL": {
+"format": "indas",
+"name": "International Gemological Institute",
+"sector": "Services",
+"tier": "Small cap"
+},
+"IGL": {
+"format": "indas",
+"name": "Indraprastha Gas",
+"sector": "Oil Gas & Consumable Fuels",
+"tier": "Small cap"
+},
+"IIFL": {
+"format": "indas",
+"name": "IIFL Finance",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"IIFLCAPS": {
+"format": "indas",
+"name": "IIFL Capital Services",
+"sector": "Financial Services",
+"tier": "Micro cap"
+},
+"IKS": {
+"format": "indas",
+"name": "Inventurus Knowledge Solutions",
+"sector": "Information Technology",
+"tier": "Small cap"
+},
+"IMFA": {
+"format": "indas",
+"name": "Indian Metals & Ferro Alloys",
+"sector": "Metals & Mining",
+"tier": "Micro cap"
+},
+"INDGN": {
+"format": "indas",
+"name": "Indegene",
+"sector": "Healthcare",
+"tier": "Micro cap"
+},
+"INDHOTEL": {
+"format": "indas",
+"name": "Indian Hotels Co.",
+"sector": "Consumer Services",
+"tier": "Mid cap"
+},
+"INDIACEM": {
+"format": "indas",
+"name": "India Cements",
+"sector": "Construction Materials",
+"tier": "Small cap"
+},
+"INDIAGLYCO": {
+"format": "indas",
+"name": "India Glycols",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Micro cap"
+},
+"INDIAMART": {
+"format": "indas",
+"name": "Indiamart Intermesh",
+"sector": "Consumer Services",
+"tier": "Small cap"
+},
+"INDIANB": {
+"format": "bank",
+"name": "Indian Bank",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"INDIGO": {
+"format": "indas",
+"name": "InterGlobe Aviation",
+"sector": "Services",
+"tier": "Large cap"
+},
+"INDIGOPNTS": {
+"format": "indas",
+"name": "Indigo Paints",
+"sector": "Consumer Durables",
+"tier": "Micro cap"
+},
+"INDUSINDBK": {
+"format": "bank",
+"name": "IndusInd Bank",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"INDUSTOWER": {
+"format": "indas",
+"name": "Indus Towers",
+"sector": "Telecommunication",
+"tier": "Mid cap"
+},
+"INFY": {
+"format": "indas",
+"name": "Infosys",
+"sector": "Information Technology",
+"tier": "Large cap"
+},
+"INOXINDIA": {
+"format": "indas",
+"name": "INOX India",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"INOXWIND": {
+"format": "indas",
+"name": "Inox Wind",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"INTELLECT": {
+"format": "indas",
+"name": "Intellect Design Arena",
+"sector": "Information Technology",
+"tier": "Small cap"
+},
+"IOB": {
+"format": "bank",
+"name": "Indian Overseas Bank",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"IOC": {
+"format": "indas",
+"name": "Indian Oil Corporation",
+"sector": "Oil Gas & Consumable Fuels",
+"tier": "Large cap"
+},
+"IONEXCHANG": {
+"format": "indas",
+"name": "Ion Exchange (India)",
+"sector": "Utilities",
+"tier": "Micro cap"
+},
+"IPCALAB": {
+"format": "indas",
+"name": "Ipca Laboratories",
+"sector": "Healthcare",
+"tier": "Mid cap"
+},
+"IRB": {
+"format": "indas",
+"name": "IRB Infrastructure Developers",
+"sector": "Construction",
+"tier": "Small cap"
+},
+"IRCON": {
+"format": "indas",
+"name": "IRCON International",
+"sector": "Construction",
+"tier": "Small cap"
+},
+"IRCTC": {
+"format": "indas",
+"name": "Indian Railway Catering And Tourism Corporation",
+"sector": "Consumer Services",
+"tier": "Mid cap"
+},
+"IREDA": {
+"format": "indas",
+"name": "Indian Renewable Energy Development Agency",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"IRFC": {
+"format": "indas",
+"name": "Indian Railway Finance Corporation",
+"sector": "Financial Services",
+"tier": "Large cap"
+},
+"ITC": {
+"format": "indas",
+"name": "ITC",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Large cap"
+},
+"ITCHOTELS": {
+"format": "indas",
+"name": "ITC Hotels",
+"sector": "Consumer Services",
+"tier": "Mid cap"
+},
+"ITI": {
+"format": "indas",
+"name": "ITI",
+"sector": "Telecommunication",
+"tier": "Small cap"
+},
+"IXIGO": {
+"format": "indas",
+"name": "Le Travenues Technology",
+"sector": "Consumer Services",
+"tier": "Micro cap"
+},
+"J&KBANK": {
+"format": "bank",
+"name": "Jammu & Kashmir Bank",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"JAIBALAJI": {
+"format": "indas",
+"name": "JAI BALAJI INDUSTRIES",
+"sector": "Metals & Mining",
+"tier": "Micro cap"
+},
+"JAINREC": {
+"format": "indas",
+"name": "Jain Resource Recycling",
+"sector": "Metals & Mining",
+"tier": "Small cap"
+},
+"JAMNAAUTO": {
+"format": "indas",
+"name": "Jamna Auto Industries",
+"sector": "Automobile and Auto Components",
+"tier": "Micro cap"
+},
+"JAYNECOIND": {
+"format": "indas",
+"name": "Jayaswal Neco Industries",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"JBMA": {
+"format": "indas",
+"name": "JBM Auto",
+"sector": "Automobile and Auto Components",
+"tier": "Small cap"
+},
+"JINDALSAW": {
+"format": "indas",
+"name": "Jindal Saw",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"JINDALSTEL": {
+"format": "indas",
+"name": "Jindal Steel",
+"sector": "Metals & Mining",
+"tier": "Large cap"
+},
+"JIOFIN": {
+"format": "indas",
+"name": "Jio Financial Services",
+"sector": "Financial Services",
+"tier": "Large cap"
+},
+"JKCEMENT": {
+"format": "indas",
+"name": "J.K. Cement",
+"sector": "Construction Materials",
+"tier": "Mid cap"
+},
+"JKPAPER": {
+"format": "indas",
+"name": "JK Paper",
+"sector": "Forest Materials",
+"tier": "Micro cap"
+},
+"JKTYRE": {
+"format": "indas",
+"name": "JK Tyre & Industries",
+"sector": "Automobile and Auto Components",
+"tier": "Small cap"
+},
+"JMFINANCIL": {
+"format": "indas",
+"name": "JM Financial",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"JPPOWER": {
+"format": "indas",
+"name": "Jaiprakash Power Ventures",
+"sector": "Power",
+"tier": "Small cap"
+},
+"JSFB": {
+"format": "bank",
+"name": "Jana Small Finance Bank",
+"sector": "Financial Services",
+"tier": "Micro cap"
+},
+"JSL": {
+"format": "indas",
+"name": "Jindal Stainless",
+"sector": "Metals & Mining",
+"tier": "Mid cap"
+},
+"JSLL": {
+"format": "indas",
+"name": "Jeena Sikho Lifecare",
+"sector": "Consumer Services",
+"tier": "Micro cap"
+},
+"JSWCEMENT": {
+"format": "indas",
+"name": "JSW Cement",
+"sector": "Construction Materials",
+"tier": "Small cap"
+},
+"JSWENERGY": {
+"format": "indas",
+"name": "JSW Energy",
+"sector": "Power",
+"tier": "Mid cap"
+},
+"JSWINFRA": {
+"format": "indas",
+"name": "JSW Infrastructure",
+"sector": "Services",
+"tier": "Mid cap"
+},
+"JSWSTEEL": {
+"format": "indas",
+"name": "JSW Steel",
+"sector": "Metals & Mining",
+"tier": "Large cap"
+},
+"JUBLFOOD": {
+"format": "indas",
+"name": "Jubilant Foodworks",
+"sector": "Consumer Services",
+"tier": "Mid cap"
+},
+"JUBLINGREA": {
+"format": "indas",
+"name": "Jubilant Ingrevia",
+"sector": "Chemicals",
+"tier": "Small cap"
+},
+"JUBLPHARMA": {
+"format": "indas",
+"name": "Jubilant Pharmova",
+"sector": "Healthcare",
+"tier": "Micro cap"
+},
+"JUSTDIAL": {
+"format": "indas",
+"name": "Justdial",
+"sector": "Consumer Services",
+"tier": "Micro cap"
+},
+"JWL": {
+"format": "indas",
+"name": "Jupiter Wagons",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"JYOTHYLAB": {
+"format": "indas",
+"name": "Jyothy Labs",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Micro cap"
+},
+"JYOTICNC": {
+"format": "indas",
+"name": "Jyoti CNC Automation",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"KAJARIACER": {
+"format": "indas",
+"name": "Kajaria Ceramics",
+"sector": "Consumer Durables",
+"tier": "Small cap"
+},
+"KALYANKJIL": {
+"format": "indas",
+"name": "Kalyan Jewellers India",
+"sector": "Consumer Durables",
+"tier": "Mid cap"
+},
+"KANSAINER": {
+"format": "indas",
+"name": "Kansai Nerolac Paints",
+"sector": "Consumer Durables",
+"tier": "Micro cap"
+},
+"KARURVYSYA": {
+"format": "bank",
+"name": "Karur Vysya Bank",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"KAYNES": {
+"format": "indas",
+"name": "Kaynes Technology India",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"KEC": {
+"format": "indas",
+"name": "Kec International",
+"sector": "Construction",
+"tier": "Small cap"
+},
+"KEI": {
+"format": "indas",
+"name": "KEI Industries",
+"sector": "Capital Goods",
+"tier": "Mid cap"
+},
+"KFINTECH": {
+"format": "indas",
+"name": "Kfin Technologies",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"KIMS": {
+"format": "indas",
+"name": "Krishna Institute of Medical Sciences",
+"sector": "Healthcare",
+"tier": "Small cap"
+},
+"KIRLOSBROS": {
+"format": "indas",
+"name": "Kirloskar Brothers",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"KIRLOSENG": {
+"format": "indas",
+"name": "Kirloskar Oil Eng",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"KIRLPNU": {
+"format": "indas",
+"name": "Kirloskar Pneumatic Company",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"KISSHT": {
+"format": "indas",
+"name": "OnEMI Technology Solutions",
+"sector": "Financial Services",
+"tier": "Micro cap"
+},
+"KITEX": {
+"format": "indas",
+"name": "Kitex Garments",
+"sector": "Textiles",
+"tier": "Micro cap"
+},
+"KMEW": {
+"format": "indas",
+"name": "Knowledge Marine & Engineering Works",
+"sector": "Services",
+"tier": "Micro cap"
+},
+"KNRCON": {
+"format": "indas",
+"name": "KNR Constructions",
+"sector": "Construction",
+"tier": "Micro cap"
+},
+"KOTAKBANK": {
+"format": "bank",
+"name": "Kotak Mahindra Bank",
+"sector": "Financial Services",
+"tier": "Large cap"
+},
+"KPIGREEN": {
+"format": "indas",
+"name": "KPI Green Energy",
+"sector": "Power",
+"tier": "Micro cap"
+},
+"KPIL": {
+"format": "indas",
+"name": "Kalpataru Projects International",
+"sector": "Construction",
+"tier": "Small cap"
+},
+"KPITTECH": {
+"format": "indas",
+"name": "KPIT Technologies",
+"sector": "Information Technology",
+"tier": "Small cap"
+},
+"KPRMILL": {
+"format": "indas",
+"name": "K.P.R. Mill",
+"sector": "Textiles",
+"tier": "Mid cap"
+},
+"KRBL": {
+"format": "indas",
+"name": "KRBL",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Micro cap"
+},
+"KRN": {
+"format": "indas",
+"name": "KRN HEAT EXCHANGER AND REFRIGERATION",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"KSB": {
+"format": "indas",
+"name": "KSB",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"KSCL": {
+"format": "indas",
+"name": "Kaveri Seed Company",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Micro cap"
+},
+"KTKBANK": {
+"format": "bank",
+"name": "Karnataka Bank",
+"sector": "Financial Services",
+"tier": "Micro cap"
+},
+"KWIL": {
+"format": "indas",
+"name": "Kwality Wall's (India)",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Micro cap"
+},
+"LALPATHLAB": {
+"format": "indas",
+"name": "Dr. Lal Path Labs",
+"sector": "Healthcare",
+"tier": "Small cap"
+},
+"LATENTVIEW": {
+"format": "indas",
+"name": "Latent View Analytics",
+"sector": "Information Technology",
+"tier": "Micro cap"
+},
+"LAURUSLABS": {
+"format": "indas",
+"name": "Laurus Labs",
+"sector": "Healthcare",
+"tier": "Mid cap"
+},
+"LEMONTREE": {
+"format": "indas",
+"name": "Lemon Tree Hotels",
+"sector": "Consumer Services",
+"tier": "Small cap"
+},
+"LENSKART": {
+"format": "indas",
+"name": "Lenskart Solutions",
+"sector": "Consumer Services",
+"tier": "Mid cap"
+},
+"LGEINDIA": {
+"format": "indas",
+"name": "LG Electronics India",
+"sector": "Consumer Durables",
+"tier": "Mid cap"
+},
+"LICHSGFIN": {
+"format": "indas",
+"name": "LIC Housing Finance",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"LICI": {
+"format": "insurer",
+"name": "Life Insurance Corporation of India",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"LINDEINDIA": {
+"format": "indas",
+"name": "Linde India",
+"sector": "Chemicals",
+"tier": "Mid cap"
+},
+"LLOYDSENGG": {
+"format": "indas",
+"name": "Lloyds Engineering Works",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"LLOYDSENT": {
+"format": "indas",
+"name": "Lloyds Enterprises",
+"sector": "Metals & Mining",
+"tier": "Micro cap"
+},
+"LLOYDSME": {
+"format": "indas",
+"name": "Lloyds Metals And Energy",
+"sector": "Metals & Mining",
+"tier": "Mid cap"
+},
+"LODHA": {
+"format": "indas",
+"name": "Lodha Developers",
+"sector": "Realty",
+"tier": "Mid cap"
+},
+"LOTUSDEV": {
+"format": "indas",
+"name": "SRI LOTUS DEVELOPERS AND REALTY",
+"sector": "Realty",
+"tier": "Micro cap"
+},
+"LT": {
+"format": "indas",
+"name": "Larsen & Toubro",
+"sector": "Construction",
+"tier": "Large cap"
+},
+"LTF": {
+"format": "indas",
+"name": "L&T Finance",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"LTFOODS": {
+"format": "indas",
+"name": "LT Foods",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Small cap"
+},
+"LTM": {
+"format": "indas",
+"name": "LTM",
+"sector": "Information Technology",
+"tier": "Large cap"
+},
+"LTTS": {
+"format": "indas",
+"name": "L&T Technology Services",
+"sector": "Information Technology",
+"tier": "Mid cap"
+},
+"LUMAXIND": {
+"format": "indas",
+"name": "Lumax Industries",
+"sector": "Automobile and Auto Components",
+"tier": "Micro cap"
+},
+"LUMAXTECH": {
+"format": "indas",
+"name": "Lumax Auto Technologies",
+"sector": "Automobile and Auto Components",
+"tier": "Micro cap"
+},
+"LUPIN": {
+"format": "indas",
+"name": "Lupin",
+"sector": "Healthcare",
+"tier": "Mid cap"
+},
+"LXCHEM": {
+"format": "indas",
+"name": "Laxmi Organic Industries",
+"sector": "Chemicals",
+"tier": "Micro cap"
+},
+"M&M": {
+"format": "indas",
+"name": "Mahindra & Mahindra",
+"sector": "Automobile and Auto Components",
+"tier": "Large cap"
+},
+"M&MFIN": {
+"format": "indas",
+"name": "Mahindra & Mahindra Financial Services",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"MAHABANK": {
+"format": "bank",
+"name": "Bank of Maharashtra",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"MANAPPURAM": {
+"format": "indas",
+"name": "Manappuram Finance",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"MANKIND": {
+"format": "indas",
+"name": "Mankind Pharma",
+"sector": "Healthcare",
+"tier": "Mid cap"
+},
+"MANORAMA": {
+"format": "indas",
+"name": "Manorama Industries",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Micro cap"
+},
+"MANYAVAR": {
+"format": "indas",
+"name": "Vedant Fashions",
+"sector": "Consumer Services",
+"tier": "Micro cap"
+},
+"MAPMYINDIA": {
+"format": "indas",
+"name": "C.E. Info Systems",
+"sector": "Information Technology",
+"tier": "Micro cap"
+},
+"MARICO": {
+"format": "indas",
+"name": "Marico",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Mid cap"
+},
+"MARKSANS": {
+"format": "indas",
+"name": "Marksans Pharma",
+"sector": "Healthcare",
+"tier": "Micro cap"
+},
+"MARUTI": {
+"format": "indas",
+"name": "Maruti Suzuki India",
+"sector": "Automobile and Auto Components",
+"tier": "Large cap"
+},
+"MASTEK": {
+"format": "indas",
+"name": "Mastek",
+"sector": "Information Technology",
+"tier": "Micro cap"
+},
+"MAXHEALTH": {
+"format": "indas",
+"name": "Max Healthcare Institute",
+"sector": "Healthcare",
+"tier": "Large cap"
+},
+"MAZDOCK": {
+"format": "indas",
+"name": "Mazagoan Dock Shipbuilders",
+"sector": "Capital Goods",
+"tier": "Large cap"
+},
+"MBAPL": {
+"format": "indas",
+"name": "Madhya Bharat Agro Products",
+"sector": "Chemicals",
+"tier": "Micro cap"
+},
+"MCX": {
+"format": "indas",
+"name": "Multi Commodity Exchange of India",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"MEDANTA": {
+"format": "indas",
+"name": "Global Health",
+"sector": "Healthcare",
+"tier": "Mid cap"
+},
+"MEDPLUS": {
+"format": "indas",
+"name": "Medplus Health Services",
+"sector": "Consumer Services",
+"tier": "Micro cap"
+},
+"MEESHO": {
+"format": "indas",
+"name": "Meesho",
+"sector": "Consumer Services",
+"tier": "Mid cap"
+},
+"METROPOLIS": {
+"format": "indas",
+"name": "Metropolis Healthcare",
+"sector": "Healthcare",
+"tier": "Micro cap"
+},
+"MFSL": {
+"format": "indas",
+"name": "Max Financial Services",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"MGL": {
+"format": "indas",
+"name": "Mahanagar Gas",
+"sector": "Oil Gas & Consumable Fuels",
+"tier": "Small cap"
+},
+"MIDHANI": {
+"format": "indas",
+"name": "Mishra Dhatu Nigam",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"MINDACORP": {
+"format": "indas",
+"name": "Minda Corporation",
+"sector": "Automobile and Auto Components",
+"tier": "Small cap"
+},
+"MMTC": {
+"format": "indas",
+"name": "MMTC",
+"sector": "Services",
+"tier": "Small cap"
+},
+"MOIL": {
+"format": "indas",
+"name": "MOIL",
+"sector": "Metals & Mining",
+"tier": "Micro cap"
+},
+"MOTHERSON": {
+"format": "indas",
+"name": "Samvardhana Motherson International",
+"sector": "Automobile and Auto Components",
+"tier": "Large cap"
+},
+"MOTILALOFS": {
+"format": "indas",
+"name": "Motilal Oswal Financial Services",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"MPHASIS": {
+"format": "indas",
+"name": "MphasiS",
+"sector": "Information Technology",
+"tier": "Mid cap"
+},
+"MRF": {
+"format": "indas",
+"name": "MRF",
+"sector": "Automobile and Auto Components",
+"tier": "Mid cap"
+},
+"MRPL": {
+"format": "indas",
+"name": "Mangalore Refinery & Petrochemicals",
+"sector": "Oil Gas & Consumable Fuels",
+"tier": "Small cap"
+},
+"MSTCLTD": {
+"format": "indas",
+"name": "MSTC",
+"sector": "Services",
+"tier": "Micro cap"
+},
+"MSUMI": {
+"format": "indas",
+"name": "Motherson Sumi Wiring India",
+"sector": "Automobile and Auto Components",
+"tier": "Small cap"
+},
+"MTARTECH": {
+"format": "indas",
+"name": "MTAR Technologies",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"MUTHOOTFIN": {
+"format": "indas",
+"name": "Muthoot Finance",
+"sector": "Financial Services",
+"tier": "Large cap"
+},
+"NAM-INDIA": {
+"format": "indas",
+"name": "Nippon Life India Asset Management",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"NATCOPHARM": {
+"format": "indas",
+"name": "NATCO Pharma",
+"sector": "Healthcare",
+"tier": "Small cap"
+},
+"NATIONALUM": {
+"format": "indas",
+"name": "National Aluminium Co.",
+"sector": "Metals & Mining",
+"tier": "Mid cap"
+},
+"NAUKRI": {
+"format": "indas",
+"name": "Info Edge (India)",
+"sector": "Consumer Services",
+"tier": "Mid cap"
+},
+"NAVA": {
+"format": "indas",
+"name": "Nava",
+"sector": "Power",
+"tier": "Small cap"
+},
+"NAVINFLUOR": {
+"format": "indas",
+"name": "Navin Fluorine International",
+"sector": "Chemicals",
+"tier": "Small cap"
+},
+"NAZARA": {
+"format": "indas",
+"name": "Nazara Technologies",
+"sector": "Media Entertainment & Publication",
+"tier": "Micro cap"
+},
+"NBCC": {
+"format": "indas",
+"name": "NBCC (India)",
+"sector": "Construction",
+"tier": "Small cap"
+},
+"NCC": {
+"format": "indas",
+"name": "NCC",
+"sector": "Construction",
+"tier": "Small cap"
+},
+"NEOGEN": {
+"format": "indas",
+"name": "NEOGEN CHEMICALS LTD.",
+"sector": "Chemicals",
+"tier": "Micro cap"
+},
+"NEPHROPLUS": {
+"format": "indas",
+"name": "Nephrocare Health Services",
+"sector": "Healthcare",
+"tier": "Micro cap"
+},
+"NESTLEIND": {
+"format": "indas",
+"name": "Nestle India",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Large cap"
+},
+"NETWEB": {
+"format": "indas",
+"name": "Netweb Technologies India",
+"sector": "Information Technology",
+"tier": "Small cap"
+},
+"NETWORK18": {
+"format": "indas",
+"name": "Network18 Media & Investments",
+"sector": "Media Entertainment & Publication",
+"tier": "Micro cap"
+},
+"NEULANDLAB": {
+"format": "indas",
+"name": "Neuland Laboratories",
+"sector": "Healthcare",
+"tier": "Small cap"
+},
+"NEWGEN": {
+"format": "indas",
+"name": "Newgen Software Technologies",
+"sector": "Information Technology",
+"tier": "Micro cap"
+},
+"NFL": {
+"format": "indas",
+"name": "National Fertilizers",
+"sector": "Chemicals",
+"tier": "Micro cap"
+},
+"NH": {
+"format": "indas",
+"name": "Narayana Hrudayalaya",
+"sector": "Healthcare",
+"tier": "Mid cap"
+},
+"NHPC": {
+"format": "indas",
+"name": "NHPC",
+"sector": "Power",
+"tier": "Mid cap"
+},
+"NIACL": {
+"format": "insurer",
+"name": "The New India Assurance Company",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"NIVABUPA": {
+"format": "insurer",
+"name": "Niva Bupa Health Insurance Company",
+"sector": "Financial Services",
+"tier": "Micro cap"
+},
+"NLCINDIA": {
+"format": "indas",
+"name": "NLC India",
+"sector": "Power",
+"tier": "Mid cap"
+},
+"NMDC": {
+"format": "indas",
+"name": "NMDC",
+"sector": "Metals & Mining",
+"tier": "Mid cap"
+},
+"NORTHARC": {
+"format": "indas",
+"name": "Northern Arc Capital",
+"sector": "Financial Services",
+"tier": "Micro cap"
+},
+"NSLNISP": {
+"format": "indas",
+"name": "NMDC Steel",
+"sector": "Metals & Mining",
+"tier": "Small cap"
+},
+"NTPC": {
+"format": "indas",
+"name": "NTPC",
+"sector": "Power",
+"tier": "Large cap"
+},
+"NTPCGREEN": {
+"format": "indas",
+"name": "NTPC Green Energy",
+"sector": "Power",
+"tier": "Mid cap"
+},
+"NUVAMA": {
+"format": "indas",
+"name": "Nuvama Wealth Management",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"NUVOCO": {
+"format": "indas",
+"name": "Nuvoco Vistas Corporation",
+"sector": "Construction Materials",
+"tier": "Small cap"
+},
+"NYKAA": {
+"format": "indas",
+"name": "FSN E-Commerce Ventures",
+"sector": "Consumer Services",
+"tier": "Mid cap"
+},
+"OBEROIRLTY": {
+"format": "indas",
+"name": "Oberoi Realty",
+"sector": "Realty",
+"tier": "Mid cap"
+},
+"OFSS": {
+"format": "indas",
+"name": "Oracle Financial Services Software",
+"sector": "Information Technology",
+"tier": "Mid cap"
+},
+"OIL": {
+"format": "indas",
+"name": "Oil India",
+"sector": "Oil Gas & Consumable Fuels",
+"tier": "Mid cap"
+},
+"OLAELEC": {
+"format": "indas",
+"name": "Ola Electric Mobility",
+"sector": "Automobile and Auto Components",
+"tier": "Small cap"
+},
+"OLECTRA": {
+"format": "indas",
+"name": "Olectra Greentech",
+"sector": "Automobile and Auto Components",
+"tier": "Small cap"
+},
+"OMNI": {
+"format": "indas",
+"name": "Omnitech Engineering",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"ONESOURCE": {
+"format": "indas",
+"name": "Onesource Specialty Pharma",
+"sector": "Healthcare",
+"tier": "Small cap"
+},
+"ONGC": {
+"format": "indas",
+"name": "Oil & Natural Gas Corporation",
+"sector": "Oil Gas & Consumable Fuels",
+"tier": "Large cap"
+},
+"OSWALPUMPS": {
+"format": "indas",
+"name": "Oswal Pumps",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"PAGEIND": {
+"format": "indas",
+"name": "Page Industries",
+"sector": "Textiles",
+"tier": "Mid cap"
+},
+"PAISALO": {
+"format": "indas",
+"name": "Paisalo Digital",
+"sector": "Financial Services",
+"tier": "Micro cap"
+},
+"PARADEEP": {
+"format": "indas",
+"name": "Paradeep Phosphates",
+"sector": "Chemicals",
+"tier": "Small cap"
+},
+"PARAS": {
+"format": "indas",
+"name": "Paras Defence and Space Technologies",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"PARKHOSPS": {
+"format": "indas",
+"name": "Park Medi World",
+"sector": "Healthcare",
+"tier": "Micro cap"
+},
+"PATANJALI": {
+"format": "indas",
+"name": "Patanjali Foods",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Mid cap"
+},
+"PAYTM": {
+"format": "indas",
+"name": "One 97 Communications",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"PCBL": {
+"format": "indas",
+"name": "PCBL Chemical",
+"sector": "Chemicals",
+"tier": "Small cap"
+},
+"PCJEWELLER": {
+"format": "indas",
+"name": "PC Jeweller",
+"sector": "Consumer Durables",
+"tier": "Micro cap"
+},
+"PDSL": {
+"format": "indas",
+"name": "PDS",
+"sector": "Textiles",
+"tier": "Micro cap"
+},
+"PERSISTENT": {
+"format": "indas",
+"name": "Persistent Systems",
+"sector": "Information Technology",
+"tier": "Mid cap"
+},
+"PETRONET": {
+"format": "indas",
+"name": "Petronet LNG",
+"sector": "Oil Gas & Consumable Fuels",
+"tier": "Mid cap"
+},
+"PFC": {
+"format": "indas",
+"name": "Power Finance Corporation",
+"sector": "Financial Services",
+"tier": "Large cap"
+},
+"PFIZER": {
+"format": "indas",
+"name": "Pfizer",
+"sector": "Healthcare",
+"tier": "Micro cap"
+},
+"PFOCUS": {
+"format": "indas",
+"name": "Prime Focus",
+"sector": "Media Entertainment & Publication",
+"tier": "Small cap"
+},
+"PGEL": {
+"format": "indas",
+"name": "PG Electroplast",
+"sector": "Consumer Durables",
+"tier": "Small cap"
+},
+"PGHL": {
+"format": "indas",
+"name": "Procter & Gamble Health",
+"sector": "Healthcare",
+"tier": "Micro cap"
+},
+"PGIL": {
+"format": "indas",
+"name": "Pearl Global Industries",
+"sector": "Textiles",
+"tier": "Micro cap"
+},
+"PHOENIXLTD": {
+"format": "indas",
+"name": "Phoenix Mills",
+"sector": "Realty",
+"tier": "Mid cap"
+},
+"PICCADIL": {
+"format": "indas",
+"name": "Piccadily Agro Industries",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Micro cap"
+},
+"PIDILITIND": {
+"format": "indas",
+"name": "Pidilite Industries",
+"sector": "Chemicals",
+"tier": "Large cap"
+},
+"PIIND": {
+"format": "indas",
+"name": "PI Industries",
+"sector": "Chemicals",
+"tier": "Mid cap"
+},
+"PINELABS": {
+"format": "indas",
+"name": "Pine Labs",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"PIRAMALFIN": {
+"format": "indas",
+"name": "Piramal Finance",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"PNB": {
+"format": "bank",
+"name": "Punjab National Bank",
+"sector": "Financial Services",
+"tier": "Large cap"
+},
+"PNBHOUSING": {
+"format": "indas",
+"name": "PNB Housing Finance",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"PNCINFRA": {
+"format": "indas",
+"name": "PNC Infratech",
+"sector": "Construction",
+"tier": "Micro cap"
+},
+"PNGJL": {
+"format": "indas",
+"name": "P N Gadgil Jewellers",
+"sector": "Consumer Durables",
+"tier": "Micro cap"
+},
+"POLICYBZR": {
+"format": "indas",
+"name": "PB Fintech",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"POLYCAB": {
+"format": "indas",
+"name": "Polycab India",
+"sector": "Capital Goods",
+"tier": "Large cap"
+},
+"POLYMED": {
+"format": "indas",
+"name": "Poly Medicure",
+"sector": "Healthcare",
+"tier": "Small cap"
+},
+"POONAWALLA": {
+"format": "indas",
+"name": "Poonawalla Fincorp",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"POWERGRID": {
+"format": "indas",
+"name": "Power Grid Corporation of India",
+"sector": "Power",
+"tier": "Large cap"
+},
+"POWERICA": {
+"format": "indas",
+"name": "Powerica",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"POWERINDIA": {
+"format": "indas",
+"name": "Hitachi Energy India",
+"sector": "Capital Goods",
+"tier": "Large cap"
+},
+"POWERMECH": {
+"format": "indas",
+"name": "Power Mech Projects",
+"sector": "Construction",
+"tier": "Micro cap"
+},
+"PPLPHARMA": {
+"format": "indas",
+"name": "Piramal Pharma",
+"sector": "Healthcare",
+"tier": "Small cap"
+},
+"PRAJIND": {
+"format": "indas",
+"name": "Praj Industries",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"PRECWIRE": {
+"format": "indas",
+"name": "Precision Wires India",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"PREMIERENE": {
+"format": "indas",
+"name": "Premier Energies",
+"sector": "Capital Goods",
+"tier": "Mid cap"
+},
+"PRESTIGE": {
+"format": "indas",
+"name": "Prestige Estates Projects",
+"sector": "Realty",
+"tier": "Mid cap"
+},
+"PRICOLLTD": {
+"format": "indas",
+"name": "Pricol",
+"sector": "Automobile and Auto Components",
+"tier": "Micro cap"
+},
+"PRIVISCL": {
+"format": "indas",
+"name": "Privi Speciality Chemicals",
+"sector": "Chemicals",
+"tier": "Small cap"
+},
+"PTC": {
+"format": "indas",
+"name": "PTC India",
+"sector": "Power",
+"tier": "Micro cap"
+},
+"PTCIL": {
+"format": "indas",
+"name": "PTC Industries",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"PURVA": {
+"format": "indas",
+"name": "Puravankara",
+"sector": "Realty",
+"tier": "Micro cap"
+},
+"PVRINOX": {
+"format": "indas",
+"name": "PVR INOX",
+"sector": "Media Entertainment & Publication",
+"tier": "Small cap"
+},
+"PWL": {
+"format": "indas",
+"name": "Physicswallah",
+"sector": "Consumer Services",
+"tier": "Small cap"
+},
+"QPOWER": {
+"format": "indas",
+"name": "QUALITY POWER ELECTRICAL EQUIPMENTS",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"QUESS": {
+"format": "indas",
+"name": "Quess Corp",
+"sector": "Services",
+"tier": "Micro cap"
+},
+"RADICO": {
+"format": "indas",
+"name": "Radico Khaitan",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Mid cap"
+},
+"RAILTEL": {
+"format": "indas",
+"name": "Railtel Corporation Of India",
+"sector": "Telecommunication",
+"tier": "Small cap"
+},
+"RAIN": {
+"format": "indas",
+"name": "Rain Industries",
+"sector": "Chemicals",
+"tier": "Micro cap"
+},
+"RAINBOW": {
+"format": "indas",
+"name": "Rainbow Childrens Medicare",
+"sector": "Healthcare",
+"tier": "Small cap"
+},
+"RALLIS": {
+"format": "indas",
+"name": "Rallis India",
+"sector": "Chemicals",
+"tier": "Micro cap"
+},
+"RAMCOCEM": {
+"format": "indas",
+"name": "The Ramco Cements",
+"sector": "Construction Materials",
+"tier": "Small cap"
+},
+"RATEGAIN": {
+"format": "indas",
+"name": "Rategain Travel Technologies",
+"sector": "Information Technology",
+"tier": "Micro cap"
+},
+"RATNAMANI": {
+"format": "indas",
+"name": "Ratnamani Metals & Tubes",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"RAYMONDLSL": {
+"format": "indas",
+"name": "Raymond Lifestyle",
+"sector": "Textiles",
+"tier": "Micro cap"
+},
+"RBA": {
+"format": "indas",
+"name": "Restaurant Brands Asia",
+"sector": "Consumer Services",
+"tier": "Micro cap"
+},
+"RBLBANK": {
+"format": "bank",
+"name": "RBL Bank",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"RCF": {
+"format": "indas",
+"name": "Rashtriya Chemicals & Fertilizers",
+"sector": "Chemicals",
+"tier": "Micro cap"
+},
+"RECLTD": {
+"format": "indas",
+"name": "REC",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"REDINGTON": {
+"format": "indas",
+"name": "Redington",
+"sector": "Services",
+"tier": "Small cap"
+},
+"REFEX": {
+"format": "indas",
+"name": "Refex Industries",
+"sector": "Utilities",
+"tier": "Micro cap"
+},
+"RELAXO": {
+"format": "indas",
+"name": "Relaxo Footwears",
+"sector": "Consumer Durables",
+"tier": "Micro cap"
+},
+"RELIANCE": {
+"format": "indas",
+"name": "Reliance Industries",
+"sector": "Oil Gas & Consumable Fuels",
+"tier": "Large cap"
+},
+"RELIGARE": {
+"format": "indas",
+"name": "Religare Enterprises",
+"sector": "Financial Services",
+"tier": "Micro cap"
+},
+"RENUKA": {
+"format": "indas",
+"name": "Shree Renuka Sugars",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Micro cap"
+},
+"RESPONIND": {
+"format": "indas",
+"name": "Responsive Industries",
+"sector": "Consumer Durables",
+"tier": "Micro cap"
+},
+"RHIM": {
+"format": "indas",
+"name": "RHI MAGNESITA INDIA LTD.",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"RITES": {
+"format": "indas",
+"name": "RITES",
+"sector": "Construction",
+"tier": "Small cap"
+},
+"RKFORGE": {
+"format": "indas",
+"name": "Ramkrishna Forgings",
+"sector": "Automobile and Auto Components",
+"tier": "Small cap"
+},
+"ROUTE": {
+"format": "indas",
+"name": "Route Mobile",
+"sector": "Telecommunication",
+"tier": "Micro cap"
+},
+"RPOWER": {
+"format": "indas",
+"name": "Reliance Power",
+"sector": "Power",
+"tier": "Small cap"
+},
+"RRKABEL": {
+"format": "indas",
+"name": "R R Kabel",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"RTNPOWER": {
+"format": "indas",
+"name": "RattanIndia Power",
+"sector": "Power",
+"tier": "Micro cap"
+},
+"RUBICON": {
+"format": "indas",
+"name": "Rubicon Research",
+"sector": "Healthcare",
+"tier": "Small cap"
+},
+"RVNL": {
+"format": "indas",
+"name": "Rail Vikas Nigam",
+"sector": "Construction",
+"tier": "Mid cap"
+},
+"SAFARI": {
+"format": "indas",
+"name": "Safari Industries (India)",
+"sector": "Consumer Durables",
+"tier": "Micro cap"
+},
+"SAGILITY": {
+"format": "indas",
+"name": "Sagility",
+"sector": "Information Technology",
+"tier": "Small cap"
+},
+"SAIL": {
+"format": "indas",
+"name": "Steel Authority of India",
+"sector": "Metals & Mining",
+"tier": "Mid cap"
+},
+"SAILIFE": {
+"format": "indas",
+"name": "Sai Life Sciences",
+"sector": "Healthcare",
+"tier": "Small cap"
+},
+"SAMHI": {
+"format": "indas",
+"name": "Samhi Hotels",
+"sector": "Consumer Services",
+"tier": "Micro cap"
+},
+"SAMMAANCAP": {
+"format": "indas",
+"name": "Sammaan Capital",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"SANDUMA": {
+"format": "indas",
+"name": "Sandur Manganese & Iron Ores",
+"sector": "Metals & Mining",
+"tier": "Micro cap"
+},
+"SANSERA": {
+"format": "indas",
+"name": "Sansera Engineering",
+"sector": "Automobile and Auto Components",
+"tier": "Small cap"
+},
+"SAPPHIRE": {
+"format": "indas",
+"name": "Sapphire Foods India",
+"sector": "Consumer Services",
+"tier": "Micro cap"
+},
+"SARDAEN": {
+"format": "indas",
+"name": "Sarda Energy and Minerals",
+"sector": "Metals & Mining",
+"tier": "Small cap"
+},
+"SAREGAMA": {
+"format": "indas",
+"name": "Saregama India",
+"sector": "Media Entertainment & Publication",
+"tier": "Micro cap"
+},
+"SBFC": {
+"format": "indas",
+"name": "SBFC Finance",
+"sector": "Financial Services",
+"tier": "Micro cap"
+},
+"SBICARD": {
+"format": "indas",
+"name": "SBI Cards and Payment Services",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"SBILIFE": {
+"format": "insurer",
+"name": "SBI Life Insurance Company",
+"sector": "Financial Services",
+"tier": "Large cap"
+},
+"SBIN": {
+"format": "bank",
+"name": "State Bank of India",
+"sector": "Financial Services",
+"tier": "Large cap"
+},
+"SCHAEFFLER": {
+"format": "indas",
+"name": "Schaeffler India",
+"sector": "Automobile and Auto Components",
+"tier": "Mid cap"
+},
+"SCHNEIDER": {
+"format": "indas",
+"name": "Schneider Electric Infrastructure",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"SCI": {
+"format": "indas",
+"name": "Shipping Corporation of India",
+"sector": "Services",
+"tier": "Small cap"
+},
+"SEDEMAC": {
+"format": "indas",
+"name": "SEDEMAC Mechatronics",
+"sector": "Automobile and Auto Components",
+"tier": "Micro cap"
+},
+"SENCO": {
+"format": "indas",
+"name": "Senco Gold",
+"sector": "Consumer Durables",
+"tier": "Micro cap"
+},
+"SENORES": {
+"format": "indas",
+"name": "Senores Pharmaceuticals",
+"sector": "Healthcare",
+"tier": "Micro cap"
+},
+"SFL": {
+"format": "indas",
+"name": "Sheela Foam",
+"sector": "Consumer Durables",
+"tier": "Micro cap"
+},
+"SGMART": {
+"format": "indas",
+"name": "SG Mart",
+"sector": "Metals & Mining",
+"tier": "Micro cap"
+},
+"SHADOWFAX": {
+"format": "indas",
+"name": "Shadowfax Technologies",
+"sector": "Services",
+"tier": "Micro cap"
+},
+"SHAILY": {
+"format": "indas",
+"name": "Shaily Engineering Plastics",
+"sector": "Consumer Durables",
+"tier": "Micro cap"
+},
+"SHAKTIPUMP": {
+"format": "indas",
+"name": "Shakti Pumps (India)",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"SHARDACROP": {
+"format": "indas",
+"name": "Sharda Cropchem",
+"sector": "Chemicals",
+"tier": "Micro cap"
+},
+"SHAREINDIA": {
+"format": "indas",
+"name": "Share India Securities",
+"sector": "Financial Services",
+"tier": "Micro cap"
+},
+"SHILCTECH": {
+"format": "indas",
+"name": "Shilchar Technologies",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"SHILPAMED": {
+"format": "indas",
+"name": "Shilpa Medicare",
+"sector": "Healthcare",
+"tier": "Micro cap"
+},
+"SHREECEM": {
+"format": "indas",
+"name": "Shree Cement",
+"sector": "Construction Materials",
+"tier": "Mid cap"
+},
+"SHREEJISPG": {
+"format": "indas",
+"name": "Shreeji Shipping Global",
+"sector": "Services",
+"tier": "Micro cap"
+},
+"SHRIPISTON": {
+"format": "indas",
+"name": "SPR Auto Technologies",
+"sector": "Automobile and Auto Components",
+"tier": "Small cap"
+},
+"SHRIRAMFIN": {
+"format": "indas",
+"name": "Shriram Finance",
+"sector": "Financial Services",
+"tier": "Large cap"
+},
+"SHYAMMETL": {
+"format": "indas",
+"name": "Shyam Metalics and Energy",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"SIEMENS": {
+"format": "indas",
+"name": "Siemens",
+"sector": "Capital Goods",
+"tier": "Large cap"
+},
+"SIGMAADV": {
+"format": "indas",
+"name": "SIGMA ADVANCED SYSTEMS LTD.",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"SIGNATURE": {
+"format": "indas",
+"name": "Signatureglobal (India)",
+"sector": "Realty",
+"tier": "Small cap"
+},
+"SJS": {
+"format": "indas",
+"name": "S.J.S. Enterprises",
+"sector": "Automobile and Auto Components",
+"tier": "Micro cap"
+},
+"SJVN": {
+"format": "indas",
+"name": "SJVN",
+"sector": "Power",
+"tier": "Small cap"
+},
+"SKIPPER": {
+"format": "indas",
+"name": "Skipper",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"SKYGOLD": {
+"format": "indas",
+"name": "SKY GOLD AND DIAMONDS",
+"sector": "Consumer Durables",
+"tier": "Micro cap"
+},
+"SMLMAH": {
+"format": "indas",
+"name": "SML Mahindra",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"SOBHA": {
+"format": "indas",
+"name": "Sobha",
+"sector": "Realty",
+"tier": "Small cap"
+},
+"SOLARINDS": {
+"format": "indas",
+"name": "Solar Industries India",
+"sector": "Chemicals",
+"tier": "Large cap"
+},
+"SONACOMS": {
+"format": "indas",
+"name": "Sona BLW Precision Forgings",
+"sector": "Automobile and Auto Components",
+"tier": "Small cap"
+},
+"SONATSOFTW": {
+"format": "indas",
+"name": "Sonata Software",
+"sector": "Information Technology",
+"tier": "Micro cap"
+},
+"SOUTHBANK": {
+"format": "bank",
+"name": "South Indian Bank",
+"sector": "Financial Services",
+"tier": "Micro cap"
+},
+"SPARC": {
+"format": "indas",
+"name": "Sun Pharma Advanced Research Company",
+"sector": "Healthcare",
+"tier": "Micro cap"
+},
+"SPLPETRO": {
+"format": "indas",
+"name": "Supreme Petrochem",
+"sector": "Chemicals",
+"tier": "Micro cap"
+},
+"SRF": {
+"format": "indas",
+"name": "SRF",
+"sector": "Chemicals",
+"tier": "Mid cap"
+},
+"STAR": {
+"format": "indas",
+"name": "Strides Pharma Science",
+"sector": "Healthcare",
+"tier": "Micro cap"
+},
+"STARHEALTH": {
+"format": "insurer",
+"name": "Star Health and Allied Insurance Company",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"STLTECH": {
+"format": "indas",
+"name": "Sterlite Technologies",
+"sector": "Telecommunication",
+"tier": "Small cap"
+},
+"STYLAMIND": {
+"format": "indas",
+"name": "Stylam Industries",
+"sector": "Consumer Durables",
+"tier": "Micro cap"
+},
+"SUBROS": {
+"format": "indas",
+"name": "Subros",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"SUDARSCHEM": {
+"format": "indas",
+"name": "Sudarshan Chemical Industries",
+"sector": "Chemicals",
+"tier": "Micro cap"
+},
+"SUDEEPPHRM": {
+"format": "indas",
+"name": "Sudeep Pharma",
+"sector": "Chemicals",
+"tier": "Micro cap"
+},
+"SUMICHEM": {
+"format": "indas",
+"name": "Sumitomo Chemical India",
+"sector": "Chemicals",
+"tier": "Small cap"
+},
+"SUNDARMFIN": {
+"format": "indas",
+"name": "Sundaram Finance",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"SUNDRMFAST": {
+"format": "indas",
+"name": "Sundram Fasteners",
+"sector": "Automobile and Auto Components",
+"tier": "Micro cap"
+},
+"SUNFLAG": {
+"format": "indas",
+"name": "Sunflag Iron & Steel Company",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"SUNPHARMA": {
+"format": "indas",
+"name": "Sun Pharmaceutical Industries",
+"sector": "Healthcare",
+"tier": "Large cap"
+},
+"SUNTECK": {
+"format": "indas",
+"name": "Sunteck Realty",
+"sector": "Realty",
+"tier": "Micro cap"
+},
+"SUNTV": {
+"format": "indas",
+"name": "Sun TV Network",
+"sector": "Media Entertainment & Publication",
+"tier": "Small cap"
+},
+"SUPREMEIND": {
+"format": "indas",
+"name": "Supreme Industries",
+"sector": "Capital Goods",
+"tier": "Mid cap"
+},
+"SUPRIYA": {
+"format": "indas",
+"name": "Supriya Lifescience",
+"sector": "Healthcare",
+"tier": "Micro cap"
+},
+"SURYAROSNI": {
+"format": "indas",
+"name": "Surya Roshni",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"SUVEN": {
+"format": "indas",
+"name": "Suven Life Sciences",
+"sector": "Healthcare",
+"tier": "Micro cap"
+},
+"SUZLON": {
+"format": "indas",
+"name": "Suzlon Energy",
+"sector": "Capital Goods",
+"tier": "Mid cap"
+},
+"SWANCORP": {
+"format": "indas",
+"name": "Swan Corp",
+"sector": "Chemicals",
+"tier": "Small cap"
+},
+"SWIGGY": {
+"format": "indas",
+"name": "Swiggy",
+"sector": "Consumer Services",
+"tier": "Mid cap"
+},
+"SWSOLAR": {
+"format": "indas",
+"name": "Sterling and Wilson Renewable Energy",
+"sector": "Construction",
+"tier": "Micro cap"
+},
+"SYNGENE": {
+"format": "indas",
+"name": "Syngene International",
+"sector": "Healthcare",
+"tier": "Small cap"
+},
+"SYRMA": {
+"format": "indas",
+"name": "Syrma SGS Technology",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"TANLA": {
+"format": "indas",
+"name": "Tanla Platforms",
+"sector": "Information Technology",
+"tier": "Micro cap"
+},
+"TARC": {
+"format": "indas",
+"name": "TARC",
+"sector": "Realty",
+"tier": "Micro cap"
+},
+"TARIL": {
+"format": "indas",
+"name": "Transformers And Rectifiers (India)",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"TATACAP": {
+"format": "indas",
+"name": "Tata Capital",
+"sector": "Financial Services",
+"tier": "Large cap"
+},
+"TATACHEM": {
+"format": "indas",
+"name": "Tata Chemicals",
+"sector": "Chemicals",
+"tier": "Small cap"
+},
+"TATACOMM": {
+"format": "indas",
+"name": "Tata Communications",
+"sector": "Telecommunication",
+"tier": "Mid cap"
+},
+"TATACONSUM": {
+"format": "indas",
+"name": "Tata Consumer Products",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Large cap"
+},
+"TATAELXSI": {
+"format": "indas",
+"name": "Tata Elxsi",
+"sector": "Information Technology",
+"tier": "Small cap"
+},
+"TATAINVEST": {
+"format": "indas",
+"name": "Tata Investment Corporation",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"TATAPOWER": {
+"format": "indas",
+"name": "Tata Power Co.",
+"sector": "Power",
+"tier": "Large cap"
+},
+"TATASTEEL": {
+"format": "indas",
+"name": "Tata Steel",
+"sector": "Metals & Mining",
+"tier": "Large cap"
+},
+"TATATECH": {
+"format": "indas",
+"name": "Tata Technologies",
+"sector": "Information Technology",
+"tier": "Small cap"
+},
+"TBOTEK": {
+"format": "indas",
+"name": "TBO Tek",
+"sector": "Consumer Services",
+"tier": "Small cap"
+},
+"TCS": {
+"format": "indas",
+"name": "Tata Consultancy Services",
+"sector": "Information Technology",
+"tier": "Large cap"
+},
+"TDPOWERSYS": {
+"format": "indas",
+"name": "TD Power Systems",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"TECHM": {
+"format": "indas",
+"name": "Tech Mahindra",
+"sector": "Information Technology",
+"tier": "Large cap"
+},
+"TECHNOE": {
+"format": "indas",
+"name": "Techno Electric & Engineering Company",
+"sector": "Construction",
+"tier": "Small cap"
+},
+"TEGA": {
+"format": "indas",
+"name": "Tega Industries",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"TEJASNET": {
+"format": "indas",
+"name": "Tejas Networks",
+"sector": "Telecommunication",
+"tier": "Small cap"
+},
+"TENNIND": {
+"format": "indas",
+"name": "Tenneco Clean Air India",
+"sector": "Automobile and Auto Components",
+"tier": "Small cap"
+},
+"TEXRAIL": {
+"format": "indas",
+"name": "Texmaco Rail & Eng.",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"THANGAMAYL": {
+"format": "indas",
+"name": "Thangamayil Jewellery",
+"sector": "Consumer Durables",
+"tier": "Small cap"
+},
+"THELEELA": {
+"format": "indas",
+"name": "Leela Palaces Hotels & Resorts",
+"sector": "Consumer Services",
+"tier": "Micro cap"
+},
+"THERMAX": {
+"format": "indas",
+"name": "Thermax",
+"sector": "Capital Goods",
+"tier": "Mid cap"
+},
+"THOMASCOOK": {
+"format": "indas",
+"name": "Thomas Cook (India)",
+"sector": "Consumer Services",
+"tier": "Micro cap"
+},
+"THYROCARE": {
+"format": "indas",
+"name": "Thyrocare Technologies",
+"sector": "Healthcare",
+"tier": "Micro cap"
+},
+"TI": {
+"format": "indas",
+"name": "Tilaknagar Industries",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Micro cap"
+},
+"TIINDIA": {
+"format": "indas",
+"name": "Tube Investments of India",
+"sector": "Automobile and Auto Components",
+"tier": "Mid cap"
+},
+"TIMETECHNO": {
+"format": "indas",
+"name": "Time Technoplast",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"TIMEX": {
+"format": "indas",
+"name": "Timex Group India",
+"sector": "Consumer Durables",
+"tier": "Micro cap"
+},
+"TIMKEN": {
+"format": "indas",
+"name": "Timken India",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"TIPSMUSIC": {
+"format": "indas",
+"name": "Tips Music",
+"sector": "Media Entertainment & Publication",
+"tier": "Micro cap"
+},
+"TITAGARH": {
+"format": "indas",
+"name": "Titagarh Rail Systems",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"TITAN": {
+"format": "indas",
+"name": "Titan Company",
+"sector": "Consumer Durables",
+"tier": "Large cap"
+},
+"TMB": {
+"format": "bank",
+"name": "Tamilnad Mercantile Bank",
+"sector": "Financial Services",
+"tier": "Micro cap"
+},
+"TMCV": {
+"format": "indas",
+"name": "Tata Motors",
+"sector": "Capital Goods",
+"tier": "Large cap"
+},
+"TMPV": {
+"format": "indas",
+"name": "Tata Motors Passenger Vehicles",
+"sector": "Automobile and Auto Components",
+"tier": "Large cap"
+},
+"TORNTPHARM": {
+"format": "indas",
+"name": "Torrent Pharmaceuticals",
+"sector": "Healthcare",
+"tier": "Large cap"
+},
+"TORNTPOWER": {
+"format": "indas",
+"name": "Torrent Power",
+"sector": "Power",
+"tier": "Mid cap"
+},
+"TRANSRAILL": {
+"format": "indas",
+"name": "Transrail Lighting",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"TRENT": {
+"format": "indas",
+"name": "Trent",
+"sector": "Consumer Services",
+"tier": "Large cap"
+},
+"TRIDENT": {
+"format": "indas",
+"name": "Trident",
+"sector": "Textiles",
+"tier": "Small cap"
+},
+"TRITURBINE": {
+"format": "indas",
+"name": "Triveni Turbine",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"TTKPRESTIG": {
+"format": "indas",
+"name": "TTK Prestige",
+"sector": "Consumer Durables",
+"tier": "Micro cap"
+},
+"TTML": {
+"format": "indas",
+"name": "Tata Teleservices (Maharashtra)",
+"sector": "Telecommunication",
+"tier": "Small cap"
+},
+"TVSMOTOR": {
+"format": "indas",
+"name": "TVS Motor Company",
+"sector": "Automobile and Auto Components",
+"tier": "Large cap"
+},
+"TVSSCS": {
+"format": "indas",
+"name": "TVS Supply Chain Solutions",
+"sector": "Services",
+"tier": "Micro cap"
+},
+"UBL": {
+"format": "indas",
+"name": "United Breweries",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Mid cap"
+},
+"UCOBANK": {
+"format": "bank",
+"name": "UCO Bank",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"UJJIVANSFB": {
+"format": "bank",
+"name": "Ujjivan Small Finance Bank",
+"sector": "Financial Services",
+"tier": "Micro cap"
+},
+"ULTRACEMCO": {
+"format": "indas",
+"name": "UltraTech Cement",
+"sector": "Construction Materials",
+"tier": "Large cap"
+},
+"UNIMECH": {
+"format": "indas",
+"name": "Unimech Aerospace and Manufacturing",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"UNIONBANK": {
+"format": "bank",
+"name": "Union Bank of India",
+"sector": "Financial Services",
+"tier": "Large cap"
+},
+"UNITDSPR": {
+"format": "indas",
+"name": "United Spirits",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Mid cap"
+},
+"UNOMINDA": {
+"format": "indas",
+"name": "UNO Minda",
+"sector": "Automobile and Auto Components",
+"tier": "Mid cap"
+},
+"UPL": {
+"format": "indas",
+"name": "UPL",
+"sector": "Chemicals",
+"tier": "Mid cap"
+},
+"URBANCO": {
+"format": "indas",
+"name": "Urban Company",
+"sector": "Consumer Services",
+"tier": "Small cap"
+},
+"USHAMART": {
+"format": "indas",
+"name": "Usha Martin",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"UTIAMC": {
+"format": "indas",
+"name": "UTI Asset Management Company",
+"sector": "Financial Services",
+"tier": "Small cap"
+},
+"UTLSOLAR": {
+"format": "indas",
+"name": "Fujiyama Power Systems",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"V2RETAIL": {
+"format": "indas",
+"name": "V2 Retail",
+"sector": "Consumer Services",
+"tier": "Micro cap"
+},
+"VAIBHAVGBL": {
+"format": "indas",
+"name": "Vaibhav Global",
+"sector": "Consumer Durables",
+"tier": "Micro cap"
+},
+"VAML": {
+"format": "indas",
+"name": "Vedanta Aluminium Metal",
+"sector": "Metals & Mining",
+"tier": "Large cap"
+},
+"VBL": {
+"format": "indas",
+"name": "Varun Beverages",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Large cap"
+},
+"VEDL": {
+"format": "indas",
+"name": "Vedanta",
+"sector": "Metals & Mining",
+"tier": "Large cap"
+},
+"VEDPOWER": {
+"format": "indas",
+"name": "Vedanta Power",
+"sector": "Power",
+"tier": "Small cap"
+},
+"VESUVIUS": {
+"format": "indas",
+"name": "Vesuvius India",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"VGUARD": {
+"format": "indas",
+"name": "V-Guard Industries",
+"sector": "Consumer Durables",
+"tier": "Micro cap"
+},
+"VIJAYA": {
+"format": "indas",
+"name": "Vijaya Diagnostic Centre",
+"sector": "Healthcare",
+"tier": "Small cap"
+},
+"VIKRAMSOLR": {
+"format": "indas",
+"name": "Vikram Solar",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"VIPIND": {
+"format": "indas",
+"name": "V.I.P. Industries",
+"sector": "Consumer Durables",
+"tier": "Micro cap"
+},
+"VISL": {
+"format": "indas",
+"name": "Vedanta Iron and Steel",
+"sector": "Metals & Mining",
+"tier": "Small cap"
+},
+"VIYASH": {
+"format": "indas",
+"name": "Viyash Scientific",
+"sector": "Healthcare",
+"tier": "Micro cap"
+},
+"VMART": {
+"format": "indas",
+"name": "V-Mart Retail",
+"sector": "Consumer Services",
+"tier": "Micro cap"
+},
+"VMM": {
+"format": "indas",
+"name": "Vishal Mega Mart",
+"sector": "Consumer Services",
+"tier": "Mid cap"
+},
+"VOGL": {
+"format": "indas",
+"name": "Vedanta Oil and Gas",
+"sector": "Oil Gas & Consumable Fuels",
+"tier": "Small cap"
+},
+"VOLTAMP": {
+"format": "indas",
+"name": "Voltamp Transformers",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"VOLTAS": {
+"format": "indas",
+"name": "Voltas",
+"sector": "Consumer Durables",
+"tier": "Mid cap"
+},
+"VTL": {
+"format": "indas",
+"name": "Vardhman Textiles",
+"sector": "Textiles",
+"tier": "Small cap"
+},
+"WAAREEENER": {
+"format": "indas",
+"name": "Waaree Energies",
+"sector": "Capital Goods",
+"tier": "Mid cap"
+},
+"WAAREERTL": {
+"format": "indas",
+"name": "Waaree Renewable Technologies",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"WABAG": {
+"format": "indas",
+"name": "Va Tech Wabag",
+"sector": "Utilities",
+"tier": "Micro cap"
+},
+"WAKEFIT": {
+"format": "indas",
+"name": "Wakefit Innovations",
+"sector": "Consumer Durables",
+"tier": "Micro cap"
+},
+"WEBELSOLAR": {
+"format": "indas",
+"name": "Websol Energy System",
+"sector": "Capital Goods",
+"tier": "Micro cap"
+},
+"WELCORP": {
+"format": "indas",
+"name": "Welspun Corp",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"WELENT": {
+"format": "indas",
+"name": "Welspun Enterprises",
+"sector": "Construction",
+"tier": "Micro cap"
+},
+"WELSPUNLIV": {
+"format": "indas",
+"name": "Welspun Living",
+"sector": "Textiles",
+"tier": "Small cap"
+},
+"WESTLIFE": {
+"format": "indas",
+"name": "Westlife Foodworld",
+"sector": "Consumer Services",
+"tier": "Micro cap"
+},
+"WEWORK": {
+"format": "indas",
+"name": "WeWork India Management",
+"sector": "Services",
+"tier": "Micro cap"
+},
+"WHIRLPOOL": {
+"format": "indas",
+"name": "Whirlpool of India",
+"sector": "Consumer Durables",
+"tier": "Small cap"
+},
+"WIPRO": {
+"format": "indas",
+"name": "Wipro",
+"sector": "Information Technology",
+"tier": "Large cap"
+},
+"WOCKPHARMA": {
+"format": "indas",
+"name": "Wockhardt",
+"sector": "Healthcare",
+"tier": "Small cap"
+},
+"YATHARTH": {
+"format": "indas",
+"name": "Yatharth Hospital & Trauma Care Services",
+"sector": "Healthcare",
+"tier": "Micro cap"
+},
+"YESBANK": {
+"format": "bank",
+"name": "Yes Bank",
+"sector": "Financial Services",
+"tier": "Mid cap"
+},
+"ZAGGLE": {
+"format": "indas",
+"name": "Zaggle Prepaid Ocean Services",
+"sector": "Information Technology",
+"tier": "Micro cap"
+},
+"ZEEL": {
+"format": "indas",
+"name": "Zee Entertainment Enterprises",
+"sector": "Media Entertainment & Publication",
+"tier": "Small cap"
+},
+"ZENSARTECH": {
+"format": "indas",
+"name": "Zensar Technolgies",
+"sector": "Information Technology",
+"tier": "Small cap"
+},
+"ZENTEC": {
+"format": "indas",
+"name": "Zen Technologies",
+"sector": "Capital Goods",
+"tier": "Small cap"
+},
+"ZFCVINDIA": {
+"format": "indas",
+"name": "ZF Commercial Vehicle Control Systems India",
+"sector": "Automobile and Auto Components",
+"tier": "Small cap"
+},
+"ZYDUSLIFE": {
+"format": "indas",
+"name": "Zydus Lifesciences",
+"sector": "Healthcare",
+"tier": "Large cap"
+},
+"ZYDUSWELL": {
+"format": "indas",
+"name": "Zydus Wellness",
+"sector": "Fast Moving Consumer Goods",
+"tier": "Small cap"
+}
+}

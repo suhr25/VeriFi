@@ -9,7 +9,7 @@ from sqlalchemy import select
 from app.config import get_settings
 from app.datastore import store, sync
 from app.industry import analytics
-from app.industry.universe import get_industry, summarize
+from app.industry.universe import get_industry, industry_for_company, summarize
 from app.schemas.industry import IndustryDefinition, IndustrySnapshot
 from app.storage.database import get_session
 from app.storage.models import CompanyORM
@@ -26,7 +26,7 @@ def build_snapshot(industry: IndustryDefinition, mode: str = "live") -> Industry
         synced = [s for s in db.scalars(select(CompanyORM.last_synced_at).where(CompanyORM.company_id.in_(ids))) if s]
     finally:
         db.close()
-    companies = [analytics.build_company_metrics(ref, filings[cid]) for ref, cid in zip(industry.companies, ids)]
+    companies = [analytics.build_company_metrics(ref, filings[cid], industry.profile) for ref, cid in zip(industry.companies, ids)]
 
     available = [c for c in companies if c.available]
     concentration = analytics.compute_revenue_share(available)
@@ -40,12 +40,22 @@ def build_snapshot(industry: IndustryDefinition, mode: str = "live") -> Industry
         companies=companies,
         aggregates=aggregates,
         concentration=concentration,
-        insights=analytics.build_insights(available, aggregates, concentration),
+        insights=analytics.build_insights(available, aggregates, concentration, industry.profile),
         warnings=[f"{c.name}: {c.error}" for c in companies if not c.available],
     )
 
 
 SNAPSHOT_TTL_SECONDS = 30.0
+
+
+def _refresh_home(refs) -> list[str]:
+    """Fetches filings, keeping each company filed under its home sector (the
+    hand-picked one when it has one) whichever dashboard asked."""
+    groups: dict[str | None, list] = {}
+    for ref in refs:
+        home = industry_for_company(ref.nse)
+        groups.setdefault(home.id if home else None, []).append(ref)
+    return [w for industry_id, group in groups.items() for w in sync.refresh(group, industry_id)]
 
 
 class IndustryService:
@@ -77,7 +87,7 @@ class IndustryService:
         warnings: list[str] = []
         stale: list = []
         if force_refresh:
-            warnings += sync.refresh(industry.companies, industry.id)
+            warnings += _refresh_home(industry.companies)
         else:
             missing, stale = sync.freshness(industry.companies)
             if missing and len(missing) < len(industry.companies):
@@ -86,7 +96,7 @@ class IndustryService:
                 # refreshing) instead of holding the page on the exchange.
                 self.refresh_in_background(industry_id, missing)
             elif missing:
-                warnings += sync.refresh(missing, industry.id)
+                warnings += _refresh_home(missing)
             if self.settings.effective_demo_mode:
                 stale = []
             if stale:
@@ -115,7 +125,7 @@ class IndustryService:
                     missing, stale = sync.freshness(industry.companies)
                     todo = missing + ([] if self.settings.effective_demo_mode else stale)
                 if todo:
-                    sync.refresh(todo, industry.id)
+                    _refresh_home(todo)
                     with self._guard:
                         self._cache.pop(industry_id, None)
             except Exception:  # noqa: BLE001

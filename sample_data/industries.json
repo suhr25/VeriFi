@@ -20,6 +20,116 @@
         {"name": "Mphasis", "short_name": "Mphasis", "symbol": "MPHASIS.NS", "nse": "MPHASIS", "tier": "Mid cap", "aliases": ["mphasis"]},
         {"name": "Oracle Financial Services Software", "short_name": "OFSS", "symbol": "OFSS.NS", "nse": "OFSS", "tier": "Mid cap", "aliases": ["oracle financial services", "ofss", "oracle financial"]}
       ]
+    },
+    {
+      "id": "banking",
+      "name": "Banking",
+      "short_name": "Banks",
+      "universe": "Top 10 banks",
+      "description": "India's ten largest listed banks - public and private sector - compared on income, net interest income, efficiency and asset quality.",
+      "currency": "INR",
+      "profile": "bank",
+      "benchmark_symbol": "^NSEBANK",
+      "companies": [
+        {"name": "State Bank of India", "short_name": "SBI", "symbol": "SBIN.NS", "nse": "SBIN", "tier": "Large cap", "aliases": ["state bank of india", "sbi", "state bank"]},
+        {"name": "HDFC Bank", "short_name": "HDFC Bank", "symbol": "HDFCBANK.NS", "nse": "HDFCBANK", "tier": "Large cap", "aliases": ["hdfc bank", "hdfcbank"]},
+        {"name": "ICICI Bank", "short_name": "ICICI Bank", "symbol": "ICICIBANK.NS", "nse": "ICICIBANK", "tier": "Large cap", "aliases": ["icici bank", "icici"]},
+        {"name": "Bank of Baroda", "short_name": "BoB", "symbol": "BANKBARODA.NS", "nse": "BANKBARODA", "tier": "Large cap", "aliases": ["bank of baroda", "bob", "baroda"]},
+        {"name": "Punjab National Bank", "short_name": "PNB", "symbol": "PNB.NS", "nse": "PNB", "tier": "Large cap", "aliases": ["punjab national bank", "pnb"]},
+        {"name": "Axis Bank", "short_name": "Axis Bank", "symbol": "AXISBANK.NS", "nse": "AXISBANK", "tier": "Large cap", "aliases": ["axis bank", "axis"]},
+        {"name": "Canara Bank", "short_name": "Canara", "symbol": "CANBK.NS", "nse": "CANBK", "tier": "Large cap", "aliases": ["canara bank", "canara"]},
+        {"name": "Union Bank of India", "short_name": "Union Bank", "symbol": "UNIONBANK.NS", "nse": "UNIONBANK", "tier": "Large cap", "aliases": ["union bank of india", "union bank"]},
+        {"name": "Bank of India", "short_name": "BoI", "symbol": "BANKINDIA.NS", "nse": "BANKINDIA", "tier": "Large cap", "aliases": ["bank of india", "boi"]},
+        {"name": "Indian Bank", "short_name": "Indian Bank", "symbol": "INDIANB.NS", "nse": "INDIANB", "tier": "Large cap", "aliases": ["indian bank"]}
+      ]
+    },
+    {
+      "id": "fmcg",
+      "name": "FMCG",
+      "short_name": "FMCG",
+      "universe": "Top 10 FMCG",
+      "description": "India's ten largest listed fast-moving consumer goods companies - food, beverages, personal care and tobacco.",
+      "currency": "INR",
+      "profile": "general",
+      "benchmark_symbol": "^CNXFMCG",
+      "companies": [
+        {"name": "ITC", "short_name": "ITC", "symbol": "ITC.NS", "nse": "ITC", "tier": "Large cap", "aliases": ["itc"]},
+        {"name": "Hindustan Unilever", "short_name": "HUL", "symbol": "HINDUNILVR.NS", "nse": "HINDUNILVR", "tier": "Large cap", "aliases": ["hindustan unilever", "hul", "hindunilvr"]},
+        {"name": "Nestlé India", "short_name": "Nestlé", "symbol": "NESTLEIND.NS", "nse": "NESTLEIND", "tier": "Large cap", "aliases": ["nestle india", "nestle", "nestlé"]},
+        {"name": "Tata Consumer Products", "short_name": "Tata Consumer", "symbol": "TATACONSUM.NS", "nse": "TATACONSUM", "tier": "Large cap", "aliases": ["tata consumer products", "tata consumer"]},
+        {"name": "Varun Beverages", "short_name": "Varun Bev.", "symbol": "VBL.NS", "nse": "VBL", "tier": "Large cap", "aliases": ["varun beverages", "vbl"]},
+        {"name": "Britannia Industries", "short_name": "Britannia", "symbol": "BRITANNIA.NS", "nse": "BRITANNIA", "tier": "Large cap", "aliases": ["britannia industries", "britannia"]},
+        {"name": "Godrej Consumer Products", "short_name": "Godrej Consumer", "symbol": "GODREJCP.NS", "nse": "GODREJCP", "tier": "Large cap", "aliases": ["godrej consumer products", "godrej consumer", "gcpl"]},
+        {"name": "Marico", "short_name": "Marico", "symbol": "MARICO.NS", "nse": "MARICO", "tier": "Large cap", "aliases": ["marico"]},
+        {"name": "United Spirits", "short_name": "United Spirits", "symbol": "UNITDSPR.NS", "nse": "UNITDSPR", "tier": "Large cap", "aliases": ["united spirits", "diageo india", "mcdowell"]},
+        {"name": "Colgate-Palmolive (India)", "short_name": "Colgate", "symbol": "COLPAL.NS", "nse": "COLPAL", "tier": "Mid cap", "aliases": ["colgate-palmolive", "colgate palmolive", "colgate"]}
+      ]
+    },
+    {
+      "id": "automobiles",
+      "name": "Automobiles",
+      "short_name": "Auto",
+      "universe": "Top 10 auto",
+      "description": "India's ten largest listed automobile and auto-component makers - cars, two-wheelers, commercial vehicles and parts.",
+      "currency": "INR",
+      "profile": "general",
+      "benchmark_symbol": "^CNXAUTO",
+      "companies": [
+        {"name": "Mahindra & Mahindra", "short_name": "M&M", "symbol": "M&M.NS", "nse": "M&M", "tier": "Large cap", "aliases": ["mahindra & mahindra", "mahindra and mahindra", "mahindra", "m&m"]},
+        {"name": "Maruti Suzuki India", "short_name": "Maruti", "symbol": "MARUTI.NS", "nse": "MARUTI", "tier": "Large cap", "aliases": ["maruti suzuki", "maruti"]},
+        {"name": "Bajaj Auto", "short_name": "Bajaj Auto", "symbol": "BAJAJ-AUTO.NS", "nse": "BAJAJ-AUTO", "tier": "Large cap", "aliases": ["bajaj auto"]},
+        {"name": "Eicher Motors", "short_name": "Eicher", "symbol": "EICHERMOT.NS", "nse": "EICHERMOT", "tier": "Large cap", "aliases": ["eicher motors", "eicher", "royal enfield"]},
+        {"name": "TVS Motor Company", "short_name": "TVS Motor", "symbol": "TVSMOTOR.NS", "nse": "TVSMOTOR", "tier": "Large cap", "aliases": ["tvs motor", "tvs"]},
+        {"name": "Samvardhana Motherson International", "short_name": "Motherson", "symbol": "MOTHERSON.NS", "nse": "MOTHERSON", "tier": "Large cap", "aliases": ["samvardhana motherson", "motherson"]},
+        {"name": "Hero MotoCorp", "short_name": "Hero", "symbol": "HEROMOTOCO.NS", "nse": "HEROMOTOCO", "tier": "Large cap", "aliases": ["hero motocorp", "hero"]},
+        {"name": "Tata Motors Passenger Vehicles", "short_name": "Tata Motors PV", "symbol": "TMPV.NS", "nse": "TMPV", "tier": "Large cap", "aliases": ["tata motors passenger vehicles", "tata motors", "tmpv", "jaguar land rover"]},
+        {"name": "Bharat Forge", "short_name": "Bharat Forge", "symbol": "BHARATFORG.NS", "nse": "BHARATFORG", "tier": "Mid cap", "aliases": ["bharat forge"]},
+        {"name": "Ashok Leyland", "short_name": "Ashok Leyland", "symbol": "ASHOKLEY.NS", "nse": "ASHOKLEY", "tier": "Large cap", "aliases": ["ashok leyland"]}
+      ]
+    },
+    {
+      "id": "pharmaceuticals",
+      "name": "Pharmaceuticals",
+      "short_name": "Pharma",
+      "universe": "Top 10 pharma",
+      "description": "India's ten largest listed pharmaceutical companies - generics, specialty drugs and active ingredients.",
+      "currency": "INR",
+      "profile": "general",
+      "benchmark_symbol": "^CNXPHARMA",
+      "companies": [
+        {"name": "Sun Pharmaceutical Industries", "short_name": "Sun Pharma", "symbol": "SUNPHARMA.NS", "nse": "SUNPHARMA", "tier": "Large cap", "aliases": ["sun pharmaceutical", "sun pharma"]},
+        {"name": "Divi's Laboratories", "short_name": "Divi's", "symbol": "DIVISLAB.NS", "nse": "DIVISLAB", "tier": "Large cap", "aliases": ["divi's laboratories", "divis laboratories", "divis", "divi's"]},
+        {"name": "Dr. Reddy's Laboratories", "short_name": "Dr. Reddy's", "symbol": "DRREDDY.NS", "nse": "DRREDDY", "tier": "Large cap", "aliases": ["dr. reddy's", "dr reddys", "dr reddy's", "drreddy"]},
+        {"name": "Cipla", "short_name": "Cipla", "symbol": "CIPLA.NS", "nse": "CIPLA", "tier": "Large cap", "aliases": ["cipla"]},
+        {"name": "Lupin", "short_name": "Lupin", "symbol": "LUPIN.NS", "nse": "LUPIN", "tier": "Large cap", "aliases": ["lupin"]},
+        {"name": "Torrent Pharmaceuticals", "short_name": "Torrent Pharma", "symbol": "TORNTPHARM.NS", "nse": "TORNTPHARM", "tier": "Large cap", "aliases": ["torrent pharmaceuticals", "torrent pharma", "torrent"]},
+        {"name": "Laurus Labs", "short_name": "Laurus", "symbol": "LAURUSLABS.NS", "nse": "LAURUSLABS", "tier": "Mid cap", "aliases": ["laurus labs", "laurus"]},
+        {"name": "Aurobindo Pharma", "short_name": "Aurobindo", "symbol": "AUROPHARMA.NS", "nse": "AUROPHARMA", "tier": "Large cap", "aliases": ["aurobindo pharma", "aurobindo"]},
+        {"name": "Glenmark Pharmaceuticals", "short_name": "Glenmark", "symbol": "GLENMARK.NS", "nse": "GLENMARK", "tier": "Mid cap", "aliases": ["glenmark pharmaceuticals", "glenmark"]},
+        {"name": "Alkem Laboratories", "short_name": "Alkem", "symbol": "ALKEM.NS", "nse": "ALKEM", "tier": "Mid cap", "aliases": ["alkem laboratories", "alkem"]}
+      ]
+    },
+    {
+      "id": "metals-mining",
+      "name": "Metals & Mining",
+      "short_name": "Metals",
+      "universe": "Top 10 metals",
+      "description": "India's ten largest listed metals and mining companies - steel, aluminium, iron ore and diversified resources.",
+      "currency": "INR",
+      "profile": "general",
+      "benchmark_symbol": "^CNXMETAL",
+      "companies": [
+        {"name": "Tata Steel", "short_name": "Tata Steel", "symbol": "TATASTEEL.NS", "nse": "TATASTEEL", "tier": "Large cap", "aliases": ["tata steel"]},
+        {"name": "Hindalco Industries", "short_name": "Hindalco", "symbol": "HINDALCO.NS", "nse": "HINDALCO", "tier": "Large cap", "aliases": ["hindalco industries", "hindalco", "novelis"]},
+        {"name": "JSW Steel", "short_name": "JSW Steel", "symbol": "JSWSTEEL.NS", "nse": "JSWSTEEL", "tier": "Large cap", "aliases": ["jsw steel", "jsw"]},
+        {"name": "Adani Enterprises", "short_name": "Adani Ent.", "symbol": "ADANIENT.NS", "nse": "ADANIENT", "tier": "Large cap", "aliases": ["adani enterprises", "adani ent"]},
+        {"name": "Vedanta", "short_name": "Vedanta", "symbol": "VEDL.NS", "nse": "VEDL", "tier": "Large cap", "aliases": ["vedanta", "vedl"]},
+        {"name": "Jindal Steel", "short_name": "Jindal Steel", "symbol": "JINDALSTEL.NS", "nse": "JINDALSTEL", "tier": "Large cap", "aliases": ["jindal steel", "jindal steel and power", "jspl"]},
+        {"name": "National Aluminium Company", "short_name": "NALCO", "symbol": "NATIONALUM.NS", "nse": "NATIONALUM", "tier": "Mid cap", "aliases": ["national aluminium", "nalco", "nationalum"]},
+        {"name": "APL Apollo Tubes", "short_name": "APL Apollo", "symbol": "APLAPOLLO.NS", "nse": "APLAPOLLO", "tier": "Mid cap", "aliases": ["apl apollo tubes", "apl apollo"]},
+        {"name": "NMDC", "short_name": "NMDC", "symbol": "NMDC.NS", "nse": "NMDC", "tier": "Mid cap", "aliases": ["nmdc"]},
+        {"name": "Steel Authority of India", "short_name": "SAIL", "symbol": "SAIL.NS", "nse": "SAIL", "tier": "Mid cap", "aliases": ["steel authority of india", "sail"]}
+      ]
     }
   ]
 }

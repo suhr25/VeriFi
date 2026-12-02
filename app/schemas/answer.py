@@ -34,6 +34,7 @@ class DatabaseAnswer(BaseModel):
     answered_from: Literal["database"] = "database"
     query: str
     intent: Literal["company", "comparison"]
+    industry_id: str | None = None
     companies: list[CompanyMetrics]
     focus_metrics: list[str]
     period_label: str | None = None
@@ -48,6 +49,16 @@ class DatabaseAnswer(BaseModel):
     warnings: list[str] = Field(default_factory=list)
 
 
+class CompanyOption(BaseModel):
+    symbol: str
+    name: str
+
+
 class NotAnswered(BaseModel):
     answered: bool = False
     reason: str
+    # ambiguous: a name several listed companies share (pick from `options`);
+    # no_company: no NSE-listed company recognised; no_data: nothing filed.
+    kind: Literal["ambiguous", "no_company", "no_data"] = "no_company"
+    phrase: str | None = None
+    options: list[CompanyOption] = Field(default_factory=list)

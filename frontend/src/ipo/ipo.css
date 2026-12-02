@@ -101,3 +101,34 @@
 
 .ipo-card-stats { grid-template-columns: 1.35fr 1fr .65fr; }
 .ipo-card-stats strong { white-space: nowrap; font-size: 12.5px; }
+
+/* Search every NSE IPO */
+.ipo-search { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+.ipo-search-box { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 15px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); color: var(--text-muted); transition: border-color 160ms ease, box-shadow 160ms ease; }
+.ipo-search-box:focus-within { border-color: var(--teal-dark); box-shadow: 0 0 0 3px rgba(23, 168, 147, .14); }
+.ipo-search-box input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 14px; }
+.ipo-filters { display: flex; flex-wrap: wrap; gap: 10px; }
+.ipo-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border: 1px solid var(--border-subtle); border-radius: 10px; background: var(--surface-hover); }
+.ipo-seg button { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 7px; background: transparent; color: var(--text-muted); font-size: 12.5px; font-weight: 500; transition: background 140ms ease, color 140ms ease; }
+.ipo-seg button:hover { color: var(--ink); }
+.ipo-seg button.on { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-xs); }
+.ipo-seg em { font: 500 10.5px "DM Mono", monospace; font-style: normal; color: var(--text-faint); }
+.ipo-count { margin: 0 0 8px; color: var(--text-muted); font-size: 12px; }
+.ipo-more { display: flex; justify-content: center; margin-top: 18px; }
+.ipo-h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font: 600 15px "Space Grotesk", sans-serif; color: var(--ink); }
+.ipo-kv div.wide { grid-column: 1 / -1; }
+.ipo-kv strong { overflow-wrap: anywhere; }
+.ipo-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.ipo-links a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border: 1px solid var(--border); border-radius: 999px; color: var(--teal-dark); font-size: 12px; text-decoration: none; }
+.ipo-links a:hover { background: var(--surface-hover); }
+.ipo-total td { font-weight: 600; color: var(--ink); }
+.ipo-sources { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.ipo-sources li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; font-size: 12px; }
+.ipo-sources a { color: var(--teal-dark); text-decoration: none; }
+.ipo-sources a:hover { text-decoration: underline; }
+.ipo-sources a span { font-family: "DM Mono", monospace; }
+.ipo-sources em { color: var(--text-faint); font-style: normal; font-size: 11px; }
+.ipo-ask .example-chips { margin-top: 10px; }
+.ipo-detail-head > .button { margin-left: auto; align-self: flex-start; }
+.result-panel + .result-panel { margin-top: 14px; }
+@media (max-width: 640px) { .ipo-seg { width: 100%; } .ipo-seg button { flex: 1 1 auto; justify-content: center; padding: 0 8px; } .ipo-detail-head { flex-wrap: wrap; } }

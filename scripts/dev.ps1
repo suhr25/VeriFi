@@ -22,4 +22,10 @@ if ($dbUrl -like "postgresql*") {
 }
 
 # The schema is migrated automatically on startup (Alembic).
-& ".venv\Scripts\python.exe" -m uvicorn app.main:app --reload --port 8000
+# --reload-dir app: watch only the app code. Watching the whole folder also
+# watches .venv, and loading the embedding model touches files there, which
+# restarted the server mid-request and dropped in-flight chatbot answers.
+# Poll for file changes: inside a OneDrive folder the native file watcher
+# misses edits, so the server would keep running old code.
+$env:WATCHFILES_FORCE_POLLING = "true"
+& ".venv\Scripts\python.exe" -m uvicorn app.main:app --reload --reload-dir app --port 8000

@@ -290,7 +290,15 @@ function AuthForm({ initialMode, onDone, overview }: { initialMode: Mode; onDone
   const [capsLock, setCapsLock] = useState(false);
   const [busy, setBusy] = useState<"form" | "demo" | null>(null);
   const [success, setSuccess] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(() => {
+    // The server sends failed Google / email-link sign-ins back here as ?auth_error=...
+    const code = new URLSearchParams(window.location.search).get("auth_error");
+    if (!code) return "";
+    window.history.replaceState(null, "", window.location.pathname + window.location.hash);
+    if (code === "google_unverified") return "Your Google account's email isn't verified. Verify it with Google, or sign in with email.";
+    if (code === "link") return "That sign-in link is invalid or has expired. Request a new one.";
+    return "Google sign-in didn't go through. Please try again.";
+  });
   const [linkMode, setLinkMode] = useState(false);
   const [linkBusy, setLinkBusy] = useState(false);
   const [linkSent, setLinkSent] = useState(false);

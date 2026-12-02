@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   BarChart3,
   BookOpen,
+  Building2,
   Check,
   ChevronDown,
   ChevronRight,
@@ -29,8 +30,9 @@ import {
   X,
 } from "lucide-react";
 import { IndustryView } from "./industry/IndustryView";
-import { IpoDetailView, IpoListView } from "./ipo/IpoView";
-import { api, industryApi, type DatabaseAnswer as DatabaseAnswerData, type IndustrySummary, type Claim, type Conflict, type HealthResponse, type Report, type ResearchRun, type Source } from "./services/api";
+import { DirectoryView } from "./industry/DirectoryView";
+import { IpoDetailView, IpoListView, NseIpoView } from "./ipo/IpoView";
+import { api, industryApi, type DatabaseAnswer as DatabaseAnswerData, type IndustrySummary, type Claim, type Conflict, type HealthResponse, type NotAnswered, type Report, type ResearchRun, type Source } from "./services/api";
 import { Sidebar, type NavSection } from "./components/Sidebar";
 import { UserMenu } from "./components/UserMenu";
 import { Tabs } from "./components/Tabs";
@@ -42,8 +44,8 @@ import type { SessionUser } from "./services/api";
 type Tab = "overview" | "financials" | "risks" | "findings" | "claims" | "conflicts" | "sources";
 type ClaimFilter = "all" | "supported" | "contradicted" | "insufficient";
 
-const examples = ["Analyze Infosys revenue and risks", "Compare TCS and Wipro", "HCLTech profitability and margins", "Analyze Persistent Systems growth"];
-type AppView = { kind: "industry"; id: string } | { kind: "research" } | { kind: "ipo-list" } | { kind: "ipo-detail"; id: string };
+const examples = ["Analyze Infosys revenue and risks", "Compare HDFC Bank and ICICI Bank", "Maruti Suzuki profitability and margins", "Compare Sun Pharma and Cipla growth"];
+type AppView = { kind: "industry"; id: string; select?: string } | { kind: "companies" } | { kind: "research" } | { kind: "ipo-list" } | { kind: "ipo-detail"; id: string } | { kind: "ipo-nse"; symbol: string };
 const POLL_INTERVAL_MS = 1500;
 const MAX_CONSECUTIVE_POLL_ERRORS = 5;
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -83,6 +85,9 @@ function App({ user, onSignOut }: { user: SessionUser; onSignOut: (next?: "signi
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [dbAnswer, setDbAnswer] = useState<DatabaseAnswerData | null>(null);
+  // A question the stored filings couldn't answer: which company was meant,
+  // or whether to run the (minutes-long) web research instead.
+  const [unanswered, setUnanswered] = useState<(NotAnswered & { query: string }) | null>(null);
   const [notice, setNotice] = useState("");
   const [phase, setPhase] = useState<"answering" | "researching" | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -92,7 +97,7 @@ function App({ user, onSignOut }: { user: SessionUser; onSignOut: (next?: "signi
     return !c;
   }), []);
   const [industries, setIndustries] = useState<IndustrySummary[]>([]);
-  const [appView, setAppView] = useState<AppView>({ kind: "industry", id: "information-technology" });
+  const [appView, setAppView] = useState<AppView>({ kind: "companies" });
 
   useEffect(() => { api.health().then(setHealth).catch(() => undefined); }, []);
   useEffect(() => { industryApi.list().then(setIndustries).catch(() => undefined); }, []);
@@ -104,7 +109,9 @@ function App({ user, onSignOut }: { user: SessionUser; onSignOut: (next?: "signi
     const trimmed = nextQuery.trim();
     if (!trimmed || loading) return;
     setQuery(trimmed); setLoading(true); setError(""); setRun(null); setReport(null); setClaims([]); setSources([]); setConflicts([]);
-    setDbAnswer(null); setNotice("");
+    setUnanswered(null); setNotice("");
+    // A full report keeps the instant answer on screen while it runs.
+    if (!options.fullResearch) setDbAnswer(null);
     try {
       if (!options.fullResearch) {
         setPhase("answering");
@@ -113,7 +120,10 @@ function App({ user, onSignOut }: { user: SessionUser; onSignOut: (next?: "signi
           setDbAnswer(answer);
           return;
         }
-        setNotice(`${answer.reason} Running full research from live sources instead - this takes a few minutes (a recent run of the same question is reused instantly).`);
+        // Never start the minutes-long web research on its own: ask which
+        // company was meant, or let the user choose to run it.
+        setUnanswered({ ...answer, query: trimmed });
+        return;
       }
       setPhase("researching");
       // The pipeline runs in the background on the server - this call
@@ -151,19 +161,30 @@ function App({ user, onSignOut }: { user: SessionUser; onSignOut: (next?: "signi
     } finally { setLoading(false); setPhase(null); }
   };
 
+  const chooseCompany = (q: string, phrase: string | null | undefined, name: string) => {
+    const at = phrase ? q.toLowerCase().indexOf(phrase.toLowerCase()) : -1;
+    runResearch(at >= 0 ? q.slice(0, at) + name + q.slice(at + (phrase?.length ?? 0)) : `${q} ${name}`);
+  };
+
   const company = run?.plan?.companies?.map((item) => item.ticker ? `${item.name} (${item.ticker})` : item.name).join(", ") || run?.plan?.raw_query || "Awaiting research";
   const filteredClaims = useMemo(() => claimFilter === "all" ? claims : claims.filter((claim) => claim.verification_status === claimFilter), [claims, claimFilter]);
   const closeSidebar = () => setSidebarOpen(false);
   const navSections: NavSection[] = [
     {
-      label: "Industries",
-      items: industries.map((ind) => ({
-        id: ind.id, label: ind.name, icon: <Layers size={18} />, badge: ind.company_count,
-        active: appView.kind === "industry" && appView.id === ind.id, onSelect: () => go({ kind: "industry", id: ind.id }),
-      })),
+      id: "nse", label: "All NSE companies",
+      items: [
+        { id: "companies", label: "Every listed company", icon: <Building2 size={18} />, active: appView.kind === "companies", onSelect: () => go({ kind: "companies" }) },
+        {
+          id: "nse-industries", label: "NSE industries", icon: <Layers size={18} />, badge: industries.filter((ind) => ind.auto).length || undefined,
+          children: industries.filter((ind) => ind.auto).map((ind) => ({
+            id: ind.id, label: ind.name, icon: <Layers size={16} />, sub: true, badge: ind.company_count,
+            active: appView.kind === "industry" && appView.id === ind.id, onSelect: () => go({ kind: "industry", id: ind.id }),
+          })),
+        },
+      ],
     },
     {
-      label: "Research",
+      id: "research", label: "Research",
       items: [
         { id: "research", label: "Company research", icon: <ScanSearch size={18} />, active: appView.kind === "research", badge: loading ? <LoaderCircle size={11} className="spin" /> : undefined, onSelect: () => go({ kind: "research" }) },
         ...(appView.kind === "research" && report ? [
@@ -173,9 +194,9 @@ function App({ user, onSignOut }: { user: SessionUser; onSignOut: (next?: "signi
       ],
     },
     {
-      label: "IPO Centre",
+      id: "ipo", label: "IPO Centre",
       items: [
-        { id: "ipos", label: "Mainboard IPOs", icon: <Rocket size={18} />, active: appView.kind === "ipo-list" || appView.kind === "ipo-detail", onSelect: () => go({ kind: "ipo-list" }) },
+        { id: "ipos", label: "IPOs", icon: <Rocket size={18} />, active: appView.kind.startsWith("ipo"), onSelect: () => go({ kind: "ipo-list" }) },
       ],
     },
   ];
@@ -185,25 +206,41 @@ function App({ user, onSignOut }: { user: SessionUser; onSignOut: (next?: "signi
     <Sidebar sections={navSections} collapsed={collapsed} onToggle={toggleSidebar} mobileOpen={sidebarOpen} onCloseMobile={closeSidebar}
       user={user} status={health?.demo_mode ? { tone: "amber", label: "Offline snapshot" } : { tone: "teal", label: "Live data" }} />
     <main className="main" id="main-content" tabIndex={-1}>
-      <header className="topbar"><button type="button" className="mobile-menu" aria-label="Open navigation" onClick={() => setSidebarOpen(true)}><Menu size={19} /></button><div className="breadcrumb"><span>{appView.kind === "industry" ? "Industries" : appView.kind.startsWith("ipo") ? "IPO Centre" : "Research"}</span><ChevronRight size={14} /><strong>{appView.kind === "industry" ? (industries.find((i) => i.id === appView.id)?.name ?? "Industry") : appView.kind === "ipo-list" ? "Mainboard IPOs" : appView.kind === "ipo-detail" ? "IPO report" : "Company research"}</strong></div><div className="topbar-meta"><span><StatusDot tone={health?.demo_mode ? "amber" : "teal"} /> {health?.demo_mode ? "Offline snapshot" : "Live data"}</span><UserMenu user={user} onSignOut={onSignOut} /></div></header>
+      <header className="topbar"><button type="button" className="mobile-menu" aria-label="Open navigation" onClick={() => setSidebarOpen(true)}><Menu size={19} /></button><div className="breadcrumb"><span>{appView.kind === "industry" ? "NSE industries" : appView.kind === "companies" ? "Companies" : appView.kind.startsWith("ipo") ? "IPO Centre" : "Research"}</span><ChevronRight size={14} /><strong>{appView.kind === "industry" ? (industries.find((i) => i.id === appView.id)?.name ?? "Industry") : appView.kind === "companies" ? "Every listed company" : appView.kind === "ipo-list" ? "IPOs" : appView.kind === "ipo-detail" ? "IPO report" : appView.kind === "ipo-nse" ? appView.symbol : "Company research"}</strong></div><div className="topbar-meta"><span><StatusDot tone={health?.demo_mode ? "amber" : "teal"} /> {health?.demo_mode ? "Offline snapshot" : "Live data"}</span><UserMenu user={user} onSignOut={onSignOut} /></div></header>
       <div className="content-shell">
-        {appView.kind === "industry" && <IndustryView key={appView.id} industryId={appView.id} onDeepDive={openDeepDive} />}
-        {appView.kind === "ipo-list" && <IpoListView onOpen={(id) => go({ kind: "ipo-detail", id })} />}
+        {appView.kind === "industry" && <IndustryView key={appView.id + (appView.select ?? "")} industryId={appView.id} initialSelected={appView.select ?? null} onDeepDive={openDeepDive} />}
+        {appView.kind === "companies" && <DirectoryView onDeepDive={openDeepDive} onOpenSector={(id, symbol) => go({ kind: "industry", id, select: symbol })} />}
+        {appView.kind === "ipo-list" && <IpoListView onOpenNse={(symbol) => go({ kind: "ipo-nse", symbol })} />}
+        {appView.kind === "ipo-nse" && <NseIpoView key={appView.symbol} symbol={appView.symbol} onBack={() => go({ kind: "ipo-list" })} onOpenReport={(id) => go({ kind: "ipo-detail", id })} />}
         {appView.kind === "ipo-detail" && <IpoDetailView key={appView.id} ipoId={appView.id} onBack={() => go({ kind: "ipo-list" })} />}
         {appView.kind === "research" && <div className="view-anim">
-          <section className="hero"><div><div className="hero-kicker"><ScanSearch size={13} /> Research report</div><h1>Company research</h1><p>Ask about a company. Answers come from stored filings when VeriFi holds them; otherwise a full report is built from live sources, with each claim checked against the passage it came from.</p></div><div className="hero-note"><ShieldCheck size={15} /><span>A full report takes 3–5 minutes. The same question asked again is answered instantly.</span></div></section>
+          <section className="hero"><div><div className="hero-kicker"><ScanSearch size={13} /> Research report</div><h1>Company research</h1><p>Ask about any NSE-listed company. Figures come straight from its stored filings in under a second, and news, risks and outlook are summarised from the web in seconds. A fully verified report, with every claim checked against its source, is one click away.</p></div><div className="hero-note"><ShieldCheck size={15} /><span>Answers are instant. Only the optional verified report takes a few minutes; asking the same question again is instant.</span></div></section>
           <section className="query-panel"><div className="query-label"><Search size={15} /><label htmlFor="research-query">Company or research query</label><kbd>ENTER</kbd></div><div className="query-row"><input id="research-query" value={query} onChange={(event) => setQuery(event.target.value)} onKeyDown={(event) => event.key === "Enter" && runResearch()} placeholder="e.g. Analyze Infosys revenue and risks" disabled={loading} /><Button variant="primary" onClick={() => runResearch()} disabled={loading}>{loading ? <><LoaderCircle size={15} className="spin" /> Running</> : <><Send size={15} /> Run research</>}</Button></div><div className="example-chips">{examples.map((example) => <button type="button" key={example} onClick={() => runResearch(example)} disabled={loading}>{example}</button>)}</div>{health && <div className={`mode-banner ${health.demo_mode ? "demo" : "live"}`}><StatusDot tone={health.demo_mode ? "amber" : "teal"} /><span>{health.demo_mode ? "Offline mode: sample sources, each labelled as sample data." : "Live: exchange filings, financial data and web sources."}</span></div>}</section>
           {notice && <div className="notice-strip"><Database size={15} /><span>{notice}</span></div>}
           {phase === "answering" && <div className="notice-strip"><LoaderCircle size={15} className="spin" /><span>Checking stored filings…</span></div>}
+          {unanswered && !loading && <Unanswered result={unanswered} onChoose={(name) => chooseCompany(unanswered.query, unanswered.phrase, name)} onRunResearch={() => runResearch(unanswered.query, { fullResearch: true })} />}
+          {dbAnswer && phase !== "answering" && <DatabaseAnswer answer={dbAnswer} researching={loading} onRunResearch={() => runResearch(dbAnswer.query, { fullResearch: true })} onOpenIndustry={() => go({ kind: "industry", id: dbAnswer.industry_id ?? industries.find((i) => i.auto)?.id ?? "nse-information-technology" })} />}
           {phase === "researching" && <Pipeline run={run} running />}
-          {dbAnswer && !loading && <DatabaseAnswer answer={dbAnswer} onRunResearch={() => runResearch(dbAnswer.query, { fullResearch: true })} onOpenIndustry={() => go({ kind: "industry", id: industries[0]?.id ?? "information-technology" })} />}
           {error && <div className="error-panel"><AlertTriangle size={18} /><div><strong>Research could not be completed</strong><span>{error}</span></div><button type="button" onClick={() => setError("")} aria-label="Dismiss error"><X size={16} /></button></div>}
           {run && report && <ResearchResults company={company} run={run} report={report} claims={claims} sources={sources} conflicts={conflicts} activeTab={activeTab} setActiveTab={setActiveTab} claimFilter={claimFilter} setClaimFilter={setClaimFilter} filteredClaims={filteredClaims} />}
-          {!run && !loading && !error && !dbAnswer && <Pipeline />}
+          {!run && !loading && !error && !dbAnswer && !unanswered && <Pipeline />}
         </div>}
       </div>
     </main>
   </div>;
+}
+
+function Unanswered({ result, onChoose, onRunResearch }: { result: NotAnswered & { query: string }; onChoose: (name: string) => void; onRunResearch: () => void }) {
+  const title = result.kind === "ambiguous" ? `Which “${result.phrase}” do you mean?`
+    : result.kind === "no_data" ? "No readable results on file" : "No NSE-listed company recognised";
+  return <section className="ask-panel" aria-live="polite">
+    <div className="ask-head"><CircleHelp size={18} /><div><strong>{title}</strong><span>{result.kind === "ambiguous" ? "Several listed companies share this name. Pick one for an instant answer." : result.reason}</span></div></div>
+    {result.options.length > 0 && <div className="ask-options">{result.options.map((o) => <button type="button" key={o.symbol} onClick={() => onChoose(o.name)}><strong>{o.name}</strong><em>{o.symbol}</em></button>)}</div>}
+    {result.kind !== "ambiguous" && <div className="ask-research">
+      <span>{result.kind === "no_company" ? "Check the spelling or use the company's NSE symbol (e.g. TCS, HDFCBANK) for an instant answer. For a company that isn't listed on NSE, a web research report takes a few minutes." : "A web research report can still look for published results; it takes a few minutes."}</span>
+      <Button onClick={onRunResearch}><ScanSearch size={15} /> Run web research</Button>
+    </div>}
+  </section>;
 }
 
 function ResearchResults({ company, run, report, claims, sources, conflicts, activeTab, setActiveTab, claimFilter, setClaimFilter, filteredClaims }: { company: string; run: ResearchRun; report: Report; claims: Claim[]; sources: Source[]; conflicts: Conflict[]; activeTab: Tab; setActiveTab: (tab: Tab) => void; claimFilter: ClaimFilter; setClaimFilter: (filter: ClaimFilter) => void; filteredClaims: Claim[] }) {

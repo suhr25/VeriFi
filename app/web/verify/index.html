@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071a20" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235fe0d0'/%3E%3Cstop offset='1' stop-color='%23119486'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='1' y='1' width='30' height='30' rx='9' fill='url(%23g)'/%3E%3Crect x='7.5' y='17' width='3.2' height='7.5' rx='1.6' fill='%230b2a2e' opacity='.55'/%3E%3Crect x='12.6' y='13' width='3.2' height='11.5' rx='1.6' fill='%230b2a2e' opacity='.7'/%3E%3Cpath d='M17.5 17.5l3 3.2 5.8-8.4' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/verify-assets/verify.css?v=4" />
+  <title>Verify with VeriFi</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="VeriFi home">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fe0d0"/><stop offset="1" stop-color="#119486"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="url(#vg)"/><rect x="7.5" y="17" width="3.2" height="7.5" rx="1.6" fill="#0b2a2e" opacity=".55"/><rect x="12.6" y="13" width="3.2" height="11.5" rx="1.6" fill="#0b2a2e" opacity=".7"/><path d="M17.5 17.5l3 3.2 5.8-8.4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><strong>Veri<span>Fi</span></strong><small>Verify a claim</small></span>
+    </a>
+    <span class="spacer"></span>
+    <span class="who" id="who" aria-live="polite"></span>
+    <a class="back" href="/">← Research workspace</a>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="kicker">Verify with VeriFi</div>
+      <h1>Check a financial claim against the filing</h1>
+      <p>Paste a claim about any NSE-listed company's revenue, net profit or EPS. VeriFi reads it, asks about anything ambiguous, and checks it against the company's own NSE filing - showing the formula, the inputs and the exact filing rows.</p>
+    </section>
+
+    <div id="session"></div>
+
+    <nav class="tabs" role="tablist" aria-label="Verify tools">
+      <button role="tab" id="tab-claim" aria-controls="panel-claim" aria-selected="true">Verify a claim</button>
+      <button role="tab" id="tab-sheet" aria-controls="panel-sheet" aria-selected="false" tabindex="-1">Audit a spreadsheet</button>
+      <button role="tab" id="tab-growth" aria-controls="panel-growth" aria-selected="false" tabindex="-1">Growth breakdown</button>
+      <button role="tab" id="tab-ipo" aria-controls="panel-ipo" aria-selected="false" tabindex="-1">IPO proceeds</button>
+    </nav>
+
+    <!-- P0: claim check -->
+    <section role="tabpanel" id="panel-claim" aria-labelledby="tab-claim">
+      <div class="grid">
+        <div>
+          <form class="card" id="claim-form" autocomplete="off">
+            <h2>Claim</h2>
+            <div id="ext-banner"></div>
+            <label for="claim-text">Claim text</label>
+            <textarea id="claim-text" maxlength="1000" required placeholder="e.g. Infosys's net profit grew 12% year on year in Q1 FY27"></textarea>
+            <label for="claim-url">Where did you read it? <span class="muted">(optional - attribution only, not used as evidence)</span></label>
+            <input id="claim-url" type="url" maxlength="2000" placeholder="https://" />
+            <div class="actions">
+              <button class="btn primary" type="submit" id="check-btn">Check claim</button>
+              <button class="btn" type="button" id="demo-btn">Load the worked example</button>
+            </div>
+            <p class="meta">Checking doesn't save your claim. Nothing is shared unless you publish a receipt.</p>
+            <div id="demo-box"></div>
+          </form>
+
+          <div class="card" id="fields-card" hidden>
+            <h2>What VeriFi read</h2>
+            <p class="small muted">Fix anything VeriFi got wrong, then re-check.</p>
+            <div id="fields"></div>
+            <div class="actions"><button class="btn primary" type="button" id="recheck-btn">Re-check with these fields</button></div>
+          </div>
+        </div>
+
+        <div aria-live="polite" id="result-area">
+          <div class="card empty">Results appear here: a verdict, the calculation, and the filing rows behind it.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- P1: spreadsheet audit -->
+    <section role="tabpanel" id="panel-sheet" aria-labelledby="tab-sheet" hidden>
+      <div class="card">
+        <h2>Audit my spreadsheet</h2>
+        <p class="small muted">Fill in VeriFi's template with revenue, net profit or EPS figures for NIFTY IT companies. VeriFi checks every row against the filings and flags wrong values, missing evidence and ambiguous rows. The file is read in memory and not stored; formulas are never evaluated and macros never run.</p>
+        <div class="actions">
+          <a class="btn" href="/api/verify/sheet/template">Download the template (.xlsx)</a>
+        </div>
+        <label for="sheet-file">Completed workbook (.xlsx, up to 2 MB)</label>
+        <input id="sheet-file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
+        <div class="actions">
+          <button class="btn primary" id="sheet-audit" type="button">Audit rows</button>
+          <button class="btn" id="sheet-export" type="button" disabled>Download annotated copy</button>
+        </div>
+      </div>
+      <div id="sheet-result" aria-live="polite"></div>
+    </section>
+
+    <!-- P2: growth breakdown -->
+    <section role="tabpanel" id="panel-growth" aria-labelledby="tab-growth" hidden>
+      <form class="card g-controls" id="g-form" autocomplete="off">
+        <div class="g-head">
+          <div>
+            <h2>Growth breakdown</h2>
+            <p class="small muted">See which business segments drove a company's revenue change, measured in percentage points of growth, from the segment rows in its NSE filings.</p>
+          </div>
+        </div>
+        <div class="g-fields">
+          <div class="g-company">
+            <label for="g-company">Company</label>
+            <div class="g-search">
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <input id="g-company" type="text" list="g-companies" placeholder="Search by name or NSE symbol" spellcheck="false" />
+              <datalist id="g-companies"></datalist>
+            </div>
+            <div class="meta" id="g-company-hint" aria-live="polite"></div>
+          </div>
+          <div><label for="g-period">Quarter</label><select id="g-period"></select></div>
+          <div>
+            <span class="label-like" id="g-basis-label">Compared with</span>
+            <div class="seg" role="radiogroup" aria-labelledby="g-basis-label" id="g-basis">
+              <button type="button" role="radio" aria-checked="true" data-v="yoy">Last year <em>YoY</em></button>
+              <button type="button" role="radio" aria-checked="false" data-v="qoq">Last quarter <em>QoQ</em></button>
+            </div>
+          </div>
+          <div class="g-go"><button class="btn primary" type="submit" id="g-run">Break down</button></div>
+        </div>
+        <div class="g-quick" id="g-quick"></div>
+      </form>
+      <div id="growth-result" aria-live="polite"></div>
+    </section>
+
+    <!-- P2: IPO proceeds -->
+    <section role="tabpanel" id="panel-ipo" aria-labelledby="tab-ipo" hidden>
+      <div class="card">
+        <h2>IPO proceeds tracker</h2>
+        <p class="small muted">Planned uses of IPO money next to what the company later disclosed it spent. Amounts appear only where a stored document supports them.</p>
+        <div class="row"><div><label for="ipo-select">IPO</label><select id="ipo-select"></select></div><div><button class="btn primary" type="button" id="ipo-run">Show</button></div></div>
+      </div>
+      <div id="ipo-result" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <dialog id="publish-dialog" aria-labelledby="publish-title">
+    <form method="dialog" id="publish-form">
+      <h2 id="publish-title">Publish a verification receipt</h2>
+      <p class="small">A receipt is a public page anyone with the link can open. It will show:</p>
+      <ul class="small">
+        <li>the claim text exactly as entered,</li>
+        <li>the verdict, explanation and calculation,</li>
+        <li>links to the filings and any quoted filing rows.</li>
+      </ul>
+      <p class="small muted">It won't show your name or email. Once published, its content can't be edited; you can withdraw it later if you're signed in.</p>
+      <label class="check-line"><input type="checkbox" id="pub-url" /> <span>Also include the source URL I entered (attribution)</span></label>
+      <label class="check-line"><input type="checkbox" id="pub-confirm" /> <span>I understand this claim and result will be public.</span></label>
+      <div id="publish-out"></div>
+      <div class="actions">
+        <button class="btn primary" type="button" id="pub-go" disabled>Publish</button>
+        <button class="btn" value="cancel">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/verify-assets/verify.js?v=4" defer></script>
+  <script src="/chat-assets/chat.js" defer></script>
+  <datalist id="listed-companies"></datalist>
+</body>
+</html>

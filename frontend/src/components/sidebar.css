@@ -94,3 +94,16 @@
 .sb-item { height: 32px; font-size: 12.5px; }
 .sb-item.active::before { top: 8px; bottom: 8px; }
 .sb-nav { gap: var(--s-5); }
+
+/* Dropdowns: collapsible section headings and the NSE industries group. */
+.sb-label-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; background: transparent; text-align: left; border-radius: 6px; cursor: pointer; }
+.sb-label-toggle:hover { color: #9fb7b3; }
+.sb-label-toggle:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(63, 214, 196, .45); }
+.sb-chevron { flex: 0 0 auto; color: #6f8e89; transform: rotate(-90deg); transition: transform 200ms var(--ease), opacity 180ms ease; }
+.sb-chevron.open { transform: none; }
+.sb.collapsed .sb-chevron { opacity: 0; }
+.sb-group { display: flex; flex-direction: column; gap: 2px; }
+.sb-group-items { display: flex; flex-direction: column; gap: 2px; margin-left: 10px; padding-left: 2px; border-left: 1px solid var(--sb-line); animation: sb-drop 200ms var(--ease); }
+@keyframes sb-drop { from { opacity: 0; transform: translateY(-4px); } }
+.sb.collapsed .sb-group-items { display: none; }
+@media (max-width: 820px) { .sb.collapsed .sb-group-items { display: flex; } .sb.collapsed .sb-chevron { opacity: 1; } }

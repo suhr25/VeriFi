@@ -10,8 +10,9 @@ from app.answer.intent import Intent, PeriodRequest
 from app.datastore import store, sync
 from app.industry import analytics
 from app.industry.nse import Filing
-from app.industry.universe import industry_for_company
-from app.schemas.answer import ComparisonRow, DatabaseAnswer, NotAnswered, PeriodFigures
+from app.industry.companies import profile_for
+from app.industry.universe import find_universe_company, industry_for_company, nse_industry_for_company
+from app.schemas.answer import CompanyOption, ComparisonRow, DatabaseAnswer, NotAnswered, PeriodFigures
 from app.schemas.industry import CompanyMetrics
 from app.storage.models import CompanyORM
 
@@ -23,8 +24,27 @@ ROWS: dict[str, tuple[str, str, bool | None]] = {
     "operating_margin": ("Operating margin", "pct", True),
     "profit_margin": ("Net margin", "pct", True),
     "eps_ttm": ("EPS (last 12 months, diluted)", "rupees", None),
-    "revenue_share": ("Share of IT industry revenue", "pct", None),
+    "revenue_share": ("Share of industry revenue", "pct", None),
 }
+
+
+def _row_labels(industry, profile: str | None = None) -> dict[str, tuple[str, str, bool | None]]:
+    """ROWS in the companies' own terms (total income for banks, and so on).
+    `industry` is their shared sector, if any; `profile` their shared metric set."""
+    profile = profile or (industry.profile if industry else None)
+    if profile is None or (industry is None and profile == "general"):
+        return ROWS
+    rev = analytics.REVENUE_LABEL.get(profile, "revenue")
+    op = analytics.OPERATING_LABEL.get(profile, "operating margin")
+    rows = dict(ROWS)
+    rows["revenue_ttm"] = (f"{rev[0].upper()}{rev[1:]} (last 12 months)", "inr", None)
+    rows["revenue_growth_yoy"] = (f"{rev[0].upper()}{rev[1:]} growth (YoY, latest quarter)", "pct_signed", True)
+    rows["operating_margin"] = (op[0].upper() + op[1:], "pct", True)
+    if industry is not None:
+        rows["revenue_share"] = (f"Share of {industry.universe} {rev}", "pct", None)
+    if profile == "insurer":
+        rows.pop("operating_margin")
+    return rows
 
 
 def _indian_group(n: int) -> str:
@@ -75,10 +95,13 @@ def _period_figures(filings: list[Filing], req: PeriodRequest, coverage: str) ->
                          message=f"{req.label} isn't in the database. Stored results cover {coverage}.")
 
 
-def _rows(companies: list[CompanyMetrics], metrics: list[str]) -> list[ComparisonRow]:
+def _rows(companies: list[CompanyMetrics], metrics: list[str], labels: dict | None = None) -> list[ComparisonRow]:
     rows = []
+    labels = labels or ROWS
     for key in metrics:
-        label, kind, better = ROWS[key]
+        if key not in labels:
+            continue
+        label, kind, better = labels[key]
         values = {c.nse: getattr(c, key) for c in companies}
         present = {k: v for k, v in values.items() if v is not None}
         leader = None
@@ -161,26 +184,52 @@ def _verification_line(cs: list[CompanyMetrics]) -> str:
     return f"{who} figures pass every consistency check against their own filings."
 
 
+TIER_RANK = {"Large cap": 0, "Mid cap": 1, "Small cap": 2, "Micro cap": 3}
+
+
+def _size_rank(symbol: str) -> int:
+    """Larger companies first when a name fits several (Reliance Industries
+    before Reliance Communications)."""
+    ref = find_universe_company(symbol)
+    return TIER_RANK.get(ref.tier, 4) if ref else 5
+
+
 def answer(db: Session, intent: Intent) -> DatabaseAnswer | NotAnswered:
     started = time.perf_counter()
     if not intent.companies:
-        return NotAnswered(reason="No company that VeriFi holds was mentioned.")
+        if intent.ambiguous:
+            phrase, options = intent.ambiguous[0]
+            options = sorted(options, key=lambda o: _size_rank(o[0]))
+            names = ", ".join(f"{name} ({sym})" for sym, name in options[:6])
+            return NotAnswered(reason=f'"{phrase}" could be several NSE-listed companies: {names}. Name the one you mean.',
+                               kind="ambiguous", phrase=phrase,
+                               options=[CompanyOption(symbol=sym, name=name) for sym, name in options[:8]])
+        return NotAnswered(reason="No NSE-listed company was named.")
 
-    missing, _ = sync.freshness(intent.companies)
-    warnings = sync.refresh(missing, None) if missing else []
+    warnings = []
+    # Any NSE-listed company: fetched the first time it's asked about. Sector
+    # companies are kept fresh by their dashboards; others refresh when stale.
+    missing, stale = sync.freshness(intent.companies)
+    todo = missing + [r for r in stale if find_universe_company(r.nse) is None or industry_for_company(r.nse).auto]
+    for ref in todo:  # keep each newly fetched company filed under its own sector
+        home = industry_for_company(ref.nse)
+        warnings += sync.refresh([ref], home.id if home else None)
 
     ids = [store.company_id_for(r.nse) for r in intent.companies]
     industry = industry_for_company(intent.companies[0].nse)
     peer_refs = [r for r in (industry.companies if industry else []) if r.nse not in {c.nse for c in intent.companies}]
     all_refs = [*intent.companies, *peer_refs]
     filings = store.load_filings_many(db, [store.company_id_for(r.nse) for r in all_refs], limit=12)
-    metrics = {r.nse: analytics.build_company_metrics(r, filings[store.company_id_for(r.nse)]) for r in all_refs}
+    metrics = {}
+    for r in all_refs:
+        fs = filings[store.company_id_for(r.nse)]
+        metrics[r.nse] = analytics.build_company_metrics(r, fs, profile_for(r, fs))
     analytics.compute_revenue_share([m for m in metrics.values() if m.available])
 
     companies = [metrics[r.nse] for r in intent.companies]
     peers = [c for c in companies if c.available]
     if not peers:
-        return NotAnswered(reason="No stored results for these companies yet.")
+        return NotAnswered(reason="No stored results for these companies yet.", kind="no_data")
 
     ends = sorted({f.period_end for cid in ids for f in filings[cid]})
     coverage = f"quarters ended {_d(ends[0])} to {_d(ends[-1])}" if ends else "no quarters yet"
@@ -211,7 +260,10 @@ def answer(db: Session, intent: Intent) -> DatabaseAnswer | NotAnswered:
         focus_metrics=intent.metrics,
         period_label=intent.period.label if intent.period else None,
         period_figures=period_figures,
-        comparison=_rows(companies, list(ROWS)),
+        industry_id=(nse_industry_for_company(intent.companies[0].nse) or industry).id if industry else None,
+        comparison=_rows(companies, list(ROWS), _row_labels(
+            industry if all(industry_for_company(r.nse) is industry for r in intent.companies) else None,
+            profiles.pop() if len(profiles := {metrics[r.nse].profile for r in intent.companies}) == 1 else None)),
         summary=summary,
         coverage=coverage,
         wants_qualitative=intent.wants_qualitative,

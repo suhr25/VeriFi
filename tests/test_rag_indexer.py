@@ -66,3 +66,23 @@ def test_rag_failure_falls_back_to_prefix_truncation(monkeypatch):
     monkeypatch.setattr(indexer_module, "_rag_select", _boom)
     result = retrieve_relevant_text(_LONG_DOCUMENT, "risk", max_chars=200)
     assert result == _LONG_DOCUMENT[:200]
+
+
+def test_passages_are_picked_by_keyword_while_the_model_loads(monkeypatch):
+    import app.rag.indexer as indexer_module
+
+    started = []
+    monkeypatch.setattr(indexer_module, "_embeddings", None)
+    monkeypatch.setattr(indexer_module, "_warm_in_background", lambda: started.append(True))
+    monkeypatch.setattr(indexer_module, "_get_or_build_store", lambda *_: pytest.fail("must not wait for the embedding model"))
+    result = retrieve_relevant_text(_LONG_DOCUMENT, "cybersecurity risk supply chain", max_chars=900)
+    assert "cybersecurity risk" in result and started
+
+
+def test_semantic_ranking_is_used_once_the_model_is_loaded():
+    import app.rag.indexer as indexer_module
+
+    indexer_module.warm_up()
+    assert indexer_module.embeddings_ready()
+    result = retrieve_relevant_text(_LONG_DOCUMENT, "threats from hackers", max_chars=900)
+    assert "cybersecurity" in result

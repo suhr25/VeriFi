@@ -24,8 +24,32 @@ AGGREGATED_METRICS: dict[str, bool | None] = {
     "operating_margin": True,
     "profit_margin": True,
     "eps_ttm": None,
+    "net_interest_income_ttm": None,
+    "cost_to_income": False,
+    "gross_npa_pct": False,
+    "net_npa_pct": False,
+    "solvency_ratio": True,
+    "expense_ratio": False,
 }
-WEIGHTED_METRICS = {"revenue_growth_yoy", "earnings_growth_yoy", "operating_margin", "profit_margin"}
+WEIGHTED_METRICS = {"revenue_growth_yoy", "earnings_growth_yoy", "operating_margin", "profit_margin", "cost_to_income"}
+
+# What "operating margin" measures in each kind of sector.
+OPERATING_LABEL = {
+    "general": "operating margin",
+    "lender": "pre-tax margin",
+    "bank": "pre-provision operating margin",
+    "insurer": "operating margin",
+}
+REVENUE_LABEL = {"general": "revenue", "lender": "revenue", "bank": "total income", "insurer": "net premium income"}
+
+
+def _operating_profit(f: Filing, profile: str) -> float | None:
+    if profile == "lender":
+        # Interest is an NBFC's cost of goods, so it is not added back.
+        return f.profit_before_exceptional_and_tax if f.profit_before_exceptional_and_tax is not None else f.profit_before_tax
+    if profile == "insurer":
+        return None  # no comparable operating line in the insurance format
+    return f.operating_profit
 
 
 def num(value: Any) -> float | None:
@@ -81,8 +105,8 @@ def _check(metric: str, label: str, reported: float | None, recomputed: float | 
     )
 
 
-def build_company_metrics(ref: IndustryCompanyRef, filings: list[Filing]) -> CompanyMetrics:
-    metrics = CompanyMetrics(name=ref.name, short_name=ref.short_name, symbol=ref.symbol, nse=ref.nse, tier=ref.tier)
+def build_company_metrics(ref: IndustryCompanyRef, filings: list[Filing], profile: str = "general") -> CompanyMetrics:
+    metrics = CompanyMetrics(name=ref.name, short_name=ref.short_name, symbol=ref.symbol, nse=ref.nse, tier=ref.tier, profile=profile)
     if not filings:
         metrics.available = False
         metrics.error = "No reported results stored for this company yet."
@@ -93,7 +117,7 @@ def build_company_metrics(ref: IndustryCompanyRef, filings: list[Filing]) -> Com
     metrics.shares_outstanding = latest.shares
     metrics.quarters = [
         QuarterPoint(
-            period_end=f.period_end, revenue=f.revenue, net_income=f.net_income, operating_profit=f.operating_profit,
+            period_end=f.period_end, revenue=f.revenue, net_income=f.net_income, operating_profit=_operating_profit(f, profile),
             eps_diluted=f.eps_diluted, filed_at=f.filed_at, audited=f.audited, filing_url=f.url, notes=f.notes,
         )
         for f in reversed(filings)
@@ -103,12 +127,24 @@ def build_company_metrics(ref: IndustryCompanyRef, filings: list[Filing]) -> Com
     if ttm:
         metrics.revenue_ttm = _sum([f.revenue for f in ttm])
         metrics.net_income_ttm = _sum([f.net_income for f in ttm])
-        op = _sum([f.operating_profit for f in ttm])
+        op = _sum([_operating_profit(f, profile) for f in ttm])
         if op is not None and metrics.revenue_ttm:
             metrics.operating_margin = op / metrics.revenue_ttm
         if metrics.net_income_ttm is not None and metrics.revenue_ttm:
             metrics.profit_margin = metrics.net_income_ttm / metrics.revenue_ttm
         metrics.eps_ttm = _sum([f.eps_diluted for f in ttm])
+        metrics.net_interest_income_ttm = _sum([f.net_interest_income for f in ttm])
+        expended = _sum([f.interest_expended for f in ttm])
+        ppop = _sum([f.operating_profit_reported for f in ttm])
+        if metrics.revenue_ttm and expended is not None and ppop is not None:
+            net_revenue = metrics.revenue_ttm - expended  # NII + other income
+            if net_revenue > 0:
+                metrics.cost_to_income = (net_revenue - ppop) / net_revenue
+    # Point-in-time ratios: the latest quarter that reports them.
+    metrics.gross_npa_pct = next((f.gross_npa_pct for f in filings if f.gross_npa_pct is not None), None)
+    metrics.net_npa_pct = next((f.net_npa_pct for f in filings if f.net_npa_pct is not None), None)
+    metrics.solvency_ratio = next((f.solvency_ratio for f in filings if f.solvency_ratio is not None), None)
+    metrics.expense_ratio = latest.expense_ratio
 
     prior = _year_earlier(filings, latest.period_end)
     if prior:
@@ -140,8 +176,35 @@ def build_company_metrics(ref: IndustryCompanyRef, filings: list[Filing]) -> Com
                implied_shares, nearest, 3.0,
                "Net profit ÷ reported basic EPS gives a share count consistent with the shares in issue during the quarter (within {diff}%).",
                "Net profit ÷ reported basic EPS implies a share count {diff}% away from the shares in issue - usually treasury shares held by an employee trust.",
-               "The filing doesn't report enough to recompute EPS."),
+               "The filing doesn't report enough to recompute EPS."
+               + (" Insurers' results don't state the face value of their shares." if latest.format == "insurer" else "")),
     ]
+    if latest.format == "bank":
+        parts = (latest.interest_earned + latest.other_income
+                 if latest.interest_earned is not None and latest.other_income is not None else None)
+        pre_tax = (latest.operating_profit_reported - latest.provisions + (latest.exceptional_items or 0.0)
+                   if latest.operating_profit_reported is not None and latest.provisions is not None else None)
+        q = latest.period_end
+        checks += [
+            _check("bank_income", "Total income = interest earned + other income",
+                   latest.revenue, parts, 0.5,
+                   f"For the quarter ending {q}, interest earned plus other income equals the reported total income (within {{diff}}%).",
+                   f"For the quarter ending {q}, interest earned plus other income differs from the reported total income by {{diff}}%.",
+                   "The filing doesn't report the components of total income."),
+            _check("bank_pbt", "Profit before tax = operating profit - provisions + exceptional items",
+                   latest.profit_before_tax, pre_tax, 0.5,
+                   f"For the quarter ending {q}, operating profit before provisions, less provisions, plus exceptional items, equals the reported profit before tax (within {{diff}}%).",
+                   f"For the quarter ending {q}, operating profit before provisions, less provisions, plus exceptional items, differs from the reported profit before tax by {{diff}}%.",
+                   "The filing doesn't report operating profit, provisions and profit before tax together."),
+        ]
+    standalone = [f.period_end for f in filings if not f.consolidated]
+    if standalone:
+        checks.append(CrossCheck(
+            metric="basis", label="Standalone results", tolerance_pct=0, status="unavailable", informational=True,
+            detail=("This company files standalone results only (it has no subsidiaries to consolidate), so its "
+                    "standalone figures are used." if len(standalone) == len(filings) else
+                    f"Standalone results are used for the quarters ending {', '.join(standalone)}, which have no consolidated filing."),
+        ))
     for f in filings:
         for note in f.notes:
             checks.append(CrossCheck(
@@ -202,21 +265,56 @@ def _pct(v: float | None, digits: int = 1) -> str:
     return "n/a" if v is None else f"{v * 100:.{digits}f}%"
 
 
+MAJOR_MIN, MAJOR_SHARE, SMALL_GROUP = 10, 0.8, 12
+
+
+def _major(companies: list[CompanyMetrics]) -> list[CompanyMetrics]:
+    """The largest companies that together earn 80% of the group's revenue
+    (at least ten); the whole group when it's small."""
+    if len(companies) <= SMALL_GROUP:
+        return companies
+    ranked = sorted((c for c in companies if c.revenue_ttm), key=lambda c: c.revenue_ttm, reverse=True)
+    total = sum(c.revenue_ttm for c in ranked) or 1
+    out, running = [], 0.0
+    for c in ranked:
+        if len(out) >= MAJOR_MIN and running / total >= MAJOR_SHARE:
+            break
+        out.append(c)
+        running += c.revenue_ttm
+    return out or companies
+
+
+def _names(names: list[str], limit: int = 6) -> str:
+    return ", ".join(names) if len(names) <= limit else ", ".join(names[:limit]) + f" and {len(names) - limit} more"
+
+
 def build_insights(
     companies: list[CompanyMetrics],
     aggregates: dict[str, MetricAggregate],
     concentration: Concentration,
+    profile: str = "general",
 ) -> list[Insight]:
     by_short = {c.short_name: c for c in companies}
     out: list[Insight] = []
+    rev = REVENUE_LABEL.get(profile, "revenue")
+    op_label = OPERATING_LABEL.get(profile, "operating margin")
+
+    # In a big sector the extremes are tiny companies off a small base (a
+    # micro-cap tripling revenue), so leaders are named among the companies
+    # that earn most of the sector's revenue.
+    major = _major(companies)
+    among = f"Among the {len(major)} largest companies, " if len(major) < len(companies) else ""
+    if among:
+        aggregates = {**aggregates, **compute_aggregates(major)}
+        by_short = {c.short_name: c for c in companies}
 
     if concentration.total_revenue:
         n = sum(1 for c in companies if c.revenue_ttm)
         out.append(Insight(
             kind="concentration",
-            title=f"{concentration.largest} earns {_pct(concentration.largest_share, 0)} of the industry's revenue",
-            detail=(f"The three largest companies account for {_pct(concentration.top3_share, 0)} of combined revenue. "
-                    f"Revenue is spread as if across {concentration.effective_companies:.1f} equal-sized companies, not {n}."),
+            title=f"{concentration.largest} earns {_pct(concentration.largest_share, 0)} of the industry's {rev}",
+            detail=(f"The three largest companies account for {_pct(concentration.top3_share, 0)} of combined {rev}. "
+                    f"It is spread as if across {concentration.effective_companies:.1f} equal-sized companies, not {n}."),
         ))
 
     growth = aggregates.get("revenue_growth_yoy")
@@ -225,8 +323,9 @@ def build_insights(
         out.append(Insight(
             kind="growth",
             title=f"{lead.short_name} is growing fastest at {_pct(lead.revenue_growth_yoy)} YoY",
-            detail=(f"Median revenue growth across the group is {_pct(growth.median)}; "
-                    f"{lag.short_name} is slowest at {_pct(lag.revenue_growth_yoy)}."),
+            detail=((f"{among}median {rev} growth is {_pct(growth.median)}; " if among
+                     else f"Median {rev} growth across the group is {_pct(growth.median)}; ")
+                    + f"{lag.short_name} is slowest at {_pct(lag.revenue_growth_yoy)}."),
         ))
 
     margin = aggregates.get("operating_margin")
@@ -234,8 +333,8 @@ def build_insights(
         lead = by_short[margin.leader]
         out.append(Insight(
             kind="profitability",
-            title=f"{lead.short_name} has the widest operating margin ({_pct(lead.operating_margin)})",
-            detail=(f"Industry median is {_pct(margin.median)}"
+            title=f"{lead.short_name} has the widest {op_label} ({_pct(lead.operating_margin)})",
+            detail=((f"{among}the median is {_pct(margin.median)}" if among else f"Industry median is {_pct(margin.median)}")
                     + (f", or {_pct(margin.weighted_mean)} for the industry as a whole." if margin.weighted_mean is not None else ".")),
         ))
 
@@ -244,10 +343,10 @@ def build_insights(
         ahead = [c.short_name for c in both if c.earnings_growth_yoy > c.revenue_growth_yoy]
         out.append(Insight(
             kind="earnings",
-            title=f"Profit grew faster than revenue at {len(ahead)} of {len(both)} companies",
+            title=f"Profit grew faster than {rev} at {len(ahead)} of {len(both)} companies",
             detail=("Latest quarter vs. the same quarter a year earlier. "
-                    + (f"Profit outpaced revenue at {', '.join(ahead)} - margins widened." if ahead
-                       else "Nowhere did profit outpace revenue - margins narrowed across the group.")),
+                    + (f"Profit outpaced {rev} at {_names(ahead)} - margins widened." if ahead
+                       else f"Nowhere did profit outpace {rev} - margins narrowed across the group.")),
         ))
 
     net = aggregates.get("profit_margin")
@@ -255,17 +354,57 @@ def build_insights(
         lead, lag = by_short[net.leader], by_short[net.laggard]
         out.append(Insight(
             kind="profitability",
-            title=f"{lead.short_name} keeps {_pct(lead.profit_margin)} of revenue as net profit",
-            detail=f"The median net margin is {_pct(net.median)}; {lag.short_name} is lowest at {_pct(lag.profit_margin)}.",
+            title=f"{lead.short_name} keeps {_pct(lead.profit_margin)} of {rev} as net profit",
+            detail=(f"{among}the median net margin is {_pct(net.median)}" if among else f"The median net margin is {_pct(net.median)}")
+                   + f"; {lag.short_name} is lowest at {_pct(lag.profit_margin)}.",
         ))
+
+    out.extend(_sector_insights(major, aggregates, profile))
 
     verified = sum(1 for c in companies if c.verification_status == "verified")
     mismatched = [c.short_name for c in companies if c.verification_status == "mismatch"]
     out.append(Insight(
         kind="data",
         title=f"{verified} of {len(companies)} companies pass every consistency check",
-        detail=("Quarterly filings were reconciled with each annual report, and reported EPS with net profit and shares in issue. "
+        detail=("Quarterly filings were reconciled with each annual report, and reported EPS with net profit and shares in issue"
+                + ("; each bank's income and profit lines with their own components. " if profile == "bank" else ". ")
                 + (f"Review: {', '.join(mismatched)} - at least one figure disagrees beyond tolerance." if mismatched
                    else "No figure disagreed beyond tolerance.")),
     ))
+    return out
+
+
+def _sector_insights(companies: list[CompanyMetrics], aggregates: dict[str, MetricAggregate], profile: str) -> list[Insight]:
+    by_short = {c.short_name: c for c in companies}
+    out: list[Insight] = []
+    if profile == "bank":
+        cti = aggregates.get("cost_to_income")
+        if cti and cti.count >= 2:
+            lead, lag = by_short[cti.leader], by_short[cti.laggard]
+            out.append(Insight(
+                kind="profitability",
+                title=f"{lead.short_name} runs leanest: {_pct(lead.cost_to_income)} of net revenue goes on costs",
+                detail=(f"Cost-to-income (operating expenses / (net interest income + other income)) has a median of "
+                        f"{_pct(cti.median)}; {lag.short_name} is highest at {_pct(lag.cost_to_income)}."),
+            ))
+        npa = [c for c in companies if c.gross_npa_pct is not None]
+        if len(npa) >= 2:
+            best, worst = min(npa, key=lambda c: c.gross_npa_pct), max(npa, key=lambda c: c.gross_npa_pct)
+            out.append(Insight(
+                kind="quality",
+                title=f"{best.short_name} has the cleanest loan book: gross NPA {_pct(best.gross_npa_pct, 2)}",
+                detail=f"{worst.short_name} reports the highest gross NPA at {_pct(worst.gross_npa_pct, 2)}. "
+                       f"{len(companies) - len(npa)} of {len(companies)} banks don't state NPAs in their consolidated results.",
+            ))
+    if profile == "insurer":
+        sol = [c for c in companies if c.solvency_ratio is not None]
+        if len(sol) >= 2:
+            low = min(sol, key=lambda c: c.solvency_ratio)
+            high = max(sol, key=lambda c: c.solvency_ratio)
+            out.append(Insight(
+                kind="quality",
+                title=f"Every insurer reporting solvency is above the 1.5x regulatory minimum" if low.solvency_ratio >= 1.5
+                      else f"{low.short_name}'s solvency ratio ({low.solvency_ratio:.2f}x) is below the 1.5x regulatory minimum",
+                detail=f"Solvency ranges from {low.solvency_ratio:.2f}x ({low.short_name}) to {high.solvency_ratio:.2f}x ({high.short_name}).",
+            ))
     return out

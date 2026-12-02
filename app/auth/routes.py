@@ -132,7 +132,15 @@ async def google_login(request: Request):
     if not settings.google_oauth_available:
         raise HTTPException(status_code=404, detail="Google sign-in isn't configured.")
     redirect_uri = f"{settings.app_base_url}/api/auth/google/callback"
-    return await oauth.google.authorize_redirect(request, redirect_uri)
+    # This is a full-page navigation, so an unhandled exception would leave
+    # the user on a bare "Internal Server Error" page. Any failure (Google
+    # unreachable, metadata fetch error, a broken lazy import) goes back to
+    # the app with the same auth_error flag the callback uses.
+    try:
+        return await oauth.google.authorize_redirect(request, redirect_uri)
+    except Exception:  # noqa: BLE001
+        logger.exception("Google OAuth login redirect failed")
+        return RedirectResponse(f"{settings.post_login_url}/?auth_error=google")
 
 
 @auth_router.get("/google/callback")
@@ -142,6 +150,9 @@ async def google_callback(request: Request, db: Session = Depends(db_session)):
         token = await oauth.google.authorize_access_token(request)
     except OAuthError:
         logger.warning("Google OAuth callback failed")
+        return RedirectResponse(f"{settings.post_login_url}/?auth_error=google")
+    except Exception:  # noqa: BLE001
+        logger.exception("Google OAuth token exchange failed")
         return RedirectResponse(f"{settings.post_login_url}/?auth_error=google")
     userinfo = token.get("userinfo") or {}
     email = userinfo.get("email")
