@@ -114,6 +114,7 @@ def build_company_metrics(ref: IndustryCompanyRef, filings: list[Filing], profil
 
     latest = filings[0]
     metrics.latest_quarter = latest.period_end
+    metrics.basis = "Consolidated" if latest.consolidated else "Standalone"
     metrics.shares_outstanding = latest.shares
     metrics.quarters = [
         QuarterPoint(
@@ -125,6 +126,7 @@ def build_company_metrics(ref: IndustryCompanyRef, filings: list[Filing], profil
 
     ttm = trailing_four(filings)
     if ttm:
+        metrics.ttm_quarters = [f.period_end for f in ttm]
         metrics.revenue_ttm = _sum([f.revenue for f in ttm])
         metrics.net_income_ttm = _sum([f.net_income for f in ttm])
         op = _sum([_operating_profit(f, profile) for f in ttm])
@@ -148,6 +150,7 @@ def build_company_metrics(ref: IndustryCompanyRef, filings: list[Filing], profil
 
     prior = _year_earlier(filings, latest.period_end)
     if prior:
+        metrics.yoy_compared_with = prior.period_end
         metrics.revenue_growth_yoy = _growth(latest.revenue, prior.revenue)
         metrics.earnings_growth_yoy = _growth(latest.net_income, prior.net_income)
 

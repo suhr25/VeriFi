@@ -41,3 +41,41 @@ export function ago(iso: string, now = Date.now()): string {
   return new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 }
 
+
+// Reporting periods. Indian companies report on a fiscal year running April to
+// March, so the quarter ending 30 Sep 2026 is Q2 of FY27 (FY 2026-27).
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function ym(periodEnd: string): [number, number] {
+  const [y, m] = periodEnd.slice(0, 10).split("-").map(Number);
+  return [y, m];
+}
+
+/** "2026-09-30" -> "Q2 FY27". */
+export function fiscalQuarter(periodEnd: string): string {
+  const [y, m] = ym(periodEnd);
+  const q = m >= 4 ? Math.ceil((m - 3) / 3) : 4;
+  return `Q${q} FY${String(m >= 4 ? y + 1 : y).slice(-2)}`;
+}
+
+/** First month of the three-month quarter ending at periodEnd, as [year, month]. */
+function quarterStart(periodEnd: string): [number, number] {
+  const [y, m] = ym(periodEnd);
+  return m > 2 ? [y, m - 2] : [y - 1, m + 10];
+}
+
+function monthRange(from: [number, number], to: [number, number]): string {
+  const [fy, fm] = from, [ty, tm] = to;
+  return fy === ty ? `${MONTHS[fm - 1]}–${MONTHS[tm - 1]} ${ty}` : `${MONTHS[fm - 1]} ${fy}–${MONTHS[tm - 1]} ${ty}`;
+}
+
+/** "2026-09-30" -> "Jul–Sep 2026". */
+export function quarterMonths(periodEnd: string): string {
+  return monthRange(quarterStart(periodEnd), ym(periodEnd));
+}
+
+/** Twelve months covered by four quarter ends (newest first): "Oct 2025–Sep 2026". */
+export function ttmMonths(quarterEnds: string[]): string | null {
+  if (quarterEnds.length < 4) return null;
+  return monthRange(quarterStart(quarterEnds[quarterEnds.length - 1]), ym(quarterEnds[0]));
+}

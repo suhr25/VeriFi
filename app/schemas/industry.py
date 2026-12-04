@@ -108,6 +108,13 @@ class CompanyMetrics(BaseModel):
     expense_ratio: float | None = None
 
     latest_quarter: str | None = None
+    # Exactly which periods the figures above cover (dates are quarter ends):
+    # the four quarters summed into every *_ttm figure and the TTM margins,
+    # newest first (empty when four consecutive quarters aren't stored), and
+    # the quarter the *_growth_yoy figures compare the latest quarter with.
+    ttm_quarters: list[str] = Field(default_factory=list)
+    yoy_compared_with: str | None = None
+    basis: str | None = None  # "Consolidated" or "Standalone", of the latest quarter
     quarters: list[QuarterPoint] = Field(default_factory=list)
     checks: list[CrossCheck] = Field(default_factory=list)
     verification_status: CheckStatus = "unavailable"

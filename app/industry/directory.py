@@ -33,6 +33,9 @@ class DirectoryRow(BaseModel):
     profile: str = "general"
     available: bool = False
     latest_quarter: str | None = None
+    ttm_quarters: list[str] = []  # quarter ends summed into the TTM figures, newest first
+    yoy_compared_with: str | None = None  # quarter end the YoY growth figures compare with
+    basis: str | None = None
     revenue_ttm: float | None = None
     net_income_ttm: float | None = None
     revenue_growth_yoy: float | None = None
@@ -95,6 +98,7 @@ def _build() -> Directory:
             m = analytics.build_company_metrics(ref, fs, profile_for(ref, fs))
             row = row.model_copy(update={
                 "name": ref.name, "profile": m.profile, "available": m.available, "latest_quarter": m.latest_quarter,
+                "ttm_quarters": m.ttm_quarters, "yoy_compared_with": m.yoy_compared_with, "basis": m.basis,
                 "revenue_ttm": m.revenue_ttm, "net_income_ttm": m.net_income_ttm, "revenue_growth_yoy": m.revenue_growth_yoy,
                 "earnings_growth_yoy": m.earnings_growth_yoy, "profit_margin": m.profit_margin,
                 "verification_status": m.verification_status,
