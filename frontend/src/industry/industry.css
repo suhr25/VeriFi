@@ -378,7 +378,11 @@ tbody tr:hover .sticky-col { background: var(--surface-hover); }
 .drawer-sector p { margin:0; padding:10px 12px; border:1px solid var(--border-subtle); border-radius:8px; background:var(--surface-hover); color:var(--text-secondary); font-size:12.5px; line-height:1.55; }
 .link-button { display:inline-flex; align-items:center; gap:2px; padding:0; border:0; background:none; color:var(--teal-dark); font:inherit; font-weight:600; cursor:pointer; }
 .link-button:hover { text-decoration:underline; }
-.dir-table { min-width:960px; }
+.dir-table { min-width:1040px; }
+/* The period each figure covers, under the figure and under each column name. */
+.dir-table .cell-period, .dir-table .th-period { display:block; margin-top:2px; color:var(--text-muted); font-size:10.5px; font-weight:400; letter-spacing:0; text-transform:none; white-space:nowrap; }
+.dir-periods { margin:0 0 var(--s-3, 12px); padding:10px 12px; border:1px solid var(--border-subtle); border-radius:8px; background:var(--surface-hover); color:var(--text-secondary); font-size:12.5px; line-height:1.6; }
+.dir-periods b, .dir-periods strong { color:var(--text-primary); font-weight:600; }
 @media (max-width: 640px) {
   .peer-search, .dir-tools .focus-select { max-width:none; flex-basis:100%; }
 }

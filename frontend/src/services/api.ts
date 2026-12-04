@@ -263,6 +263,9 @@ export interface CompanyMetrics {
   solvency_ratio?: number | null;
   expense_ratio?: number | null;
   latest_quarter?: string | null;
+  ttm_quarters?: string[];
+  yoy_compared_with?: string | null;
+  basis?: string | null;
   quarters: QuarterPoint[];
   checks: CrossCheck[];
   verification_status: CheckStatus;
@@ -313,6 +316,11 @@ export interface DirectoryRow {
   profile: IndustryProfile;
   available: boolean;
   latest_quarter: string | null;
+  /** Quarter ends (YYYY-MM-DD) summed into the TTM figures, newest first; empty without 4 consecutive quarters. */
+  ttm_quarters: string[];
+  /** Quarter end the YoY growth figures compare the latest quarter with. */
+  yoy_compared_with: string | null;
+  basis: string | null;
   revenue_ttm: number | null;
   net_income_ttm: number | null;
   revenue_growth_yoy: number | null;

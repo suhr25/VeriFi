@@ -3,7 +3,7 @@ import "./industry.css";
 import { useDialogFocus } from "../lib/useDialogFocus";
 import { AlertTriangle, ArrowDown, ArrowUp, BadgeCheck, Building2, CircleHelp, LoaderCircle, RefreshCw } from "lucide-react";
 import { companyApi, type CompanyDetail, type CompanyDirectory, type DirectoryRow } from "../services/api";
-import { inr, pct } from "../lib/format";
+import { fiscalQuarter, inr, pct, quarterMonths, ttmMonths } from "../lib/format";
 import { CompanyPanel } from "./IndustryView";
 import { MetricsContext, metricSet } from "./metrics";
 
@@ -11,12 +11,28 @@ type SortKey = "name" | "revenue_ttm" | "revenue_growth_yoy" | "net_income_ttm" 
 const PAGE = 50;
 const NO_SECTOR = "__none__";
 
-const COLUMNS: { key: Exclude<SortKey, "name">; label: string; help: string; fmt: (r: DirectoryRow) => string }[] = [
-  { key: "revenue_ttm", label: "Revenue (TTM)", help: "Last four quarters. Banks: total income; insurers: net premium.", fmt: (r) => inr(r.revenue_ttm) },
-  { key: "revenue_growth_yoy", label: "Growth", help: "Latest quarter vs. the same quarter a year earlier.", fmt: (r) => pct(r.revenue_growth_yoy, 1, true) },
-  { key: "net_income_ttm", label: "Net profit (TTM)", help: "Profit attributable to shareholders, last four quarters.", fmt: (r) => inr(r.net_income_ttm) },
-  { key: "earnings_growth_yoy", label: "Profit growth", help: "Latest quarter's net profit vs. a year earlier.", fmt: (r) => pct(r.earnings_growth_yoy, 1, true) },
-  { key: "profit_margin", label: "Net margin", help: "Net profit / revenue over the last four quarters.", fmt: (r) => pct(r.profit_margin) },
+/** The exact period behind a TTM figure, or why there is none. */
+const ttmPeriod = (r: DirectoryRow) => ttmMonths(r.ttm_quarters ?? []) ?? "needs 4 consecutive quarters";
+/** The two quarters a YoY growth figure compares, or why there is none. */
+const yoyPeriod = (r: DirectoryRow) =>
+  r.latest_quarter && r.yoy_compared_with ? `${fiscalQuarter(r.latest_quarter)} vs ${fiscalQuarter(r.yoy_compared_with)}` : "no year-earlier quarter";
+
+const COLUMNS: { key: Exclude<SortKey, "name">; label: string; sub: string; help: string; fmt: (r: DirectoryRow) => string; period: (r: DirectoryRow) => string }[] = [
+  { key: "revenue_ttm", label: "Revenue (TTM)", sub: "Sum of last 4 quarters",
+    help: "Trailing twelve months: the four latest quarterly results added together. Banks: total income; insurers: net premium.",
+    fmt: (r) => inr(r.revenue_ttm), period: ttmPeriod },
+  { key: "revenue_growth_yoy", label: "Revenue growth", sub: "Latest quarter, YoY",
+    help: "Revenue in the latest quarter vs. the same quarter one year earlier (year-on-year).",
+    fmt: (r) => pct(r.revenue_growth_yoy, 1, true), period: yoyPeriod },
+  { key: "net_income_ttm", label: "Net profit (TTM)", sub: "Sum of last 4 quarters",
+    help: "Profit attributable to shareholders, the four latest quarterly results added together.",
+    fmt: (r) => inr(r.net_income_ttm), period: ttmPeriod },
+  { key: "earnings_growth_yoy", label: "Profit growth", sub: "Latest quarter, YoY",
+    help: "Net profit in the latest quarter vs. the same quarter one year earlier (year-on-year).",
+    fmt: (r) => pct(r.earnings_growth_yoy, 1, true), period: yoyPeriod },
+  { key: "profit_margin", label: "Net margin", sub: "Over last 4 quarters",
+    help: "Net profit (TTM) ÷ revenue (TTM), over the same four quarters.",
+    fmt: (r) => pct(r.profit_margin), period: ttmPeriod },
 ];
 
 /** Every NSE-listed company, from its own stored filings. */
@@ -57,6 +73,13 @@ export function DirectoryView({ onOpenSector, onDeepDive, initialSymbol }: { ini
       return desc ? bv - av : av - bv;
     });
   }, [dir, query, sector, withResults, sortKey, desc]);
+
+  // The latest quarter most companies have reported, for the period note.
+  const commonQuarter = useMemo(() => {
+    const counts = new Map<string, number>();
+    dir?.companies.forEach((c) => c.latest_quarter && counts.set(c.latest_quarter, (counts.get(c.latest_quarter) ?? 0) + 1));
+    return [...counts.entries()].sort((a, b) => b[1] - a[1])[0] ?? null;
+  }, [dir]);
 
   const sortBy = (key: SortKey) => { if (key === sortKey) setDesc(!desc); else { setSortKey(key); setDesc(key !== "name"); } setLimit(PAGE); };
 
@@ -104,6 +127,14 @@ export function DirectoryView({ onOpenSector, onDeepDive, initialSymbol }: { ini
         <span aria-live="polite" className="source-count">{rows.length.toLocaleString("en-IN")} companies</span>
       </div>
 
+      <div className="dir-periods">
+        <strong>Periods.</strong> All figures are quarterly results filed with NSE, in ₹.
+        {" "}<b>TTM</b> (trailing twelve months) adds up a company's four latest quarters; <b>YoY growth</b> compares its latest
+        quarter with the same quarter one year earlier. Quarters follow India's April–March fiscal year (Q1 = Apr–Jun … Q4 = Jan–Mar).
+        {commonQuarter && <>{" "}Most companies' latest quarter is <b>{fiscalQuarter(commonQuarter[0])}</b> ({quarterMonths(commonQuarter[0])}, {commonQuarter[1].toLocaleString("en-IN")} companies);
+          each row shows its own periods, since companies file at different times.</>}
+      </div>
+
       <button className="dir-expand workspace-action" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?"Show key metrics":"Show all metrics"}</button>
       <div role="status" className="directory-hint">{hint}</div>
       <div onFocus={e=>setHint((e.target as HTMLElement).closest<HTMLElement>("[title]")?.title ?? "")}
@@ -118,9 +149,10 @@ export function DirectoryView({ onOpenSector, onDeepDive, initialSymbol }: { ini
                 {COLUMNS.map((col) => (
                   <th key={col.key} className="num" aria-sort={sortKey === col.key ? (desc ? "descending" : "ascending") : "none"}>
                     <button type="button" onClick={() => sortBy(col.key)} title={col.help}><span>{col.label}</span>{sortKey === col.key ? (desc ? <ArrowDown size={11} /> : <ArrowUp size={11} />) : " ↕"}</button>
+                    <span className="th-period">{col.sub}</span>
                   </th>
                 ))}
-                <th className="num">Latest quarter</th>
+                <th className="num">Latest quarter<span className="th-period">Fiscal quarter · months</span></th>
               </tr>
             </thead>
             <tbody>
@@ -139,8 +171,12 @@ export function DirectoryView({ onOpenSector, onDeepDive, initialSymbol }: { ini
                     </div>
                   </td>
                   {COLUMNS.map((col) => <td key={col.key} className={`num ${col.key.includes("growth") && r[col.key]!=null ? (r[col.key]!<0?"loss":"gain"):""}`}>
-                    {r.available && r[col.key]!=null ? col.fmt(r) : <span tabIndex={0} title="This metric is unavailable in the readable filings">N/A</span>}</td>)}
-                  <td className="num">{r.latest_quarter ? new Date(r.latest_quarter+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}) : "No filing"}</td>
+                    {r.available && r[col.key]!=null ? col.fmt(r) : <span tabIndex={0} title="This metric is unavailable in the readable filings">N/A</span>}
+                    {r.available && <span className="cell-period">{col.period(r)}</span>}</td>)}
+                  <td className="num">{r.latest_quarter
+                    ? <><span title={`Quarter ended ${new Date(r.latest_quarter+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}`}>{fiscalQuarter(r.latest_quarter)}</span>
+                        <span className="cell-period">{quarterMonths(r.latest_quarter)}{r.basis ? ` · ${r.basis}` : ""}</span></>
+                    : "No filing"}</td>
                 </tr>
               ))}
             </tbody>
