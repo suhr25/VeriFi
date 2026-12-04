@@ -222,7 +222,7 @@ function App({ user, onSignOut, route }: { route: string; user: SessionUser; onS
   return <div className="research-app">
     <a className="skip-link" href="#main-content">Skip to main content</a>
     <Sidebar sections={navSections} collapsed={collapsed} onToggle={toggleSidebar} mobileOpen={sidebarOpen} onCloseMobile={closeSidebar}
-      user={user} status={health?.demo_mode ? { tone: "amber", label: "Offline snapshot" } : { tone: "teal", label: "Research workspace" }} />
+      user={user} status={{ tone: "teal", label: "Research workspace" }} />
     <main className="main" id="main-content" tabIndex={-1}>
       <header className="topbar"><button type="button" className="mobile-menu" aria-label="Open navigation" onClick={() => setSidebarOpen(true)}><Menu size={19} /></button><div className="breadcrumb"><span>{appView.kind === "industry" || appView.kind === "industries" ? "NSE industries" : appView.kind === "companies" ? "Companies" : appView.kind.startsWith("ipo") ? "IPO Centre" : "Research"}</span><ChevronRight size={14} /><strong>{appView.kind === "industry" ? (industries.find((i) => i.id === appView.id)?.name ?? "Industry") : appView.kind === "industries" ? "All sectors" : appView.kind === "companies" ? "Every listed company" : appView.kind === "ipo-list" ? "IPOs" : appView.kind === "ipo-detail" ? "IPO report" : appView.kind === "ipo-nse" ? appView.symbol : "Company research"}</strong></div><div className="topbar-meta"><button className="workspace-action" onClick={()=>window.dispatchEvent(new Event("verifi:ask"))}>Ask VeriFi</button><a className="workspace-action" href="/verify">Verify a claim</a><UserMenu user={user} onSignOut={onSignOut} /></div></header>
       <div className="content-shell" key={appView.kind}>

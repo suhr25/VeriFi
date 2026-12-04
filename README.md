@@ -110,8 +110,7 @@ behind it, and shows a live NSE ticker, both served by the public `GET /api/publ
   the same answer.
 - **Demo mode**: "Explore in demo mode" opens a 2-hour guest session with no account. Guests see
   the full workspace with the same real data; "demo" means *no account*, never sample data. (The
-  server's `DEMO_MODE` setting is a different thing: it serves an offline NSE snapshot, and the
-  UI labels it "Offline snapshot".)
+  server's `DEMO_MODE` setting is a different thing: it serves an offline NSE snapshot.)
 - **Enforced server-side**: every research and industry API returns 401 without a session. Only
   `/api/health`, `/api/public/overview` and `/api/auth/*` are public.
 - Settings: `USER_SESSION_DAYS` (default 7), `DEMO_SESSION_HOURS` (2), `SESSION_COOKIE_SECURE`
